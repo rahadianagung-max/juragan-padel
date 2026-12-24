@@ -49,6 +49,9 @@ function car(a,b,c,along){const w=along?4:2,d=along?2:4;box(a,b,w,d,1,c,mix(c,'#
 const VAN=()=>{const e=ROWS()*LB;return[24,e+3.4]};
 function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(t).width+pad*2,h=s+pad*1.3;x=Math.max(w/2+3,Math.min(W-w/2-3,x));cx.fillStyle='#14213d';rr(x-w/2-2,y-h/2-2,w+4,h+4,9);cx.fillStyle=bg;rr(x-w/2,y-h/2,w,h,7);cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}
 function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
+// barang di tangan karyawan: pel punya Mas Udin, nota punya kasir
+function alat(c,k,u,sw){c.save();c.translate(2.9*u,-5*u-sw*u);if(k==='sapu'){c.rotate(.12+sw*.15);c.strokeStyle='#a9713a';c.lineWidth=.45*u;c.beginPath();c.moveTo(0,-3*u);c.lineTo(0,4*u);c.stroke();c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.moveTo(-.5*u,3.4*u);c.lineTo(.5*u,3.4*u);c.lineTo(1.1*u,4.8*u);c.lineTo(-1.1*u,4.8*u);c.closePath();c.fill();c.stroke()}
+ else{c.rotate(.15+sw*.2);c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.rect(-.9*u,-2.5*u,1.9*u,2.7*u);c.fill();c.stroke();c.beginPath();for(const y of[-1.9,-1.300,-.7]){c.moveTo(-.5*u,y*u);c.lineTo(.6*u,y*u)}c.stroke()}c.restore()}
 // Orang: s = tinggi badan px
 function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate(x,y);c.scale(face,1);
  c.fillStyle='#0003';c.beginPath();c.ellipse(0,0,2.6*u,.9*u,0,0,7);c.fill();
@@ -61,7 +64,7 @@ function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate
  c.fillStyle=shirt;c.beginPath();c.roundRect?c.roundRect(-1.8*u,-6.4*u,3.6*u,3.1*u,1*u):c.rect(-1.8*u,-6.4*u,3.6*u,3.1*u);c.fill();
  c.fillStyle='#0002';c.fillRect(-1.8*u,-6*u,.9*u,2.5*u);
  const sw=Math.sin(pose*1.3)*.7;c.strokeStyle=f.sk;c.lineWidth=.95*u;c.beginPath();c.moveTo(1.5*u,-5.7*u);c.lineTo(2.8*u,-5*u-sw*u);c.moveTo(-1.6*u,-5.7*u);c.lineTo(-2.4*u,-4.4*u);c.stroke();
- c.save();c.translate(2.9*u,-5.1*u-sw*u);c.rotate(.5+sw*.6);c.fillStyle='#14213d';c.fillRect(-.2*u,-1.4*u,.5*u,1.5*u);c.beginPath();c.ellipse(0,-2.5*u,1.15*u,1.45*u,0,0,7);c.fill();c.fillStyle='#d2f802';c.beginPath();c.ellipse(0,-2.5*u,.7*u,.98*u,0,0,7);c.fill();c.restore();
+ if(f.alat)alat(c,f.alat,u,sw);else{c.save();c.translate(2.9*u,-5.1*u-sw*u);c.rotate(.5+sw*.6);c.fillStyle='#14213d';c.fillRect(-.2*u,-1.4*u,.5*u,1.5*u);c.beginPath();c.ellipse(0,-2.5*u,1.15*u,1.45*u,0,0,7);c.fill();c.fillStyle='#d2f802';c.beginPath();c.ellipse(0,-2.5*u,.7*u,.98*u,0,0,7);c.fill();c.restore()}
  c.fillStyle=f.sk;c.beginPath();c.arc(0,-7.8*u,1.85*u,0,7);c.fill();
  c.fillStyle=f.hc;c.beginPath();
  if(f.h==='hijab'){c.arc(0,-7.9*u,2.25*u,0,7);c.moveTo(0,0);c.ellipse(0,-6.1*u,2.1*u,1.1*u,0,0,7);c.fill();c.fillStyle=f.sk;c.beginPath();c.ellipse(.25*u,-7.7*u,1.4*u,1.45*u,0,0,7);c.fill()}

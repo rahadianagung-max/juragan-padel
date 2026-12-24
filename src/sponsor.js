@@ -106,4 +106,4 @@ DRAMA.push(
   {l:'Main jujur, skor dicatat di Trekkr',p:[4,9,-2,3],f:()=>nama(4),h:'Kalah 6-1. Besoknya dia minta coach. Ternyata lebih seru tahu level sendiri daripada dimenangkan.'},
   {l:'Suruh lawannya mengalah',c:8,p:[-3,-11,0,-4],h:'Bapak Kompetitif mengalah satu poin, lalu demam dua hari.'},
   {l:'Carikan lawan selevel',p:[5,4,3,-3],h:'Lawannya sama-sama baru belajar. Tiga jam, skor 7-6, dan dua-duanya minta rekaman.'}]});
-for(const d of DRAMA.slice(-4)){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
+for(const d of DRAMA.slice(-4)){d.sp=1;NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
