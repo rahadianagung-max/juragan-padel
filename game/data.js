@@ -1,5 +1,6 @@
 // Semua isi & angka game ada di sini. Uang dalam satuan juta rupiah.
-const CFG={ramai:.87,minggu:13,debtLimit:-150,maxCourt:6,tim:2, // minggu: detik per minggu, 1 bulan = 4 minggu; tim: program barengan
+const CFG={iklan:0, // 1: tampilkan kartu Bonus iklan di laporan bulanan
+ ramai:.87,minggu:13,debtLimit:-150,maxCourt:6,tim:2, // minggu: detik per minggu, 1 bulan = 4 minggu; tim: program barengan
  dasar:200,atap:300,izin:75,deposit:3,ops:[25,14]}; // ops: tetap + per court, per bulan
 // sewa: ribu/m2/tahun, tutup: jam, minat: sesi/hari, daya: tarif tertinggi yang wajar (ribu/jam), bising: kecepatan warga marah
 const LOC={
