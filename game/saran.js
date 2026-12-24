@@ -25,6 +25,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(R.occ<R.be){const kr=(R.be-R.occ)*jam*2,s=b[1]<.4||b[0]<.4?(jalan('academy')?'Pagi dan siang masih longgar, coba Promo jam sepi.':'Pagi dan siang paling sepi. Padel academy mengisinya dengan murid rutin.'):b[3]<.5?'Malam masih longgar, coba Liga Mingguan Trekkr.':'Undang komunitas untuk menambah pengunjung.';T(88,`Court terisi ${Math.round(R.occ*100)}%, padahal impas ${Math.round(R.be*100)}%. Kurang ±${Math.max(1,Math.round(kr))} jam main per hari. ${s}`)}
  if(G.price/fair()>1.15)T(85,`Tarif Rp${G.price} rb kemahalan untuk kepuasan sekarang. Yang wajar sekitar Rp${wajar} rb.`);
  else if(G.price/fair()<.88&&R.occ>.7)T(70,`Court sudah ramai tapi tarifmu di bawah wajar. Naik Rp10 rb bisa menambah ±${rp(L.sewa/G.price*9)} per bulan.`);
+ if(asing()>.1)T(rugi?86:50,`Tempatmu mewah tapi namanya belum dikenal. Undang komunitas atau influencer, dan pasang tarif sekitar Rp${wajar} rb dulu.`);
  if(ut>masuk*.35)T(rugi?72:40,`Cicilan makan ${Math.round(ut/masuk*100)}% pemasukan. ${G.bank>0&&G.cash>3*tp?'Kasmu lega, bayar sebagian utang bank supaya cicilan turun.':'Tahan utang baru dulu.'}`);
  const at=biayaAturan(G);if(at&&(rugi||at>masuk*.12))T(rugi?68:35,`Aturan main yang berbayar makan ${rp(at)} per bulan. Matikan yang paling sedikit disukai pemain.`);
  if(L.rusak>8&&!G.up.udin)T(50,`Perbaikan court habis ${rp(L.rusak)}. Mas Udin memotongnya jadi separuh.`);
