@@ -93,17 +93,22 @@ const PROG={
   p:['Academy ini pakai Trekkr Academy','Makanya muridnya betah. Mau latihan padel sungguhan, bukan cuma lewat game? Cek ke sini.','https://academy.trekkr.online/?ref=juragan-padel','Cek Trekkr Academy']},
  turnamen:{n:'Buat turnamen',s:'Turnamen',c:45,cb:70,w:2,cd:4,m:50,col:'#e3222b',d:'Seminggu promosi, seminggu tanding. Court dipakai penuh tanpa sewa, tapi nama dan sponsor datang.',e:'Ajang pembuktian. Nama melonjak, yang kalah balik latihan',
   p:['Turnamen ini pakai turnamenpadel.com','Makanya lebih pro dan lancar. Mau bikin turnamen beneran? Ya pakai ini juga.','https://turnamenpadel.com/?ref=juragan-padel','Cek turnamenpadel.com']}};
-// nama pesaing: karangan, tanpa singkatan, selalu ada kata Padel atau Court. x: tarif, q: kekuatan
+// nama pesaing: plesetan yang enak diucap, tanpa singkatan, selalu ada kata Padel atau Court. x: tarif, q: kekuatan
 const RIVAL=[
- {n:'Padel Masih Cicilan',x:.88,q:.95,col:'#e3222b',d:'Jagonya perang harga. Brosurnya sampai ke kamar mandimu.'},
- {n:'Court Handuk Tebal',x:1.12,q:1.2,col:'#7a4fd0',d:'Fasilitasnya mewah. Handuknya lebih tebal dari dompetmu.'},
- {n:'Padel Bu Hajjah',x:.8,q:1,col:'#0b8a4d',d:'Murah, bersih, dan ada soto. Lawan paling berat.'},
- {n:'Court Kripto',x:1.05,q:1.05,col:'#a86f00',d:'Bayarnya boleh pakai koin. Koinnya turun tiap Selasa.'},
- {n:'Padel Sambil Rebahan',x:.92,q:.97,col:'#c2410c',d:'Ada kasur di pinggir court. Rally terpanjangnya dua pukulan.'},
+ {n:'Court-ang Modal',x:.8,q:.93,col:'#e3222b',d:'Net-nya pinjam tetangga. Kalau tetangga mau jemur baju, main berhenti dulu.'},
+ {n:'Padel Cadel',x:.88,q:.95,col:'#7a4fd0',d:'Slogannya "Laket Belkualitas, Halga Lakyat". Spanduknya tidak salah cetak.'},
  {n:'Court Pak Lurah',x:.85,q:.96,col:'#0f766e',d:'Mau booking harus bawa surat pengantar dan fotokopi kartu keluarga.'},
- {n:'Padel Mantan Terindah',x:1,q:1.02,col:'#d9487d',d:'Pelanggannya selalu balik lagi, lalu menyesal lagi.'},
- {n:'Padel Katanya Murah',x:.82,q:.95,col:'#6d28d9',d:'Memang murah. Bola, lampu, dan net dihitung terpisah.'},
- {n:'Court Kata Dokter',x:1.04,q:1.08,col:'#0369a1',d:'Semua pemainnya datang karena disuruh dokter. Dokternya ikut main.'}];
+ {n:'Padel Bandel',x:.92,q:.97,col:'#c2410c',d:'Sudah ditegur warga tiga kali. Tiap ditegur, lampunya ditambah.'},
+ {n:'Court-slet',x:.84,q:.94,col:'#8a6100',d:'Lampunya nyala kalau lagi mood. Main malam di sini hitungannya olahraga ekstrem.'},
+ {n:'Padel-apan',x:.9,q:.96,col:'#6d28d9',d:'Court-nya cuma dua. Papan namanya telanjur dicetak.'},
+ {n:'Padel Bu Hajjah',x:.8,q:1,col:'#0b8a4d',d:'Murah, bersih, dan ada soto. Lawan paling berat.'},
+ {n:'Padel-icious',x:1.06,q:1.1,col:'#d9487d',d:'Kantinnya lebih ramai dari court-nya. Orang datang bawa raket cuma buat formalitas.'},
+ {n:'Court-ban Perasaan',x:1,q:1.02,col:'#0369a1',d:'Khusus yang baru putus. Smash-nya keras semua, servisnya sambil menangis.'},
+ {n:'Padel Gombal',x:1.02,q:1.05,col:'#be185d',d:'Kata resepsionisnya: "Raketmu berat? Lebih berat pisah dari kamu." Anehnya laku.'},
+ {n:'Padel Pegal',x:.98,q:1.05,col:'#a14a12',d:'Main sejam, pijat dua jam. Pemiliknya memang tukang pijat.'},
+ {n:'Court-upsi',x:1.1,q:1.08,col:'#475569',d:'Bayar dua jam, mainnya sejam. Sisanya "biaya koordinasi".'},
+ {n:'Court-ang Ajar',x:.95,q:1,col:'#b91c1c',d:'Coach-nya terlalu jujur. "Backhand Bapak itu musibah." Muridnya malah bertambah.'},
+ {n:'Padel Model',x:1.12,q:1.2,col:'#7e22ce',d:'Cerminnya lebih banyak dari kacanya. Satu rally, dua belas kali ganti pose.'}];
 const TIM=['Smash Bro','Geng Arisan 2','Papa Muda FC','Tim Kaca Mata','Lob Terus','HRD United','Netizen','Bapak Kaos Kutang'];
 // ---------- hasil pembukaan (dinilai akhir bulan 1): f nama, r rating, m member
 const BUKA={pecah:{n:'Pembukaan PECAH',f:12,r:.15,m:10,d:'Satu kota membahas tempatmu. Termasuk mantan yang dulu bilang bisnis ini nggak jelas.'},
