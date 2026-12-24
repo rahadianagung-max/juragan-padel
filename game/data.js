@@ -55,8 +55,8 @@ const EVENTS=[ // when: syarat muncul; tiap pilihan mengembalikan kalimat hasil
   o:[['Bayar ekstra Rp20 jt',()=>{const b=Math.min(20,G.mertua);G.mertua-=b;money(-b);return'Kamu dibolehkan nambah rendang.'}],['Alihkan ke topik cucu',()=>{rate(-.03);return'Salah topik. Makan malamnya jadi tiga jam.'}]]},
  {k:'bank',t:'Orang bank mampir',b:'Dia bilang cuma mau ngopi. Dia juga memotret court dari empat sudut, seperti mau dijual.',when:()=>G.bank>0,
   o:[['Traktir kopi dan tunjukkan laporan',()=>{money(-1);if(G.rating>=4)return'"Bagus, Pak/Bu. Mau tambah limit?" Kamu lari pelan-pelan.';return'Dia mengangguk sambil mencatat. Catatannya panjang.'}],['Pura-pura jadi pelanggan',()=>'Dia tetap manggil nama lengkapmu. Dengan gelar.']]},
- {k:'invmtg',t:'Investor minta rapat dadakan',b:'"Aku lihat di TikTok, padel sebelah pakai robot. Kita kapan? Oh iya, nama tempatnya ganti jadi Padel Verse ya."',when:()=>G.inv>0,
-  o:[['Ganti nama demi modal',()=>{rate(-.08);money(25);return'Investor senang dan nambah Rp25 jt. Pelanggan nyasar.'}],['Kirim grafik yang naik',()=>'Sumbu Y-nya tidak ditulis. Dia puas sekali.']]},
+ {k:'invmtg',t:'Investor minta rapat dadakan',b:'"Aku lihat di TikTok, padel sebelah pakai robot. Kita kapan? Oh iya, nama tempatnya ganti jadi Padel Verse ya."',when:()=>G.inv>0&&G.merek!=='Padel Verse',
+  o:[['Ganti nama demi modal',()=>{const o=merek();G.merek='Padel Verse';rate(-.08);money(25);return`${o} resmi jadi Padel Verse. Investor senang dan nambah Rp25 jt, pelanggan nyasar. Namanya bisa diganti lagi di Kantor Juragan.`}],['Kirim grafik yang naik',()=>'Sumbu Y-nya tidak ditulis. Dia puas sekali.']]},
  {k:'stok',t:'Stok raket nyangkut',b:'40 raket warna salmon belum laku. Katanya bulan lalu salmon lagi tren.',when:()=>G.up.toko,
   o:[['Obral',()=>{money(-8);rate(.05);return'Habis dalam sehari. Sekarang semua orang nanya warna salmon.'}],['Sebut "limited edition"',()=>{money(18);return'Harganya naik 30% dan langsung diantre reseller.'}]]},
  {k:'refund',t:'Kalah, minta refund',b:'Seorang bapak kalah 0-6 dan yakin penyebabnya adalah angin. Ini lapangan berkaca.',
@@ -93,11 +93,17 @@ const PROG={
   p:['Academy ini pakai Trekkr Academy','Makanya muridnya betah. Mau latihan padel sungguhan, bukan cuma lewat game? Cek ke sini.','https://academy.trekkr.online/?ref=juragan-padel','Cek Trekkr Academy']},
  turnamen:{n:'Buat turnamen',s:'Turnamen',c:45,cb:70,w:2,cd:4,m:50,col:'#e3222b',d:'Seminggu promosi, seminggu tanding. Court dipakai penuh tanpa sewa, tapi nama dan sponsor datang.',e:'Ajang pembuktian. Nama melonjak, yang kalah balik latihan',
   p:['Turnamen ini pakai turnamenpadel.com','Makanya lebih pro dan lancar. Mau bikin turnamen beneran? Ya pakai ini juga.','https://turnamenpadel.com/?ref=juragan-padel','Cek turnamenpadel.com']}};
+// nama pesaing: karangan, tanpa singkatan, selalu ada kata Padel atau Court. x: tarif, q: kekuatan
 const RIVAL=[
- {n:'Padel Kita Bersama Jaya',s:'PKBJ',x:.88,q:.95,col:'#e3222b',d:'Jagonya perang harga. Brosurnya sampai ke kamar mandimu.'},
- {n:'Smash & Sip Club',s:'Smash & Sip',x:1.12,q:1.2,col:'#7a4fd0',d:'Fasilitasnya mewah. Handuknya lebih tebal dari dompetmu.'},
- {n:'Padel Bu Hajjah',s:'Bu Hajjah',x:.8,q:1,col:'#0b8a4d',d:'Murah, bersih, dan ada soto. Lawan paling berat.'},
- {n:'Court Kripto',s:'Court Kripto',x:1.05,q:1.05,col:'#c98a00',d:'Bayarnya boleh pakai koin. Koinnya turun tiap Selasa.'}];
+ {n:'Padel Masih Cicilan',x:.88,q:.95,col:'#e3222b',d:'Jagonya perang harga. Brosurnya sampai ke kamar mandimu.'},
+ {n:'Court Handuk Tebal',x:1.12,q:1.2,col:'#7a4fd0',d:'Fasilitasnya mewah. Handuknya lebih tebal dari dompetmu.'},
+ {n:'Padel Bu Hajjah',x:.8,q:1,col:'#0b8a4d',d:'Murah, bersih, dan ada soto. Lawan paling berat.'},
+ {n:'Court Kripto',x:1.05,q:1.05,col:'#a86f00',d:'Bayarnya boleh pakai koin. Koinnya turun tiap Selasa.'},
+ {n:'Padel Sambil Rebahan',x:.92,q:.97,col:'#c2410c',d:'Ada kasur di pinggir court. Rally terpanjangnya dua pukulan.'},
+ {n:'Court Pak Lurah',x:.85,q:.96,col:'#0f766e',d:'Mau booking harus bawa surat pengantar dan fotokopi kartu keluarga.'},
+ {n:'Padel Mantan Terindah',x:1,q:1.02,col:'#d9487d',d:'Pelanggannya selalu balik lagi, lalu menyesal lagi.'},
+ {n:'Padel Katanya Murah',x:.82,q:.95,col:'#6d28d9',d:'Memang murah. Bola, lampu, dan net dihitung terpisah.'},
+ {n:'Court Kata Dokter',x:1.04,q:1.08,col:'#0369a1',d:'Semua pemainnya datang karena disuruh dokter. Dokternya ikut main.'}];
 const TIM=['Smash Bro','Geng Arisan 2','Papa Muda FC','Tim Kaca Mata','Lob Terus','HRD United','Netizen','Bapak Kaos Kutang'];
 // ---------- hasil pembukaan (dinilai akhir bulan 1): f nama, r rating, m member
 const BUKA={pecah:{n:'Pembukaan PECAH',f:12,r:.15,m:10,d:'Satu kota membahas tempatmu. Termasuk mantan yang dulu bilang bisnis ini nggak jelas.'},
