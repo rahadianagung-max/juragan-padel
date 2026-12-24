@@ -2,33 +2,39 @@
 
 Game manajemen lapangan padel di browser HP, dari Trekkr. Dimainkan di https://trekkr.online/game
 
-HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
+HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
+
+## Cara mengubah
+1. Ubah berkas di `src/`. Jangan ubah `game/index.html` langsung, karena isinya ditimpa.
+2. Jalankan `node gabung.js`. Semua skrip digabung ke `game/index.html`, jadi pemain hanya memuat satu berkas.
+3. Commit `src/` dan `game/index.html` bersama-sama. `node gabung.js cek` memeriksa apakah hasilnya sudah terbaru.
 
 ## Isi
-- `game/index.html`: halaman, gaya, dan urutan pemuatan skrip
-- `game/data.js`: angka dasar (lokasi, court, fasilitas, program)
-- `game/art.js`: gambar lapangan
-- `game/puas.js`: kepuasan pemain
-- `game/drama.js`: kejadian lucu di lapangan
-- `game/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
-- `game/sponsor.js`: sponsor plesetan, tawaran dan nego, kontrak, logo, plus dramanya
-- `game/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
-- `game/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
-- `game/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
-- `game/drama2.js`: drama hasil riset obrolan pemain di Threads
-- `game/cabang.js`: cabang di kota lain
-- `game/eksib.js`: match exhibition, pro Spanyol di pusat dan artis ibu kota di cabang
-- `game/sirnas.js`: pitching Sirkuit Nusantara ke PDPI (mulai 4 court) dan jadi tuan rumahnya
-- `game/youth.js`: youth academy (terbuka setelah academy jalan 3 bulan) dan drama keluarganya
-- `game/drama3.js`: drama khas kota cabang
-- `game/daerah.js`: komentar pemain cabang dalam bahasa daerah beserta artinya
-- `game/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
-- `game/tujuan.js`: target pemain
-- `game/saran.js`, `game/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
-- `game/babak2.js`: tantangan tahap akhir
-- `game/game.js`: alur utama
+- `src/index.html`: halaman, gaya, dan urutan pemuatan skrip
+- `src/data.js`: angka dasar (lokasi, court, fasilitas, program)
+- `src/art.js`: gambar lapangan
+- `src/puas.js`: kepuasan pemain
+- `src/drama.js`: kejadian lucu di lapangan
+- `src/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
+- `src/sponsor.js`: sponsor plesetan, tawaran dan nego, kontrak, logo, plus dramanya
+- `src/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
+- `src/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
+- `src/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
+- `src/drama2.js`: drama hasil riset obrolan pemain di Threads
+- `src/cabang.js`: cabang di kota lain
+- `src/eksib.js`: match exhibition, pro Spanyol di pusat dan artis ibu kota di cabang
+- `src/sirnas.js`: pitching Sirkuit Nusantara ke PDPI (mulai 4 court) dan jadi tuan rumahnya
+- `src/youth.js`: youth academy (terbuka setelah academy jalan 3 bulan) dan drama keluarganya
+- `src/junior.js`: tim atlet junior, tanding dalam dan luar negeri, hadiah, dan sponsornya
+- `src/drama3.js`: drama khas kota cabang
+- `src/daerah.js`: komentar pemain cabang dalam bahasa daerah beserta artinya
+- `src/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
+- `src/tujuan.js`: target pemain
+- `src/saran.js`, `src/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
+- `src/babak2.js`: tantangan tahap akhir
+- `src/game.js`: alur utama
 
 ## Catatan
-- Berkas harus tetap di folder `game/`, karena trekkr.online/game mengambil isinya dari alamat `/game/...`.
+- Hasil gabungan harus tetap di folder `game/`, karena trekkr.online/game mengambil isinya dari alamat `/game/...`.
 - Progres pemain tersimpan di browser untuk alamat trekkr.online. Jangan alihkan pemain ke alamat lain, nanti progresnya hilang.
 - Push ke `main` langsung terpasang di Vercel. Branch `claude/*` tidak dipasang, supaya hemat jatah.

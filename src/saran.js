@@ -44,6 +44,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  {const T0=PROG.eksib;if(G.month>2&&G.fame<45&&R.occ<.6&&G.cash>T0.c*2.5&&!tolak('eksib',[]))T(47,`Court masih longgar dan namamu belum luas. ${T0.n} (${rp(T0.c)}) bikin satu kota datang menonton.`)}
  if(!G.pst){const s=sirG();if(s.st&&G.month>=s.mulai)T(80,`Kamu terpilih jadi tuan rumah Sirnus. Gelar paling lambat bulan ${s.batas}, siapkan ${rp(PROG.sirnas.c)}.`);else if(!s.st&&!alasanSir()&&peluangSir()[0]!=='Kecil'&&G.cash>PROG.sirnas.c*2.5)T(48,'Tempatmu layak pitching Sirkuit Nusantara ke PDPI. Lihat bagian Sirkuit Nusantara di layar Rencana.')}
  if(!jalan('youth')&&!tolak('youth',[])&&G.cash>PROG.youth.c*4)T(49,'Academy sudah jalan 3 bulan. Youth academy bisa dibuka: sore terisi, dan orang tua yang mengantar ikut main.');
+ if(tim().length&&tim().every(a=>!a.ced&&a.t>60&&a.dm>=2)&&G.month>G.jrS)T(46,'Atlet junior sudah segar dan lama tidak tanding. Kirim ke turnamen lewat Tim atlet junior di layar Rencana.');
  if(G.fame<18)T(38,'Orang mulai lupa tempatmu. Undang komunitas atau bikin turnamen.');
  if(!rugi&&!G.pst){const u=FASU.filter(u=>!G.up[u.k]&&G.cash-u.c>=2*tp).map(u=>[u,kiraFas(u,G,R.occ)-u.g]).filter(x=>x[1]>3).sort((a,b)=>a[0].c/a[1]-b[0].c/b[1])[0];if(u)T(36,`${u[0].n} bisa menambah ±${rp(Math.round(u[1]))} per bulan. Modalnya ${rp(u[0].c)}.`)}
  if(!S.length||(!rugi&&S.length<2))T(10,rugi?'Bulan ini dekat impas. Tambah sedikit pengunjung sudah cukup.':'Bulan ini sehat. Simpan sebagian laba, jangan langsung dihabiskan.');
