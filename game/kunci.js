@@ -37,7 +37,7 @@ function hasilKunci(){const L=R.log,t=L.tag;return{academy:t.academy?`±${Math.r
 // tiap minggu liga berjalan, sebagian pemain naik level
 function naikLevel(){if(!jalan('regular'))return;const n=Math.round(G.member*rnd(.02,.05)+(jalan('academy')?G.murid*.08:0));R.log.naik+=n;if(jalan('academy'))G.member+=G.murid*.03}
 const BISIK={
- academy:['Jam 10 pagi biasanya cuma ada cicak. Sekarang ada kelas, cicaknya ikut pemanasan.','Kelas siang penuh. Coach teriak "bandeja", satu murid jawab "makasih, sudah makan".','Murid academy pulang jam 2 siang. Dulu jam segitu yang main cuma angin.'],
+ academy:['Jam 10 pagi biasanya cuma ada cicak. Kini ada kelas, cicaknya ikut pemanasan.','Kelas siang penuh. Coach teriak "bandeja", satu murid jawab "makasih, sudah makan".','Murid academy pulang jam 2 siang. Dulu jam segitu yang main cuma angin.'],
  papan:['Ada yang turun satu peringkat. Dia booking tiga kali minggu ini.','Bapak Kompetitif lewat depan leaderboard. Katanya cuma mau ke toilet. Sudah lima kali.','Selisih 4 poin dengan peringkat di atasnya. Istrinya diberi tahu ada "lembur".'],
  regular:['Pekan liga selesai. Ada yang naik level, langsung ganti bio Instagram.','Liga bilang ELO-nya turun 9. Dia minta dihitung ulang, pakai jari.','Lawan selevel, skor 7-6. Dua-duanya merasa yang lebih jago.'],
  turnamen:['Yang bulan lalu kalah turnamen sudah latihan lagi. Fotonya lawannya ditempel di raket.','Piala turnamen masih dibahas di grup WA. Terutama oleh yang tidak dapat.'],

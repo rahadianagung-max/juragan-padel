@@ -1,6 +1,6 @@
 // Semua gambar digambar lewat canvas. Proyeksi isometrik: a ke kanan bawah, b ke kiri bawah.
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-let W=0,H=0,U=8,OX=0,OY=0,viewT=null;const LA=14,LB=24,DISP='"Titan One","Arial Black",sans-serif';
+let W=0,H=0,U=8,OX=0,OY=0,viewT=null;const LA=14,LB=24,DISP='Lexend,system-ui,sans-serif';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const P=(a,b,z=0)=>[OX+(a-b)*.9*U,OY+(a+b)*.5*U-z*U];
 const lot=i=>[(i%2)*LA,(i>>1)*LB];
@@ -43,7 +43,7 @@ function papan(){if(!G.papan)return;const[a,b]=PAPAN();box(a+.4,b,.4,.4,2,'#2a32
 const inFac=o=>{const n=UPS.filter(u=>u.fas&&G.up[u.k]).length;return[...FSPOT.slice(0,n),...RSPOT.slice(0,(G.rival||[]).length)].some(([a,b])=>o[0]<a+8.5&&o[0]+7.6>a-.5&&o[1]<b+8.5&&o[1]+7.6>b-.5)};
 function car(a,b,c,along){const w=along?4:2,d=along?2:4;box(a,b,w,d,1,c,mix(c,'#000000',.25),c);box(a+w*.2,b+d*.2,w*.6,d*.6,.8,'#cfe4f2','#a7c3d6',mix(c,'#ffffff',.25),1)}
 const VAN=()=>{const e=ROWS()*LB;return[24,e+3.4]};
-function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`400 ${s}px ${DISP}`;const w=cx.measureText(t).width+pad*2,h=s+pad*1.3;x=Math.max(w/2+3,Math.min(W-w/2-3,x));cx.fillStyle='#14213d';rr(x-w/2-2,y-h/2-2,w+4,h+4,9);cx.fillStyle=bg;rr(x-w/2,y-h/2,w,h,7);cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}
+function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(t).width+pad*2,h=s+pad*1.3;x=Math.max(w/2+3,Math.min(W-w/2-3,x));cx.fillStyle='#14213d';rr(x-w/2-2,y-h/2-2,w+4,h+4,9);cx.fillStyle=bg;rr(x-w/2,y-h/2,w,h,7);cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}
 function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
 // Orang: s = tinggi badan px
 function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate(x,y);c.scale(face,1);
@@ -126,7 +126,7 @@ function scene(dt){now+=dt;if(!W)return;siapkan();cam(G.courts);
  if(R&&G.warga>60&&G.loc==='permukiman'){const l=HOUSES.map((o,i)=>[o,i]).filter(([o])=>(o[0]===-12&&o[1]>0&&o[1]<eb)||(o[1]===-12&&o[0]>0&&o[0]<28));l.forEach(([o,i],n)=>{if(n%3===0){const p=P(o[0]+7,o[1]+7,6+(calm?0:Math.sin(now*7+i)*.4));if(p[0]>25&&p[0]<W-25)bubble(p[0],p[1],'BERISIK!','#e3222b','#fff',12)}})}
  if(R&&R.rain>0){cx.fillStyle='#24345a55';cx.fillRect(0,0,W,H);cx.strokeStyle='#d5ecffb0';cx.lineWidth=1.4;cx.beginPath();for(const d of drops){const y=((d[1]+now*d[2]*1.7)%1)*H,x=d[0]*W-y*.08;cx.moveTo(x,y);cx.lineTo(x-2,y+14)}cx.stroke()}
  if(R&&mode==='play'&&jalan('turnamen'))bubble(W/2,76,'Pakai turnamenpadel.com','#d2f802','#090d14',14,8);
- floats=floats.filter(f=>(f.l-=dt)>0);for(const f of floats){cx.globalAlpha=Math.min(1,f.l*2);cx.font=`400 ${f.s}px ${DISP}`;cx.textAlign='center';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#14213d';const y=f.y-(1.5-f.l)*34,w=cx.measureText(f.t).width/2+6,x=Math.max(w,Math.min(W-w,f.x));cx.strokeText(f.t,x,y);cx.fillStyle=f.c;cx.fillText(f.t,x,y);if(f.h!=null)muka(x-w-9,y-6,10,f.h);cx.globalAlpha=1}}
+ floats=floats.filter(f=>(f.l-=dt)>0);for(const f of floats){cx.globalAlpha=Math.min(1,f.l*2);cx.font=`700 ${f.s}px ${DISP}`;cx.textAlign='center';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#14213d';const y=f.y-(1.5-f.l)*34,w=cx.measureText(f.t).width/2+6,x=Math.max(w,Math.min(W-w,f.x));cx.strokeText(f.t,x,y);cx.fillStyle=f.c;cx.fillText(f.t,x,y);if(f.h!=null)muka(x-w-9,y-6,10,f.h);cx.globalAlpha=1}}
 function muka(x,y,r,h){const m=Math.max(-1,Math.min(1,(h-50)/36))*r*.42;cx.lineWidth=2;cx.strokeStyle='#14213d';cx.fillStyle=h<42?'#e3222b':h<62?'#ffc91f':'#2fbf78';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.stroke();cx.fillStyle='#14213d';cx.beginPath();cx.arc(x-r*.35,y-r*.2,1.6,0,7);cx.arc(x+r*.35,y-r*.2,1.6,0,7);cx.fill();cx.beginPath();cx.moveTo(x-r*.45,y+r*.35);cx.quadraticCurveTo(x,y+r*.35+m*1.6,x+r*.45,y+r*.35);cx.stroke()}
 const DEMO=[{f:0,show:0},{f:2,show:1},{f:1,show:2},{f:4,show:3}];
 function hitCourt(x,y){const p=(x-OX)/(.9*U),k=(z)=>(y-OY+z*U)/(.5*U);for(const z of[0,2.5,5.4]){const q=k(z),a=(q+p)/2,b=(q-p)/2;for(let i=0;i<CFG.maxCourt;i++){const[c,d]=lot(i);if(a>c-1.8&&a<c+11.8&&b>d-1.8&&b<d+21.8&&i<=G.courts)return i}}return-1}
