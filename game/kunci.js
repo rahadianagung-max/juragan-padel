@@ -11,7 +11,7 @@ const nyala={
  academy:()=>jalan('academy')?lim(.45+G.murid/(9*G.courts)*.55,0,1):0,
  papan:()=>G.papan?(jalan('regular')||G.month-G.turM<=2?1:.6):0, // peringkat yang tidak bergerak cepat membosankan
  regular:()=>jalan('regular')||mode==='play'&&G.progB.regular?1:0,
- turnamen:()=>jalan('turnamen')?1:lim(1-(G.month-G.turM-1)/4,0,1)}; // gaungnya bertahan beberapa bulan
+ turnamen:()=>acara()?1:lim(1-(G.month-G.turM-1)/4,0,1)}; // gaungnya bertahan beberapa bulan
 const targetLoyal=()=>(.12+KK.reduce((s,k)=>s+KUNCI[k].b*nyala[k](),0))*lim(rataPuas()/65,.5,1.05);
 const loyalG=()=>G.loyal==null?(G.loyal=lim(targetLoyal(),0,1)):G.loyal;
 const geserLoyal=()=>{G.loyal=lim(loyalG()+(targetLoyal()-loyalG())*.3,0,1)};
@@ -26,7 +26,7 @@ const ukurPuas=i=>{const l=(G.progB||{}).regular,p=G.papan;return l&&p?['progres
 Object.assign(NAMA,{progres:'kemampuannya kelihatan naik',mentok:'tidak tahu naik level atau tidak'});
 Object.assign(KOMEN,{progres:['ELO saya naik 12. Istri belum terkesan, tapi saya iya.',''],mentok:['','Main tiap minggu, tapi saya naik level apa naik berat badan?']});
 // di laporan, program yang jalan bulan itu tetap dihitung menyala walau sudah selesai
-const aktifK=(k,L=[])=>nyala[k]()>=.2||L.includes(k)||mode!=='plan'&&!!(G.progB||{})[k];
+const aktifK=(k,L=[])=>nyala[k]()>=.2||L.includes(k)||k==='turnamen'&&L.includes('sirnas')||mode!=='plan'&&!!(G.progB||{})[k];
 const kunciMati=L=>KK.find(k=>!aktifK(k,L));
 function saranKunci(L){const k=kunciMati(L);return k?KUNCI[k].m:'Empat kunci menyala. Yang kalah turnamen balik latihan, lalu mengejar peringkat lagi.'}
 // kartu loyalitas; pilih: program yang sedang dicentang di layar Rencana
