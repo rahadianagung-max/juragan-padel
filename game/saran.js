@@ -36,6 +36,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(G.babak===2&&!G.tanah&&G.sewaM-G.month<=1&&G.sewaM>=G.month)T(62,`Pemilik tanah sebentar lagi datang menaikkan sewa. Siapkan ${rp(Math.round(sewaG(G)*3))} kalau mau kontrak panjang yang naiknya kecil.`);
  if(G.babak===2&&!G.tanah&&G.cash-hargaTanah()>=2*tp)T(37,`Kasmu cukup untuk membeli tanah. Sewa ${rp(sewaG(G))} per bulan bisa hilang selamanya.`);
  if(L.nGg-L.beres>=2&&!G.up.resep)T(L.nGg-L.beres>4?71:52,`${L.nGg-L.beres} dari ${L.nGg} court macet dibiarkan sampai pemainnya pulang. Ketuk lebih cepat, atau pekerjakan Mbak Resepsionis galak.`);
+ for(const x of G.mas||[])if(!redamM(x))T(73-(MASALAH[x.k].lama?20:0),`Masalah "${MASALAH[x.k].n}" belum beres dan makin parah. Lihat jalan keluarnya di layar Rencana.`);
  if(R.share<.5)T(56,`Pesaing mengambil ${Math.round(100-R.share*100)}% pengunjung. Lawan lewat kepuasan dan fasilitas, bukan perang harga.`);
  {const k=kunciMati();if(k&&(L.setia<.85||loyalG()<.6)&&(k!=='turnamen'||G.member>=PROG.turnamen.m)&&(G.month>2))T(L.setia<.8?74:55,`${L.setia<.9?Math.round(100-L.setia*100)+'% member berhenti bulan ini. ':''}${KUNCI[k].m}`)}
  if(rataPuas()<50)T(58,'Pemain mulai kesal, bulan depan bisa makin sepi. Ketuk deretan wajah saat main untuk melihat sebabnya.');

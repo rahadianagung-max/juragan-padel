@@ -18,7 +18,7 @@ const kabarK=g=>g.kabM===g.month?KABAR[g.kabar]:null;
 const redamK=(L=[])=>{const k=kabarK(G);return!!k&&(k.atap&&!!G.atap||(k.lawan||[]).some(x=>L.includes(x)||x==='academy'&&jalan(x)||(mode!=='plan'||R)&&(G.progB||{})[x]))};
 const kaliK=h=>{const k=kabarK(G);if(!k)return 1;const m=k.f(h);return m<1&&redamK()?1-(1-m)*.35:m};
 // biaya operasional: upah naik tiap tahun, ditambah kabar bulan ini
-const opsK=g=>{const k=kabarK(g);return(g.opsX||1)*(k&&k.ops||1)};
+const opsK=g=>{const k=kabarK(g);return(g.opsX||1)*(k&&k.ops||1)*opsM(g)};
 function pilihKabar(){G.kabM=G.month;G.upah=0;if(G.month>12&&(G.month-1)%12===0&&(G.opsX||1)<1.7){G.opsX=(G.opsX||1)*1.07;G.upah=1}
  if(G.month<3||Math.random()<.22){G.kabar='';return}const enak=Math.random()<.16,L=Object.keys(KABAR).filter(k=>!!KABAR[k].enak===enak&&!(G.kabL||[]).includes(k)&&!(k==='hujan'&&G.atap));G.kabar=one(L.length?L:['bola']);G.kabL=[...(G.kabL||[]),G.kabar].slice(-6)}
 function kartuKabar(L){const k=kabarK(G);if(!k&&!G.upah)return'';const ok=k&&redamK(L),nm=(k&&k.lawan||[]).map(x=>PROG[x].s||PROG[x].n);

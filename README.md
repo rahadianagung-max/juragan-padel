@@ -13,6 +13,7 @@ HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
 - `game/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
 - `game/sponsor.js`: sponsor plesetan, tawaran dan nego, kontrak, logo, plus dramanya
 - `game/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
+- `game/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
 - `game/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `game/cabang.js`: cabang di kota lain
 - `game/tujuan.js`: target pemain
