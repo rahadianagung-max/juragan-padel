@@ -58,7 +58,7 @@ function sesi(){const s=pangsa().me,L=LOC[G.loc],pf=minatHarga(),l=loyalG(),b=.4
  return{lewat:L.minat*minatPuas()*(.3+G.fame/75)*pf*hypeOf(G.month)*s*PARKIR[G.parkir].suka*(1+(G.buzz||0))*(G.up.neon?1.08:1)*(R&&R.van?.75:1),member:G.member*.034*Math.sqrt(pf)*(1+.35*l)*(b+(1-b)*s)}}
 function butuh(h){const H=R.close-6,s=sesi(),k=jalan('komunitas');let d=(s.lewat+s.member)*2/H*peak(h)/R.mean*CFG.ramai*kaliK(h)*kaliM(h);if(h<15&&jalan('promo'))d*=1.75;if(k)d+=.9;if(h>=18&&jalan('regular'))d+=.35+Math.min(.9,G.member/110);if(h<16&&jalan('academy'))d+=Math.min(G.courts*.6,isiKelas());const g=gratisS(h);return d*(1+.7*g)+.45*G.courts*.5*g}
 // ---------- satu bulan berjalan
-function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));floats=[];for(const x of G.kl)x.d=0;mode='play';paused=beku=false;const close=Math.min(tutup(),G.early>0?20:24);if(G.early>0)G.early--;
+function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));floats=[];for(const x of G.kl)x.d=0;mode='play';paused=beku=false;lapisJeda();const close=Math.min(tutup(),G.early>0?20:24);if(G.early>0)G.early--;
  let m=0,n=0;for(let h=6;h<close;h+=.5){m+=peak(h);n++}
  R={t:0,hour:6,close,mean:m/n,end:CFG.minggu*4,week:0,courts:[...Array(G.courts)].map((_,i)=>({st:'open',players:[],t:.3+i*.35,dur:1})),busy:0,tot:0,crowd:0,walk:[],seed:Math.random()*9|0,rain:0,basah:0,van:0,
   rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),sayT:2,
@@ -308,7 +308,10 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='play'||!R||paused)return;const 
 const tarif=v=>{G.price=lim(G.price+v,100,700);hud();pasar();snd('pok')};$('tm').onclick=()=>tarif(-10);$('tp').onclick=()=>tarif(10);
 $('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('spd').textContent=speed+'x'};
 $('mute').onclick=()=>{G.sound=!G.sound;$('mute').textContent=G.sound?'Suara':'Senyap'};$('mute').textContent=G.sound?'Suara':'Senyap';
-function jeda(v){if(mode!=='play')return;beku=v;$('pause').textContent=beku?'Lanjut':'Jeda';hint(beku?'Dijeda. Tarif tetap bisa diatur':'')}
+function jeda(v){if(mode!=='play')return;beku=v;lapisJeda()}
+// lapisan transparan saat dijeda; tarif tetap di atasnya supaya bisa diatur
+function lapisJeda(){$('lapis').hidden=!beku;$('app').classList.toggle('jeda',beku);$('pause').textContent=beku?'Lanjut':'Jeda'}
+$('lapis').onclick=()=>jeda(false);
 $('pause').onclick=()=>jeda(!beku);document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda(true)});
 $('cont').hidden=!(store.get()&&G.month>0);$('cont').onclick=()=>G.month===1&&!G.buka?rencana():shop();$('new').textContent=$('cont').hidden?'Mulai bisnis':'Mulai dari nol';
 let sure=false;$('new').onclick=()=>{if(!$('cont').hidden&&!sure){sure=true;$('new').textContent='Yakin? Ketuk lagi untuk hapus progres';return}const s=G.dseen;G=fresh(G.runs);G.dseen=s;D=null;buildPage()};
