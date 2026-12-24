@@ -82,7 +82,7 @@ const DRAMA=[
   {l:'Pasang tulisan "Dilarang melatih istri orang"',c:-1,p:[5,1,2,4],h:'Dia membaca, mengangguk, lalu melatih suaminya.'}]},
  {k:'terbang',n:'raket terbang',t:'Raket terbang ke court sebelah',w:['Founder Startup','Anak Kos'],s:['Licin, sumpah!','HAMPIR KENA!'],b:'Lepas waktu smash, melewati kaca, mendarat di garis servis orang. Tim sebelah menghitungnya sebagai poin.',km:['Semua raket sekarang terikat. Lebih setia dari mantan.','Main di sini harus lihat bola, dan lihat raket orang.'],o:[
   {l:'Wajib tali pergelangan',c:-2,p:[5,2,1,5],h:'Aman. Sekarang yang terbang orangnya, ditarik raketnya.'},
-  {l:'Sahkan sebagai poin',p:[-6,-4,7,-3],h:'Besoknya 6 raket melayang dalam satu set. Skornya tertinggi sepanjang sejarah.'},
+  {l:'Sahkan sebagai poin',p:[-6,-4,7,-3],h:'Besoknya 6 raket melayang dalam satu set. Skornya 40-15, dan yang 15 itu dari raket.'},
   {l:'Pemiliknya main pakai tangan',p:[2,-5,5,-4],h:'Dia dapat dua poin pakai telapak. Lawannya sampai sekarang belum mau cerita.'}]},
  {k:'dobel',n:'booking dobel',t:'Satu jam, dua rombongan',w:['Tim HRD','Geng Arisan'],s:['Kami booking!','Kami JUGA!'],b:'Dua-duanya punya bukti. Yang satu dari aplikasi, yang satu dari chat kamu jam 1 pagi, isinya "siap kak".',km:['Booking dobel malah jadi kenalan. Terima kasih, admin ngantuk.','Booking saya kalah sama chat jam 1 pagi.'],o:[
   {l:'Gabung, jadikan Americano',p:[4,-4,8,-5],h:'Delapan orang satu court, skornya dihitung lewat Trekkr Quick Match. Pulangnya sudah satu grup WA.'},
@@ -160,7 +160,7 @@ const DRAMA=[
   {l:'"Itu fitur latihan refleks, Pak"',p:[-4,-8,-1,-5],h:'Dia mengangguk, lalu booking di tempat sebelah.'}]},
  {k:'bocor',v:1,n:'court bocor',t:()=>G.atap?'Atap bocor pas hujan':'Hujan, court jadi kolam',fx:'hujan',when:()=>!G.kenal.talang,w:['Mantan Tenis','Geng Arisan'],s:['Ini padel apa renang?','Sepatuku!!'],b:()=>G.atap?'Kamu sudah bayar mahal untuk atap. Airnya tetap masuk, tepat di garis servis, seperti sudah booking.':'Airnya menggenang semata kaki. Bola tidak memantul, bola berenang.',km:['Hujan deras, court tetap kering. Tumben.','Bawa raket, handuk, dan pelampung.'],o:[
   {l:()=>G.atap?'Perbaiki atap, beres permanen':'Benahi drainase, beres permanen',c:-20,f:()=>{G.kenal.talang=1},p:[5,7,5,7],h:'Tukangnya datang tiga hari kemudian. Tidak hujan sama sekali selama dia kerja.'},
-  {l:'Taruh ember, Mas Udin ngepel',c:-1,p:[-1,-5,3,-4],h:'Embernya kena smash. Aturan baru: masuk ember, dua poin.'},
+  {l:'Taruh ember, Mas Udin ngepel',c:-1,p:[-1,-5,3,-4],h:'Embernya kena smash. Aturan baru: masuk ember, langsung 40-0.'},
   {l:'Reschedule, gratis satu jam',c:-6,p:[4,1,4,3],h:'Semua pilih jam 7 malam. Semuanya. Di hari yang sama.'},
   {l:'Hujan bukan salah kami',p:[-6,-5,-6,-8],h:'Benar. Tapi lubangnya punya kamu.'}]},
  {k:'aniani',v:1,n:'ketahuan selingkuh',t:'Istrinya datang ke court 2',w:['Founder Startup','Selebgram','Geng Arisan'],s:['Ini... sepupu','SEPUPU?!'],b:'Pamitnya rapat sama klien. Kliennya pakai rok tenis dan memanggil dia "Beb". Istri sah kini berdiri di pintu kaca, lengkap dengan dua saksi.',km:['Tempatnya menjaga privasi. Saya sih nggak ada apa-apa, ya.','Niat main, malah jadi saksi rumah tangga orang.'],o:[
@@ -168,10 +168,10 @@ const DRAMA=[
   {l:'Kasih istrinya court gratis + raket',c:-3,e:'istri',p:[4,-1,9,-4],h:'Smash pertamanya melewati pagar. Semua perempuan di tribun berdiri dan tepuk tangan.'},
   {l:'Diam-diam bukakan pintu belakang',c:4,p:[-3,1,-9,3],h:'Dia lolos dan kasih tip besar. Istrinya sudah menunggu di pintu belakang.'},
   {l:'Matikan musik, biar kedengaran',f:()=>nama(6),p:[-3,-4,7,-8],h:'Penonton 60 orang, tidak ada yang pegang raket. Videonya sampai ke grup keluarga.'}]},
- {k:'skor',v:1,n:'ribut skor',t:'Ribut skor, dua versi',w:['Bapak Kompetitif','Mantan Tenis'],s:['4-3 buat kami!','Hitung pakai apa?'],b:'Mereka mengulang seluruh pertandingan dari ingatan, poin per poin. Ingatan keduanya sama-sama menang.',km:['Skornya jelas. Kalahnya juga jadi jelas.','Skor di sini tergantung siapa yang paling keras.'],o:[
+ {k:'skor',v:1,n:'ribut skor',t:'Ribut skor, dua versi',w:['Bapak Kompetitif','Mantan Tenis'],s:['6-4 buat kami!','Hitung pakai apa?'],b:'Mereka mengulang seluruh pertandingan dari ingatan, poin per poin. Ingatan keduanya sama-sama menang.',km:['Skornya jelas. Kalahnya juga jadi jelas.','Skor di sini tergantung siapa yang paling keras.'],o:[
   {l:'Tugaskan wasit jaga',a:'wasit',p:[-1,6,-1,1],h:'Wasitnya mencatat di kertas. Kertasnya kini jadi dokumen negara.'},
   {l:'Pasang papan skor digital',c:-7,p:[2,7,3,3],h:'Papannya akurat. Sekarang yang diributkan siapa yang salah pencet.'},
-  {l:'Ulang dari 0-0',p:[-1,4,-2,-6],h:'Main ulang sampai jam 11 malam. Skor akhirnya 4-3. Ribut lagi.'},
+  {l:'Ulang dari 0-0',p:[-1,4,-2,-6],h:'Main ulang sampai jam 11 malam. Skor akhirnya 7-6. Tie-break-nya diributkan lagi.'},
   {l:'Suit batu gunting kertas',p:[3,-7,5,1],h:'Best of three. Lalu best of five. Lalu best of seven.'}]},
  {k:'smash',v:1,n:'kena smash',t:'Smash mendarat di jidat',w:['Mantan Tenis','Pasutri'],s:['Sorry! (senyum)','Itu SENGAJA'],b:'Benjolnya sudah mencetak logo bola dengan jelas. Pelaku bilang "sorry" sambil tos sama partnernya.',km:['Kena smash, tapi dirawat kayak atlet.','Benjol saya lebih terkenal dari saya.'],o:[
   {l:'Kompres es, damaikan pakai kopi',c:-1,p:[3,-1,4,2],h:'Baikan. Kopinya tumpah kena smash berikutnya.'},

@@ -16,9 +16,9 @@
   {l:'Pertahankan Ibu kantin',p:[6,-9,7,-2],h:'Keputusannya selalu "ulang saja, biar adil". Pertandingan selesai jam 11 malam.'},
   {l:'Panggil wasit cadangan',c:-4,p:[1,8,-1,3],h:'Tiba dengan peluit sendiri. Ibu kantin turun takhta, tapi kipasnya ditinggal.'},
   {l:'Pemain hitung sendiri',p:[2,-3,1,2],h:'Skornya 40-30. Atau 30-40. Tergantung kamu bertanya ke sisi mana.'}]},
- {k:'setorskor',v:1,j:1,n:'skor berubah saat dilaporkan',t:'Skor berubah di jalan ke meja host',w:['Anak SCBD','Bapak Kompetitif'],s:['Tadi 21-9, Kak','21-19, woy!'],b:'Di court skornya 21-19. Sampai di meja host jadi 21-9. Jaraknya cuma delapan meter, tapi poinnya rontok sepuluh.',km:['Skor dicatat bareng. Tidak ada poin rontok di jalan.','Menang di court, kalah di meja host.'],o:[
+ {k:'setorskor',v:1,j:1,n:'skor berubah saat dilaporkan',t:'Skor berubah di jalan ke meja host',w:['Anak SCBD','Bapak Kompetitif'],s:['Tadi 6-0, Kak','6-4, woy!'],b:'Di court skornya 6-4. Sampai di meja host jadi 6-0. Jaraknya cuma delapan meter, tapi empat game rontok di jalan.',km:['Skor dicatat bareng. Tidak ada game yang rontok di jalan.','Menang di court, kalah di meja host.'],o:[
   {l:'Kedua tim konfirmasi skor',p:[4,8,-2,3],h:'Skor baru sah kalau dua-duanya setuju. Delapan meter itu sekarang jadi jalan yang jujur.'},
-  {l:'Tanding ulang',c:2,p:[-3,4,2,-5],h:'Hasilnya 21-20. Sekarang yang protes gantian.'},
+  {l:'Tanding ulang',c:2,p:[-3,4,2,-5],h:'Hasilnya 7-6, lewat tie-break. Sekarang yang protes gantian.'},
   {l:'Percaya yang lapor duluan',p:[-4,-9,1,2],h:'Sejak itu pemain selesai match langsung sprint ke meja host. Larinya lebih serius dari mainnya.'}]},
  {k:'kebanyakan',v:1,n:'peserta kebanyakan',t:'Host salah hitung, kelebihan 6 orang',w:['Pasutri','Tim HRD'],s:['Kami sudah bayar!','Boleh gantian?'],b:'Host mengira pesan tiga court, padahal dua. Sekarang dia keliling bertanya pelan, "Ada yang mau pulang? Sukarela."',km:['Hampir disuruh pulang, malah dapat court tambahan.','Sudah bayar, sudah pemanasan, disuruh pulang.'],o:[
   {l:'Buka court tambahan gratis',c:-5,f:()=>{G.member+=3},p:[7,2,6,4],h:'Enam orang selamat. Tiga langsung jadi member, dan host-nya mencium tangan kasir.'},
