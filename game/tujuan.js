@@ -11,7 +11,7 @@ const TARGET=[
  {n:'Untung 3 bulan',d:'Untung 3 bulan berturut-turut',t:3,v:()=>G.untung||0,s:v=>bagi(v,3),h:15,
   c:'Jangan borong program. Cek perkiraan "Sisa" di bawah layar Rencana sebelum buka bulan.',dari:'Orang bank kirim bingkisan. Isinya brosur kredit dan sedikit uang.'},
  {n:'Punya 4 court',d:'Tambah court sampai 4',t:4,v:()=>G.courts,s:v=>bagi(v,4),h:20,lewat:()=>G.courtAwal>=4,
-  c:'Tambah court di Kantor Juragan, kalau tiga centangnya sudah hijau. Court ke-4 membuka pitching Sirkuit Nasional ke PDPI.',dari:'Pak Slamet kasih diskon las, dibayar mundur.'},
+  c:'Tambah court di Kantor Juragan, kalau tiga centangnya sudah hijau. Court ke-4 membuka pitching Sirkuit Nusantara ke PDPI.',dari:'Pak Slamet kasih diskon las, dibayar mundur.'},
  {n:'100 member',d:'Kumpulkan 100 member',t:100,v:()=>G.member,s:v=>bagi(v,100),h:25,
   c:'Pasang Trekkr Leaderboard dan Padel academy. Satu menahan member lama, satu mencetak member baru.',dari:'Seratus orang, seratus ribu, satu yang bayar pakai koin.'},
  {n:'Loyalitas 70%',d:'Bikin loyalitas pemain 70%',t:70,v:()=>loyalG()*100+.5,s:v=>Math.floor(v)+'%',h:30,
