@@ -29,6 +29,8 @@ const tutup=()=>G.jam8===1?20:G.jam8===2?21:LOC[G.loc].tutup;
 const gajiOf=g=>UPS.reduce((s,u)=>s+(g.up[u.k]?u.g:0),0)+(g.liar==='jatah'?6:g.liar==='pegawai'?5:0);
 const opsOf=g=>(CFG.ops[0]+CFG.ops[1]*g.courts)*(LOC[g.loc].ops||1);
 const parkirPer=g=>PARKIR[g.parkir].v*(g.liar==='pegawai'?1.4:1);
+// modal awal: pinjaman besar tenornya lebih panjang; investor besar minta porsi laba lebih besar
+const BANKP=[0,750,1250,2500,3500,5000],INVP=[0,1000,2000,3000,4000],tenorB=x=>x>2500?72:48,bagiInv=x=>({1000:.3,2000:.5,3000:.6,4000:.65})[x]||0;
 const bankBln=g=>g.bank>0?Math.min(g.bank,g.bankP)+g.bank*.01:0,mertuaBln=g=>Math.min(g.mertua,10),invBln=g=>g.invT==='janji'&&g.invLeft>0?g.inv*1.5/24:0;
 const cicil=g=>bankBln(g)+bank2Bln(g)+mertuaBln(g)+invBln(g);
 // okupansi impas: berapa persen court harus terisi supaya semua biaya bulanan tertutup
@@ -100,7 +102,7 @@ function neraca(tutup){const L=R.log,ac=jalan('academy'),fb=tutup?[]:fasBulan(G)
  const masuk=[['Sewa court',L.sewa],...FASU.map(u=>[u.n,(L.fasK[u.k]||0)+(fb.find(x=>x[0]===u.k)||[0,0])[1]]),['DP hangus',dp],['Iuran academy',kelas],['Turnamen',L.masuk],['Parkir',L.parkir]].filter(x=>x[1]>0);
  row.push(...(G.tanah?[]:[['Sewa lahan',sewaG(G)]]),['Listrik, staf, kebersihan',opsOf(G)]);const gj=gajiOf(G)+(ac?PROG.academy.g:0);if(gj)row.push(['Fasilitas + karyawan',gj]);const ba=biayaAturan(G);if(ba)row.push(['Aturan main',ba]);row.push(['Pajak hiburan 10%',L.sewa*.1]);
  const op=jml(masuk)+L.ev-L.prog-L.rusak-jml(row),kas=G.cash+(tutup?0:gym+kelas+dp),bb=bankBln(G),mb=mertuaBln(G),ib=invBln(G);
- if(bb)utang.push(['Cicilan bank',bb]);if(bank2Bln(G))utang.push(['Cicilan pinjaman kedua',bank2Bln(G)]);if(mb)utang.push(['Cicil ke mertua',mb]);if(ib)utang.push(['Janji ke investor',ib]);else if(G.invT==='bagi'&&op>0)utang.push([`Bagi hasil investor ${G.inv/1000*30}%`,op*G.inv/1000*.3]);if(G.owe)utang.push(['Cicilan grup WA',G.owe]);if(kas<0)utang.push(['Bunga paylater',-kas*.05]);
+ if(bb)utang.push(['Cicilan bank',bb]);if(bank2Bln(G))utang.push(['Cicilan pinjaman kedua',bank2Bln(G)]);if(mb)utang.push(['Cicil ke mertua',mb]);if(ib)utang.push(['Janji ke investor',ib]);else if(G.invT==='bagi'&&op>0)utang.push([`Bagi hasil investor ${Math.round(bagiInv(G.inv)*100)}%`,op*bagiInv(G.inv)]);if(G.owe)utang.push(['Cicilan grup WA',G.owe]);if(kas<0)utang.push(['Bunga paylater',-kas*.05]);
  const ti=jml(masuk)+Math.max(0,L.ev),to=jml(row)+jml(utang)+L.prog+L.rusak+Math.max(0,-L.ev);return{masuk,row,utang,op,ti,to,net:ti-to}}
 const barisKas=(a,b,m)=>`<div class="${m?'m':''}"><span>${a}</span><span>${m?'-':''}${rp(b)}</span></div>`;
 const sisaProg=(p,k)=>k==='academy'?Math.round(G.murid)+' murid':k==='turnamen'?(p.left>1?'Promosi':'Tanding!'):`Sisa ${Math.ceil(p.left)} mgg`;
@@ -178,10 +180,10 @@ function bust(){const o=G,S=o.bank+o.bank2>0&&o.bank+o.bank2>=o.inv?['Court disi
  G=fresh(o.runs+1);G.sound=o.sound;G.dseen=o.dseen;save();show('report');$('copy').onclick=e=>copy(e.target,txt);$('again').onclick=()=>{D=null;buildPage()}}
 // ---------- modal & rencana bangun
 let D=null;
-const PRE={aman:{nm:'Aman',mobil:1,mertua:1,bank:750,inv:0,t:'bagi'},imbang:{nm:'Seimbang',mobil:1,mertua:0,bank:1250,inv:1000,t:'bagi'},nekat:{nm:'Nekat',mobil:1,mertua:1,bank:2500,inv:2000,t:'janji'}};
+const PRE={aman:{nm:'Aman',mobil:1,mertua:1,bank:750,inv:0,t:'bagi'},imbang:{nm:'Seimbang',mobil:1,mertua:0,bank:1250,inv:1000,t:'bagi'},nekat:{nm:'Nekat',mobil:1,mertua:1,bank:2500,inv:2000,t:'janji'},sultan:{nm:'Sultan',mobil:1,mertua:1,bank:3500,inv:3000,t:'bagi'}};
 const tabung=()=>500+Math.min(G.runs,6)*50,dana=()=>tabung()+(D.mobil?200:0)+(D.mertua?400:0)+D.bank+D.inv;
-const asG=()=>Object.assign(fresh(),{loc:D.loc,jenis:D.jenis,courts:D.n,up:D.up,parkir:D.parkir,bank:D.bank,bankP:D.bank/48,mertua:D.mertua?400:0,inv:D.inv,invT:D.inv?D.t:'',invLeft:24});
-const MAKSDANA=()=>tabung()+200+400+2500+2000;
+const asG=()=>Object.assign(fresh(),{loc:D.loc,jenis:D.jenis,courts:D.n,up:D.up,parkir:D.parkir,bank:D.bank,bankP:D.bank/tenorB(D.bank),mertua:D.mertua?400:0,inv:D.inv,invT:D.inv?D.t:'',invLeft:24});
+const MAKSDANA=()=>tabung()+200+400+BANKP.at(-1)+INVP.at(-1);
 const siapD=()=>{if(!D){D={loc:'ruko',jenis:'tiongkok',n:2,atap:0,izin:1,parkir:1,up:{}};Object.assign(D,PRE.aman,{pre:'aman'})}};
 const biaya=()=>COURT[D.jenis].c*D.n+(D.atap?CFG.atap*D.n:0)+CFG.dasar+(D.izin?CFG.izin:0)+sewaLahan(D.loc,D.n)*CFG.deposit+UPS.reduce((s,u)=>s+(D.up[u.k]?u.c:0),0);
 // langkah 1: pilih mau membangun apa; ke: bagian yang dituju saat kembali dari halaman modal
@@ -210,17 +212,17 @@ function hematD(){const b=biaya(),coba=x=>{const o=D;D={...D,...x};const v=b-bia
 // langkah 2: kumpulkan uang sampai cukup untuk bangunan yang dipilih
 function modalPage(){siapD();D.modal=1;mode='plan';snap(modalPage);
  const src=(on,k,n,v,d,x='')=>`<div class="src ${on?'on':''}"><b>${n}</b><em>${v}</em><span>${d}</span>${x}</div>`,mini=(k,o,cur)=>`<div class="mini">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}" class="${String(cur)===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
- const g=asG(),b=biaya(),ada=dana(),sisa=ada-b,harga=Math.round(fairOf(g)/10)*10,be=impas(g,harga),ris=be<.4?'Aman':be<.6?'Menantang':be<.8?'Nekat':'Cari penyakit',tipis=sisa>=0&&sisa<60;
+ const g=asG(),b=biaya(),ada=dana(),sisa=ada-b,harga=Math.round(fairOf(g)/10)*10,be=impas(g,harga),ris=be<.4?'Aman':be<.6?'Menantang':be<.8?'Nekat':be<1?'Cari penyakit':'Penuh pun tekor',tipis=sisa>=0&&sisa<60;
  $('plan').innerHTML=`<div class="top"><div><small>Langkah 2 dari 3</small><h2>Kumpulkan uangnya</h2></div></div><div class="body">
  <div class="goal" style="margin:0 0 16px"><small>${D.n} court ${COURT[D.jenis].n}, ${LOC[D.loc].n}</small><h3 style="display:flex;justify-content:space-between;gap:10px"><span>Butuh ${rp(b)}</span><span style="flex:none;color:${sisa<0?'#ff9b8f':'#5fe39a'}">${sisa<0?'Kurang '+rp(-sisa):'Cukup'}</span></h3><div class="bar"><i style="width:${lim(ada/b*100,0,100)}%;background:${sisa<0?'var(--yel)':'#2fbf78'}"></i></div>
  ${sisa<0?`<p style="margin:10px 0 8px;font-size:14px;font-weight:800">Cari uang lagi di bawah, atau kecilkan bangunannya:</p><div class="hm">${hematD().map(([k,n,v])=>`<button data-ke="${k}"><b>${n}</b><span>hemat sampai ${rp(v)}</span></button>`).join('')}</div>`:''}</div>
- <h3>Paket cepat</h3><div class="pk h3">${Object.entries(PRE).map(([k,p])=>{const o=D;D={...D,...p};const t=dana();D=o;return`<button data-pre="${k}" class="${D.pre===k?'on':''}"><b>${p.nm}</b><em>${rp(t)}</em><span style="font-weight:800;color:${t<b?'var(--red)':'#0a7a43'}">${t<b?'Kurang':'Cukup'}</span></button>`}).join('')}</div>
+ <h3>Paket cepat</h3><div class="pk h3 h2">${Object.entries(PRE).map(([k,p])=>{const o=D;D={...D,...p};const t=dana();D=o;return`<button data-pre="${k}" class="${D.pre===k?'on':''}"><b>${p.nm}</b><em>${rp(t)}</em><span style="font-weight:800;color:${t<b?'var(--red)':'#0a7a43'}">${t<b?'Kurang':'Cukup'}</span></button>`}).join('')}</div>
  <h3>Atau racik sendiri</h3><div class="pk">
  ${src(1,'','Tabungan',rp(tabung()),'Hasil bertahun-tahun nggak ngopi.')}
  ${src(D.mobil,'','Jual mobil','+Rp200 jt','Tanpa cicilan. Survei lokasi naik ojol.',mini('mobil',[[0,'Jangan'],[1,'Jual']],D.mobil))}
  ${src(D.mertua,'','Pinjam mertua','+Rp400 jt','Cicil Rp10 jt/bulan, tanpa bunga. Bunganya berupa pertanyaan.',mini('mertua',[[0,'Jangan'],[1,'Pinjam']],D.mertua))}
- ${src(D.bank,'','Pinjam bank',D.bank?'cicil '+rp(bankBln(g))+'/bln':'-','Bunga 1%/bulan dari sisa utang, 48 bulan.',mini('bank',[[0,'0'],[750,'750 jt'],[1250,'1,25 M'],[2500,'2,5 M']],D.bank))}
- ${src(D.inv,'','Cari investor',!D.inv?'-':D.t==='janji'?'bayar '+rp(invBln(g))+'/bln':'ambil '+D.inv/1000*30+'% laba',D.t==='janji'?'Janji manis: balik 1,5x dalam 24 bulan, untung atau rugi.':'Bagi hasil: kalau rugi, kamu nggak setor.',mini('inv',[[0,'0'],[1000,'1 M'],[2000,'2 M']],D.inv)+(D.inv?mini('t',[['bagi','Bagi hasil'],['janji','Janji 1,5x']],D.t):''))}
+ ${src(D.bank,'','Pinjam bank',D.bank?'cicil '+rp(bankBln(g))+'/bln':'-',`Bunga 1%/bulan dari sisa utang, ${tenorB(D.bank)} bulan.${D.bank>2500?' Jaminannya rumah. Penghuninya belum diberi tahu.':''}`,mini('bank',BANKP.map(x=>[x,x?rp(x).slice(2):'0']),D.bank))}
+ ${src(D.inv,'','Cari investor',!D.inv?'-':D.t==='janji'?'bayar '+rp(invBln(g))+'/bln':'ambil '+Math.round(bagiInv(D.inv)*100)+'% laba',D.t==='janji'?`Janji manis: balik 1,5x dalam 24 bulan, untung atau rugi.`:`Bagi hasil: kalau rugi, kamu nggak setor.${D.inv>2000?' Namamu masih di papan, tapi hurufnya mengecil.':''}`,mini('inv',INVP.map(x=>[x,x?rp(x).slice(2):'0']),D.inv)+(D.inv?mini('t',[['bagi','Bagi hasil'],['janji','Janji 1,5x']],D.t):''))}
  </div></div><div class="foot"><div class="sum"><div>Terkumpul<b>${rp(ada)}</b></div><div>${sisa<0?'Kurang':'Sisa buat pembukaan'}<b class="${sisa<60?'bad':''}">${rp(Math.abs(sisa))}</b></div><div style="grid-column:1/-1">${sisa<0?'Uangnya belum cukup buat bangunan ini. Cari lagi, atau ubah bangunannya.':tipis?'Sisa kas tipis, bulan pertama biasanya belum untung.':`Cicilan ${rp(cicil(g))}/bln. Court harus terisi <b style="display:inline" class="${be>=.6?'bad':''}">${Math.round(be*100)}%</b> (${ris})`}</div></div>
  <div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button class="btn alt" id="bk" style="margin:0;padding-left:16px;padding-right:16px">Ubah bangunan</button><button class="btn" id="ok2" style="margin:0" ${sisa<0?'disabled':''}>${sisa<0?'Uang kurang':'Bangun!'}</button></div></div>`;
  keep('plan');
@@ -238,7 +240,7 @@ function ramal(L){const simpan=[G,R],c=Math.min(tutup(),G.early>0?20:24),lama=G.
   if(w===0&&L.includes('influ'))G.fame+=16*.82**G.influN;if(w===1&&L.includes('komunitas'))G.member+=10;geserLoyal();if(penuh){G.turM=G.month;G.buzz=(G.buzz||0)+.2;G.fame+=17;G.member+=5}setia*=1-kaburan();G.fame*=G.up.medsos?.955:.915;G.member+=sesi().lewat*.2;if(jalan('academy'))G.murid+=2}
  const o=tot/4,jam=G.courts*(c-6)/2,per=fasSesi(G)+parkirPer(G),sw=sewa/4*jam*G.price*.06,ps=pesertaT(tm,tf),
   op=sw*(.9+(G.atur.dp?.05:0))+per*o*jam+jmlFas(G)+(jalan('academy')?G.murid*IURAN-PROG.academy.g:0)+(G.progB.turnamen?ps*.6+Math.min(1,.35+tf/140)*35*(.6+tf/110):0)-sewaG(G)-opsOf(G)-biayaRusak(G,o)-gajiOf(G)-biayaAturan(G)-L.reduce((s,k)=>s+hargaBuka(k),0),
-  net=op-cicil(G)-(G.invT==='bagi'&&op>0?op*G.inv/1000*.3:0)-(G.owe||0)+G.cab.reduce((s,v)=>s+(v.buka?0:v.net||0),0),p=G.puas,K=rataPuas();
+  net=op-cicil(G)-(G.invT==='bagi'&&op>0?op*bagiInv(G.inv):0)-(G.owe||0)+G.cab.reduce((s,v)=>s+(v.buka?0:v.net||0),0),p=G.puas,K=rataPuas();
  const loyal=G.loyal;[G,R]=simpan;return{o,setia,p,K,net,loyal}}
 const nilaiBuka=(o,be)=>o>=Math.max(.75,be+.1)?'pecah':o>=be?'lumayan':'krik';
 const biayaTetap=()=>biayaAturan(G)+sewaG(G)+opsOf(G)+gajiOf(G)+cicil(G)+(jalan('academy')?PROG.academy.g:0);
