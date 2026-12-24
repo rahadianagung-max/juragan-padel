@@ -13,7 +13,7 @@ const siapSir=()=>[
  ['Data level pemain',(G.papan?.6:0)+(jalan('regular')||G.siapL.includes('regular')?.4:0),G.papan?jalan('regular')||G.siapL.includes('regular')?'Lengkap':'Tanpa liga':'Tidak ada','Pasang Leaderboard dan jalankan Liga Trekkr.'],
  ['Fasilitas',lim((nFas()+(G.atap?1.5:0))/5,0,1),`${nFas()} fasilitas${G.atap?', beratap':''}`,'Tambah fasilitas di Kantor Juragan.'],
  ['Nama dan kepuasan',lim(G.fame/140+rataPuas()/200,0,1),`Puas ${Math.round(rataPuas())}%`,'Naikkan nama lewat promosi dan jaga pemain tetap puas.']];
-const nilaiSiap=()=>siapSir().reduce((s,x)=>s+x[1],0)*15;
+const nilaiSiap=()=>siapSir().reduce((s,x)=>s+x[1],0)*15+Math.min(3,G.atlet||0)*3;
 const peluangSir=()=>{const v=nilaiSiap()+10-3*Math.min(3,sirG().n);return v<60?['Kecil','bad']:v<72?['Lumayan','']:['Besar','ok']};
 const alasanSir=()=>{const s=sirG();return G.courts<SIRB.court?`Butuh ${SIRB.court} court`:G.month<s.lagi?`Bisa lagi bulan ${s.lagi}`:G.cash<SIRB.pitch?'Uang kurang':''};
 // hak tuan rumah hangus kalau tidak digelar; selama juragan bertugas di cabang, batasnya ikut mundur
@@ -24,7 +24,7 @@ function kartuSir(kartu){if(G.pst||G.month<2)return'';const s=sirG();
 const pasangSir=()=>{if($('pit'))$('pit').onclick=bukaPit};
 const NOTSIR='<p class="note">PDPI, Sirkuit Nusantara, dan penilaiannya karangan game ini.</p>';
 function bukaPit(){const S=siapSir(),p=peluangSir(),l=[...S].sort((a,b)=>a[1]-b[1])[0];
- const m=bukaS(`<h2>Siap jadi tuan rumah?</h2><p>Panel PDPI (Persatuan Drama Padel Indonesia) menilai lima hal ini, lalu memberi tiga pertanyaan. Dua kota lain juga ikut.</p><div class="ks" style="margin:0 0 12px">${S.map(x=>`<div class="ms"><b>${x[0]}</b><span>${x[2]}</span><i><u class="${x[1]>=.8?'ok':''}" style="width:${lim(x[1]*100,3,100)}%"></u></i></div>`).join('')}<p>Peluang ${p[0].toLowerCase()}. ${l[1]<.8?`Paling lemah: ${l[0].toLowerCase()}. ${l[3]}`:'Semua sudah kuat, tinggal jangan salah ngomong.'}</p></div>${NOTSIR}<button class="btn ch" id="sa">Kirim proposal (${rp(SIRB.pitch)})</button><button class="btn ch alt" id="sx">Nanti dulu</button>`);
+ const m=bukaS(`<h2>Siap jadi tuan rumah?</h2><p>Panel PDPI (Persatuan Drama Padel Indonesia) menilai lima hal ini, lalu memberi tiga pertanyaan. Dua kota lain juga ikut.</p><div class="ks" style="margin:0 0 12px">${S.map(x=>`<div class="ms"><b>${x[0]}</b><span>${x[2]}</span><i><u class="${x[1]>=.8?'ok':''}" style="width:${lim(x[1]*100,3,100)}%"></u></i></div>`).join('')}<p>Peluang ${p[0].toLowerCase()}. ${l[1]<.8?`Paling lemah: ${l[0].toLowerCase()}. ${l[3]}`:'Semua sudah kuat, tinggal jangan salah ngomong.'}${G.atlet?` ${G.atlet} atlet junior binaanmu ikut menambah nilai.`:''}</p></div>${NOTSIR}<button class="btn ch" id="sa">Kirim proposal (${rp(SIRB.pitch)})</button><button class="btn ch alt" id="sx">Nanti dulu</button>`);
  $('sx').onclick=tutupS;$('sa').onclick=()=>{const s=sirG();G.cash-=SIRB.pitch;s.lagi=G.month+SIRB.jeda;s.p++;save();hud();PT={v:nilaiSiap(),q:[...TANYA].sort(()=>Math.random()-.5).slice(0,3),i:0,h:''};snd('qm');tanyaPit()}}
 // jawaban: [tulisan, nilai, reaksi]. Mengaku punya yang tidak dimiliki itu judi
 let PT=null;

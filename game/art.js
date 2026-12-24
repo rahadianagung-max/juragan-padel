@@ -86,7 +86,7 @@ function court(i,c,night){const[a,b]=lot(i),t=now;
  // dinding belakang
  wall([a,b],[a+10,b],3,1);wall([a,b],[a,b+4],3,1);wall([a,b+4],[a,b+16],2.4,0);wall([a,b+16],[a,b+20],3,1);
  for(const y of[0,4,8,12,16,20])post(a,b+y,3);post(a+5,b,3);post(a+10,b,3);
- const sz=U*(c.tag==='academy'?3:3.9),ps=c.players;
+ const sz=U*(c.tag==='youth'?2.6:c.tag==='academy'?3:3.9),ps=c.players;
  const draw=k=>{const p=ps[k],s=SPOT[k],run=c.st==='play'&&!R?.rain;let x=s[0],y=s[1],po=0;if(run&&!calm){x+=Math.sin(t*2.3+k*2)*1.3;y+=Math.cos(t*1.9+k*1.7)*1.3;po=t*9+k*2}
   const q=P(a+x,b+y);if(p)person(cx,q[0],q[1],sz,FOLK[p.f],TIERS[p.show].c,po,k<2?-1:1);
 };
@@ -98,7 +98,7 @@ function court(i,c,night){const[a,b]=lot(i),t=now;
  for(const y of[4,16,20])post(a+10,b+y,3);post(a,b+20,3);post(a+5,b+20,3);
  if(G.atap){for(const y of[0,20]){post(a,b+y,6);post(a+10,b+y,6)}poly([P(a,b,6),P(a+5,b,7.6),P(a+5,b+20,7.6),P(a,b+20,6)],'#ffffff30','#ffffffb0',1.5);poly([P(a+10,b,6),P(a+5,b,7.6),P(a+5,b+20,7.6),P(a+10,b+20,6)],'#ffffff22','#ffffffb0',1.5)}
  if(night>.25)for(const[x,y]of[[-.6,10],[10.6,10]]){post(a+x,b+y,6.4);const p=P(a+x,b+y,6.6);const g=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],U*4);g.addColorStop(0,'rgba(255,250,205,.75)');g.addColorStop(1,'rgba(255,250,205,0)');cx.fillStyle=g;cx.fillRect(p[0]-U*4,p[1]-U*4,U*8,U*8)}
- if(!R)return;const m=P(a+5,b+10,5.4),PG={turnamen:[spP('turnamen')?namaP('turnamen'):'TURNAMEN','#e3222b','#fff'],regular:[namaP('regular',1),'#090d14','#d2f802'],academy:[namaP('academy',1),'#1667c7','#fff'],komunitas:['Komunitas','#0b8a4d','#fff'],eksib:['EXHIBITION','#7a2fc0','#fff'],sirnas:['SIRNUS','#b3122a','#fff']}[c.tag];
+ if(!R)return;const m=P(a+5,b+10,5.4),PG={turnamen:[spP('turnamen')?namaP('turnamen'):'TURNAMEN','#e3222b','#fff'],regular:[namaP('regular',1),'#090d14','#d2f802'],academy:[namaP('academy',1),'#1667c7','#fff'],youth:['YOUTH','#e06a00','#fff'],komunitas:['Komunitas','#0b8a4d','#fff'],eksib:['EXHIBITION','#7a2fc0','#fff'],sirnas:['SIRNUS','#b3122a','#fff']}[c.tag];
  if(c.st==='fix')bubble(m[0],m[1]+(calm?0:Math.sin(t*6)*3),c.rs[0]+' '+rp(hargaRusak(c)),'#ffc91f','#14213d',14);
  else if(c.st==='gg')bubble(m[0],m[1]+(calm?0:Math.sin(t*9)*3),c.gg.n+(c.tap>1?' '+c.tap+'x':' Ketuk'),'#e3222b','#fff',14);
  else if(c.st==='seal')bubble(m[0],m[1],'DISEGEL','#e3222b','#fff',16);
