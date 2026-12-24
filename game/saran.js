@@ -41,6 +41,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(R.share<.5)T(56,`Pesaing mengambil ${Math.round(100-R.share*100)}% pengunjung. Lawan lewat kepuasan dan fasilitas, bukan perang harga.`);
  {const k=kunciMati();if(k&&!G.pst&&(L.setia<.85||loyalG()<.6)&&(k!=='turnamen'||G.member>=PROG.turnamen.m)&&(G.month>2))T(L.setia<.8?74:55,`${L.setia<.9?Math.round(100-L.setia*100)+'% member berhenti bulan ini. ':''}${KUNCI[k].m}`)}
  if(rataPuas()<50)T(58,'Pemain mulai kesal, bulan depan bisa makin sepi. Ketuk deretan wajah saat main untuk melihat sebabnya.');
+ {const T0=PROG.eksib;if(G.month>2&&G.fame<45&&R.occ<.6&&G.cash>T0.c*2.5&&!tolak('eksib',[]))T(47,`Court masih longgar dan namamu belum luas. ${T0.n} (${rp(T0.c)}) bikin satu kota datang menonton.`)}
  if(G.fame<18)T(38,'Orang mulai lupa tempatmu. Undang komunitas atau bikin turnamen.');
  if(!rugi&&!G.pst){const u=FASU.filter(u=>!G.up[u.k]&&G.cash-u.c>=2*tp).map(u=>[u,kiraFas(u,G,R.occ)-u.g]).filter(x=>x[1]>3).sort((a,b)=>a[0].c/a[1]-b[0].c/b[1])[0];if(u)T(36,`${u[0].n} bisa menambah ±${rp(Math.round(u[1]))} per bulan. Modalnya ${rp(u[0].c)}.`)}
  if(!S.length||(!rugi&&S.length<2))T(10,rugi?'Bulan ini dekat impas. Tambah sedikit pengunjung sudah cukup.':'Bulan ini sehat. Simpan sebagian laba, jangan langsung dihabiskan.');

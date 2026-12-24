@@ -1,7 +1,7 @@
 // ---------- turun tangan: pemain memegang satu cabang sendiri, pusat dijalankan manajer sementara
 // G selalu berisi tempat yang sedang dimainkan. Saat di cabang, data pusat disimpan di G.pst dan data cabang dipasang ke G.
 // Uang, utang, bulan, daftar cabang, dan leaderboard tetap satu untuk semua.
-const LOKAL=['mewah','price','rating','warga','courts','loc','jenis','atap','izin','parkir','up','siapL','puas','atur','progB','bosan','antre','kenang','ekor','siluman','babak','babakM','kondisi','sewaX','sewaM','tanah','megaK','megaM','megaN','megaA','spon','sponM','sponU','kabar','kabM','kabL','mas','masL','masB','masM','pohon','opsX','upah','loyal','turM','fasL','saran','blokL','occL','buzz','early','liar','jam8','fame','member','siap','murid','prog','cd','pernah','influN','rival','rivN','rivNext'];
+const LOKAL=['mewah','price','rating','warga','courts','loc','jenis','atap','izin','parkir','up','siapL','puas','atur','progB','bosan','antre','kenang','ekor','siluman','babak','babakM','kondisi','sewaX','sewaM','tanah','megaK','megaM','megaN','megaA','spon','sponM','sponU','kabar','kabM','kabL','mas','masL','masB','masM','pohon','opsX','upah','loyal','turM','fasL','saran','blokL','occL','buzz','early','liar','jam8','fame','member','siap','murid','prog','cd','pernah','influN','eksN','gaung','rival','rivN','rivNext'];
 const petik=(o,K)=>Object.fromEntries(K.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 // kota jadi lokasi main, tapi tidak ikut muncul di pilihan lokasi saat membangun
 for(const k in KOTA){const K=KOTA[k];Object.defineProperty(LOC,k,{value:{n:K.n,s:K.s,tutup:24,minat:K.minat,x:K.x,daya:K.daya,bising:0,d:K.d}});for(const g in GRUP)GRUP[g].w[k]=GRUP[g].w[K.look]}
@@ -25,16 +25,16 @@ function bulanPusat(cicilan){const H=G.pst,m=H.m,x=bulanH(H,m),r=x.r,A=r.akhir;l
 const catatAc=v=>{v.ac=jalan('academy')?1:0;v.murid=v.ac?G.murid:0;v.acT=0};
 // catat hasil bulan ini ke data cabang; SOP yang kamu ajarkan tetap menempel setelah pulang
 function catatCab(net){const v=cabKu();if(!v)return;Object.assign(v,{occ:R.occ,net,harga:G.price,umur:(v.umur||0)+1,member:G.member,fame:lim(G.fame,4,100),rating:G.rating,n:G.courts,saing:lim(pangsa().me,.4,1),bank:Math.max(0,v.bank-v.bankP),sop:Math.min(.3,(v.sop||0)+.1)});
- catatAc(v);G.pst.menang=net>0?(G.pst.menang||0)+1:0;if(G.pst.menang>=2)G.pst.beres=1}
+ v.art=G.progB.eksib?3:Math.max(0,(v.art||0)-1);v.artT='';catatAc(v);G.pst.menang=net>0?(G.pst.menang||0)+1:0;if(G.pst.menang>=2)G.pst.beres=1}
 const NASIBAC={keponakan:'Academy tetap jalan, tapi dia mengira murid itu tamu yang kelamaan main.',gym:'Academy tetap jalan. Murid barunya sudah ditawari protein.',pro:'Academy tetap jalan, kurikulumnya sudah jadi 40 slide.'};
 // ---------- berangkat dan pulang
 function berangkat(i,m){const v=G.cab[i],H=petik(G,LOKAL),K=KOTA[v.k],o=v.lok||{};Object.assign(H,{m,saran:null,siap:[],bulan:0,menang:0});G.pst=H;
- pasangLokal({parkir:1,...o,loc:v.k,jenis:v.jenis,courts:v.n,prog:v.ac?[{k:'academy',left:1,w:1}]:[],murid:v.ac?v.murid:0,atap:1,izin:1,fame:v.fame,member:v.member,rating:v.rating,puas:null});G.price=Math.max(100,Math.round(fair()/10)*10);
+ pasangLokal({parkir:1,...o,loc:v.k,jenis:v.jenis,courts:v.n,cd:v.art>0?{eksib:v.art*4}:{},prog:v.ac?[{k:'academy',left:1,w:1}]:[],murid:v.ac?v.murid:0,atap:1,izin:1,fame:v.fame,member:v.member,rating:v.rating,puas:null});G.price=Math.max(100,Math.round(fair()/10)*10);
  // pesaing setempat disesuaikan dengan porsi pengunjung cabang selama ini
  const s=lim(v.saing,.4,1);G.rival=s>.95?[]:(o.rival&&o.rival.length?o.rival:RIVAL.filter(x=>!H.rival.some(y=>y.n===x.n)&&x.n!==G.merek).sort(()=>Math.random()-.5).slice(0,s<.7?2:1)).map(x=>({...x,q:1,price:Math.round(fairOf(G)*x.x/5)*5,fas:1,promo:0,hp:9}));
  if(G.rival.length){const me=tarikKu(),t=G.rival.reduce((a,x)=>a+tarikRival(x),0),q=me*(1/s-1)/t;for(const x of G.rival)x.q=lim(q,.15,1.8)}
  snd('seru');viewT=null;kantorCab();$('shop').querySelector('.body').scrollTop=0;ask(`Kamu mendarat di ${K.n}`,`${ucap(v.k,'halo')}\n\n${MGR[v.m].n} menyambut di pintu sambil menyembunyikan sesuatu di laci. Bulan ini kamu yang atur tarif, program, dan drama di sini. Di pusat, ${MGR[m].n.toLowerCase()} sudah duduk di kursimu.`,[['Mari kita bereskan',()=>'Aturannya sama seperti di pusat. Pilih program, pasang tarif yang pas, lalu buka bulan.']])}
-function pulang(){const v=cabKu(),H=G.pst,b=H.bulan;if(!v)return;catatAc(v);v.lok=petik(G,['atur','bosan','influN','rival','loyal','liar','turM','parkir','kenang','jam8','pernah']);pasangLokal(H);G.pst=null;snd('seru');viewT=null;shop();$('shop').querySelector('.body').scrollTop=0;
+function pulang(){const v=cabKu(),H=G.pst,b=H.bulan;if(!v)return;catatAc(v);v.lok=petik(G,['atur','bosan','influN','eksN','gaung','rival','loyal','liar','turM','parkir','kenang','jam8','pernah']);pasangLokal(H);G.pst=null;snd('seru');viewT=null;shop();$('shop').querySelector('.body').scrollTop=0;
  ask('Kembali ke pusat',b?`${ucap(v.k,'dadah')}\n\n${MGR[H.m].n} menyerahkan kunci${H.curi?' dan nota yang agak basah':''}. Pemain di sini puas ${Math.round(rataPuas())}%. ${MGR[v.m].n} memegang ${KOTA[v.k].n} lagi, sekarang pakai SOP buatanmu.${v.ac?` ${NASIBAC[v.m]}`:''}`:'Kamu baru sampai, foto di depan papan nama, lalu pulang. Tiketnya tetap bayar sendiri.',[['Kursi ini masih hangat',()=>b?`${KOTA[v.k].n} jadi lebih rapi berkat SOP-mu. Efeknya luntur pelan-pelan, jadi tengok lagi kalau mulai merah.`:'Mas Udin pura-pura tidak melihat kopermu.']])}
 // ---------- kenapa cabang rugi
 function sebabRugi(v){const K=KOTA[v.k],M=MGR[v.m],sewa=luas(v.n)*K.s/12000,masuk=v.occ*v.n*.54*(v.harga||fairCab(v)),L=[],T=(p,t)=>L.push([p,t]);

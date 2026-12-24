@@ -17,6 +17,7 @@ HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
 - `game/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
 - `game/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `game/cabang.js`: cabang di kota lain
+- `game/eksib.js`: match exhibition, pro Spanyol di pusat dan artis ibu kota di cabang
 - `game/drama3.js`: drama khas kota cabang
 - `game/daerah.js`: komentar pemain cabang dalam bahasa daerah beserta artinya
 - `game/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
