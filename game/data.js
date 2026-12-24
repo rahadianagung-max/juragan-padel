@@ -1,11 +1,11 @@
 // Semua isi & angka game ada di sini. Uang dalam satuan juta rupiah.
-const CFG={minggu:13,debtLimit:-150,maxCourt:6,tim:2, // minggu: detik per minggu, 1 bulan = 4 minggu; tim: program barengan
+const CFG={ramai:.87,minggu:13,debtLimit:-150,maxCourt:6,tim:2, // minggu: detik per minggu, 1 bulan = 4 minggu; tim: program barengan
  dasar:200,atap:300,izin:75,deposit:3,ops:[25,14]}; // ops: tetap + per court, per bulan
 // sewa: ribu/m2/tahun, tutup: jam, minat: sesi/hari, daya: tarif tertinggi yang wajar (ribu/jam), bising: kecepatan warga marah
 const LOC={
- permukiman:{n:'Permukiman',s:155,tutup:22,minat:8.5,x:1.05,daya:240,bising:1,ops:.72,d:'Sewa dan upah murah, tetangga galak. Tutup jam 10 malam.'},
+ permukiman:{n:'Permukiman',s:155,tutup:22,minat:9.2,x:1.05,daya:250,bising:1,ops:.58,d:'Sewa dan upah murah, tetangga galak. Tutup jam 10 malam.'},
  ruko:{n:'Kawasan ruko',s:500,tutup:24,minat:9.5,x:1.06,daya:320,bising:.3,d:'Serba tengah. Buka sampai jam 12 malam.'},
- strategis:{n:'Lokasi strategis',s:850,tutup:24,minat:14,x:1.25,daya:480,bising:.15,d:'Ramai dan elite. Sewanya bikin sesak napas.'}};
+ strategis:{n:'Lokasi strategis',s:850,tutup:24,minat:12.5,x:1.25,daya:450,bising:.15,ops:1.15,d:'Ramai dan elite. Sewanya bikin sesak napas.'}};
 const COURT={ // c: juta per court, p: tarif wajar ribu/jam, rusak: peluang rusak tiap selesai main, mutu: rating alami
  lokal:{n:'Rakitan lokal',c:400,mutu:3.5,p:200,rusak:.045,suka:.85,d:'Dilas Pak Slamet. Kadang bautnya sisa tiga. Paling sering rusak.'},
  tiongkok:{n:'Impor Tiongkok',c:500,mutu:4,p:250,rusak:.014,suka:1,d:'Harga waras. Manualnya hasil terjemahan otomatis.'},
@@ -42,6 +42,7 @@ const UPS=[
  {k:'manajer',n:'Manajer event',c:40,g:8,d:'Bisa menjalankan 3 program sekaligus. Kerjanya di tiga grup WA berbeda.'},
  {k:'medsos',n:'Mbak Admin medsos',c:20,g:5,d:'Nama tempatmu lebih lambat dilupakan orang. Caption-nya selalu pakai "kak".'},
  {k:'udin',n:'Mas Udin, teknisi',c:20,g:4,d:'Court rusak langsung dibetulkan, biayanya separuh. Alat utamanya lakban.'},
+ {k:'resep',n:'Mbak Resepsionis galak',c:45,g:5,d:'Court macet beres sendiri dua kali lebih cepat. Tatapannya cukup, tidak perlu bicara.'},
  {k:'tunggu',n:'Ruang tunggu + AC',c:40,g:1,d:'Pengunjung nggak ngomel saat court penuh. Colokan cuma satu.'},
  {k:'prime',n:'Harga jam prime',c:30,g:0,d:'Tarif naik 25% jam 17.00-21.00. Idenya dari ojol pas hujan.'},
  {k:'redam',n:'Peredam suara',c:90,g:0,d:'Emosi warga naik 65% lebih lambat. Bunyi "pok" jadi "puk".'},

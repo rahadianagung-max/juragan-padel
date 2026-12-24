@@ -100,6 +100,7 @@ function court(i,c,night){const[a,b]=lot(i),t=now;
  if(night>.25)for(const[x,y]of[[-.6,10],[10.6,10]]){post(a+x,b+y,6.4);const p=P(a+x,b+y,6.6);const g=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],U*4);g.addColorStop(0,'rgba(255,250,205,.75)');g.addColorStop(1,'rgba(255,250,205,0)');cx.fillStyle=g;cx.fillRect(p[0]-U*4,p[1]-U*4,U*8,U*8)}
  if(!R)return;const m=P(a+5,b+10,5.4),PG={turnamen:[spP('turnamen')?namaP('turnamen'):'TURNAMEN','#e3222b','#fff'],regular:[namaP('regular',1),'#090d14','#d2f802'],academy:[namaP('academy',1),'#1667c7','#fff'],komunitas:['Komunitas','#0b8a4d','#fff']}[c.tag];
  if(c.st==='fix')bubble(m[0],m[1]+(calm?0:Math.sin(t*6)*3),c.rs[0]+' '+rp(hargaRusak(c)),'#ffc91f','#14213d',14);
+ else if(c.st==='gg')bubble(m[0],m[1]+(calm?0:Math.sin(t*9)*3),c.gg.n+(c.tap>1?' '+c.tap+'x':' Ketuk'),'#e3222b','#fff',14);
  else if(c.st==='seal')bubble(m[0],m[1],'DISEGEL','#e3222b','#fff',16);
  else if(c.st==='play'&&PG&&R.courts.findIndex(x=>x.st==='play'&&x.tag===c.tag)===i)bubble(m[0],m[1],PG[0],PG[1],PG[2],12,6)}
 function plotSale(i){const[a,b]=lot(i);flat(a-1.6,b-1.6,13.2,23.2,0,'#93b867');flat(a,b,10,20,0,'#a5c878');for(const[x,y]of[[2,3],[8,8],[3,15],[7,17]]){const p=P(a+x,b+y);seg(p,[p[0]-3,p[1]-6],'#5e8a3d',2);seg(p,[p[0]+3,p[1]-6],'#5e8a3d',2)}
