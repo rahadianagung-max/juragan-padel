@@ -30,7 +30,7 @@ const aktifK=(k,L=[])=>nyala[k]()>=.2||L.includes(k)||mode!=='plan'&&!!(G.progB|
 const kunciMati=L=>KK.find(k=>!aktifK(k,L));
 function saranKunci(L){const k=kunciMati(L);return k?KUNCI[k].m:'Empat kunci menyala. Yang kalah turnamen balik latihan, lalu mengejar peringkat lagi.'}
 // kartu loyalitas; pilih: program yang sedang dicentang di layar Rencana
-function kartuKunci(pilih=[],hasil,nanti){const v=Math.round(loyalG()*100),u=nanti==null?v:Math.round(nanti*100);
+function kartuKunci(pilih=[],hasil,nanti){if(G.pst)return'';const v=Math.round(loyalG()*100),u=nanti==null?v:Math.round(nanti*100);
  return`<div class="ku"><h3><span>Loyalitas pemain</span><b>${v}%${u!==v?` jadi ±${u}%`:''}</b></h3><div class="ub"><i style="width:${v}%;background:${v<35?'var(--red)':v<60?'var(--yel)':'#2fbf78'}"></i></div><div class="k4">${KK.map(k=>{return`<div class="${aktifK(k,pilih)?'on':''}" style="--c:${PROG[k].col}"><b>${KUNCI[k].n}</b><span>${hasil&&hasil[k]||KUNCI[k].a}</span></div>`}).join('')}</div><p>${saranKunci(pilih)}</p></div>`}
 // apa yang dihasilkan tiap kunci bulan ini, untuk laporan
 function hasilKunci(){const L=R.log,t=L.tag;return{academy:t.academy?`±${Math.round(t.academy)} sesi kelas`:'',papan:G.papan?`${Math.round(L.setia*100)}% member balik`:'',regular:L.naik?`${L.naik} pemain naik level`:'',turnamen:L.pasang?`${L.pasang} pasangan`:''}}
@@ -42,7 +42,7 @@ const BISIK={
  regular:['Pekan liga selesai. Ada yang naik level, langsung ganti bio Instagram.','Liga bilang ELO-nya turun 9. Dia minta dihitung ulang, pakai jari.','Lawan selevel, skor 7-6. Dua-duanya merasa yang lebih jago.'],
  turnamen:['Yang bulan lalu kalah turnamen sudah latihan lagi. Fotonya lawannya ditempel di raket.','Piala turnamen masih dibahas di grup WA. Terutama oleh yang tidak dapat.'],
  kosong:['Siang ini court kosong. Mas Udin main lawan tembok, dan kalah.','"Saya jago lho di sini." Buktinya? "Ya, perasaan saya."']};
-function bisikKunci(){const L=KK.filter(k=>nyala[k]()>.2),k=L.length<2&&Math.random()<.5?'kosong':one(L);if(k)say(one(BISIK[k]))}
+function bisikKunci(){if(G.pst)return;const L=KK.filter(k=>nyala[k]()>.2),k=L.length<2&&Math.random()<.5?'kosong':one(L);if(k)say(one(BISIK[k]))}
 // yang kalah turnamen mencari tempat latihan
 function dendam(ps){G.buzz=(G.buzz||0)+.012*ps;if(jalan('academy')){const n=Math.round(ps*.3);G.murid=lim(G.murid+n,0,16*G.courts);return`${n} peserta yang kalah langsung daftar Padel academy. Balas dendamnya dijadwalkan.`}return'Yang kalah bertanya, "Di sini ada kelas nggak?" Belum ada. Mereka latihan di tempat sebelah.'}
 // ---------- drama di sekitar empat kunci: lucu dulu, pelajarannya menyusul

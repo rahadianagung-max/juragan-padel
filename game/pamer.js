@@ -9,7 +9,7 @@ const PANGKAT=[
  {n:'Sultan Padel',d:'Punya 6 court, semua cicilan lunas',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Enam court, nol cicilan. Silakan screenshot.','Bank menelepon. Saya yang sibuk.','"Cuma enam court kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
-const pangkatKini=()=>G.raja?6:G.cab.some(v=>!v.buka)?5:G.courts>=6&&!cicil(G)?4:G.life>1500?3:G.life>600?2:G.life>150?1:0;
+const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:G.courts>=6&&!cicil(G)?4:G.life>1500?3:G.life>600?2:G.life>150?1:0;
 // pangkat yang sudah diraih tidak turun lagi
 const pangkat=()=>Math.max(G.pk,pangkatKini());
 const RANK=()=>PANGKAT[pangkat()].n;
@@ -56,7 +56,7 @@ function kalung(q,x,y,n){const l=PANGKAT[n].l,lapis=[1,1,1,1,1,2,3][n];
  lingkar(q,x,y+6,24);q.lineWidth=20;q.strokeStyle='#14213d';q.stroke();q.lineWidth=12;q.strokeStyle=logam(q,x,y,24,l);q.stroke()}
 // ---------- isi kartu
 const kotaBuka=()=>G.cab.filter(v=>!v.buka);
-function angkaPamer(){const c=kotaBuka(),court=G.courts+c.reduce((s,v)=>s+v.n,0),member=Math.round(G.member+c.reduce((s,v)=>s+(v.member||0),0)),bln=Math.max(1,G.month-1);
+function angkaPamer(){if(G.pst)return diPusat(angkaPamer);const c=kotaBuka(),court=G.courts+c.reduce((s,v)=>s+v.n,0),member=Math.round(G.member+c.reduce((s,v)=>s+(v.member||0),0)),bln=Math.max(1,G.month-1);
  return{laba:G.life,bln,setara:G.life>=10?`Setara ${num(Math.round(G.life/.025/100)*100,0)} es kopi susu @Rp25 rb`:G.life<0?'Boncos dulu, gaya tidak boleh ikut turun':'Baru buka, sudah sombong',
   st:[[String(court),c.length?`court di ${c.length+1} kota`:'court'],[num(member,0),'member'],[Math.round(G.occL*100)+'%','court terisi'],G.best>0?[rp(G.best),'rekor sebulan']:[Math.round(rataPuas())+'%','pemain puas']]}}
 const muat=(q,t,w,s,f)=>{do q.font=f(s);while(q.measureText(t).width>w&&(s-=2)>18);return s};

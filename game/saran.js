@@ -28,21 +28,21 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(asing()>.1)T(rugi?86:50,`Tempatmu mewah tapi namanya belum dikenal. Undang komunitas atau influencer, dan pasang tarif sekitar Rp${wajar} rb dulu.`);
  if(ut>masuk*.35)T(rugi?72:40,`Cicilan makan ${Math.round(ut/masuk*100)}% pemasukan. ${G.bank>0&&G.cash>3*tp?'Kasmu lega, bayar sebagian utang bank supaya cicilan turun.':'Tahan utang baru dulu.'}`);
  const at=biayaAturan(G);if(at&&(rugi||at>masuk*.12))T(rugi?68:35,`Aturan main yang berbayar makan ${rp(at)} per bulan. Matikan yang paling sedikit disukai pemain.`);
- if(L.rusak>8&&!G.up.udin)T(50,`Perbaikan court habis ${rp(L.rusak)}. Mas Udin memotongnya jadi separuh.`);
+ if(L.rusak>8&&!G.up.udin&&!G.pst)T(50,`Perbaikan court habis ${rp(L.rusak)}. Mas Udin memotongnya jadi separuh.`);
  for(const u of FASU)if(G.up[u.k]&&(L.fasK[u.k]||0)<u.g)T(48,`${u.n} baru masuk ${rp(L.fasK[u.k]||0)}, gajinya ${rp(u.g)}. Butuh court yang lebih ramai.`);
  if(jalan('academy')&&L.kelas<PROG.academy.g&&G.murid>8)T(46,`Iuran academy ${rp(L.kelas)} belum menutup gaji coach ${rp(PROG.academy.g)}.`);
- for(const[t,v,c]of R.cab)if(v<0)T(66,`${t} rugi ${rp(-v)}. Coba kebijakan Hemat, atau ganti manajernya.`);
+ for(const[t,v,c]of R.cab)if(v<0)T(66,c?`${t} rugi ${rp(-v)}. Ganti manajernya, atau ambil alih sendiri sementara.`:`${t} rugi ${rp(-v)}. Ganti penjaganya, atau pulang dulu.`);
  if(L.tolak>1.2)T(64,G.courts<CFG.maxCourt?`Banyak yang pulang karena court penuh. ${G.cash-courtCost()>=2*tp?'Kasmu cukup, saatnya tambah court.':maks2()>=courtCost()/2?'Pinjaman kedua bisa bantu tambah court.':'Kumpulkan kas buat tambah court, atau naikkan tarif sedikit.'}`:'Banyak yang pulang karena penuh. Naikkan tarif sedikit demi sedikit.');
  if(G.babak===2&&G.kondisi<60)T(76,`Kondisi court tinggal ${Math.round(G.kondisi)}%. Renovasi ${rp(biayaReno())} di Kantor Juragan sebelum pemain kabur.`);
  if(G.babak===2&&!G.tanah&&G.sewaM-G.month<=1&&G.sewaM>=G.month)T(62,`Pemilik tanah sebentar lagi datang menaikkan sewa. Siapkan ${rp(Math.round(sewaG(G)*3))} kalau mau kontrak panjang yang naiknya kecil.`);
  if(G.babak===2&&!G.tanah&&G.cash-hargaTanah()>=2*tp)T(37,`Kasmu cukup untuk membeli tanah. Sewa ${rp(sewaG(G))} per bulan bisa hilang selamanya.`);
- if(L.nGg-L.beres>=2&&!G.up.resep)T(L.nGg-L.beres>4?71:52,`${L.nGg-L.beres} dari ${L.nGg} court macet dibiarkan sampai pemainnya pulang. Ketuk lebih cepat, atau pekerjakan Mbak Resepsionis galak.`);
+ if(L.nGg-L.beres>=2&&!G.up.resep&&!G.pst)T(L.nGg-L.beres>4?71:52,`${L.nGg-L.beres} dari ${L.nGg} court macet dibiarkan sampai pemainnya pulang. Ketuk lebih cepat, atau pekerjakan Mbak Resepsionis galak.`);
  for(const x of G.mas||[])if(!redamM(x))T(73-(MASALAH[x.k].lama?20:0),`Masalah "${MASALAH[x.k].n}" belum beres dan makin parah. Lihat jalan keluarnya di layar Rencana.`);
  if(R.share<.5)T(56,`Pesaing mengambil ${Math.round(100-R.share*100)}% pengunjung. Lawan lewat kepuasan dan fasilitas, bukan perang harga.`);
- {const k=kunciMati();if(k&&(L.setia<.85||loyalG()<.6)&&(k!=='turnamen'||G.member>=PROG.turnamen.m)&&(G.month>2))T(L.setia<.8?74:55,`${L.setia<.9?Math.round(100-L.setia*100)+'% member berhenti bulan ini. ':''}${KUNCI[k].m}`)}
+ {const k=kunciMati();if(k&&!G.pst&&(L.setia<.85||loyalG()<.6)&&(k!=='turnamen'||G.member>=PROG.turnamen.m)&&(G.month>2))T(L.setia<.8?74:55,`${L.setia<.9?Math.round(100-L.setia*100)+'% member berhenti bulan ini. ':''}${KUNCI[k].m}`)}
  if(rataPuas()<50)T(58,'Pemain mulai kesal, bulan depan bisa makin sepi. Ketuk deretan wajah saat main untuk melihat sebabnya.');
  if(G.fame<18)T(38,'Orang mulai lupa tempatmu. Undang komunitas atau bikin turnamen.');
- if(!rugi){const u=FASU.filter(u=>!G.up[u.k]&&G.cash-u.c>=2*tp).map(u=>[u,kiraFas(u,G,R.occ)-u.g]).filter(x=>x[1]>3).sort((a,b)=>a[0].c/a[1]-b[0].c/b[1])[0];if(u)T(36,`${u[0].n} bisa menambah ±${rp(Math.round(u[1]))} per bulan. Modalnya ${rp(u[0].c)}.`)}
+ if(!rugi&&!G.pst){const u=FASU.filter(u=>!G.up[u.k]&&G.cash-u.c>=2*tp).map(u=>[u,kiraFas(u,G,R.occ)-u.g]).filter(x=>x[1]>3).sort((a,b)=>a[0].c/a[1]-b[0].c/b[1])[0];if(u)T(36,`${u[0].n} bisa menambah ±${rp(Math.round(u[1]))} per bulan. Modalnya ${rp(u[0].c)}.`)}
  if(!S.length||(!rugi&&S.length<2))T(10,rugi?'Bulan ini dekat impas. Tambah sedikit pengunjung sudah cukup.':'Bulan ini sehat. Simpan sebagian laba, jangan langsung dihabiskan.');
  const st=G.cash<0||(rugi&&G.cash<-n*3)?['bahaya','Bahaya boncos']:rugi||G.cash<1.5*tp?['waspada',rugi?'Waspada, bulan ini tekor':'Waspada, kas tipis']:['aman','Aman'];
  return{st,kas:G.cash/Math.max(1,tp),t:S.sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}}
