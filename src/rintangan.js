@@ -21,7 +21,7 @@ const kaliK=h=>{const k=kabarK(G);if(!k)return 1;const m=k.f(h);return m<1&&reda
 const opsK=g=>{const k=kabarK(g);return(g.opsX||1)*(k&&k.ops||1)*opsM(g)};
 function pilihKabar(){G.kabM=G.month;G.upah=0;if(G.month>12&&(G.month-1)%12===0&&(G.opsX||1)<1.7){G.opsX=(G.opsX||1)*1.07;G.upah=1}
  if(G.month<3||Math.random()<.22){G.kabar='';return}const enak=Math.random()<.16,L=Object.keys(KABAR).filter(k=>!!KABAR[k].enak===enak&&!(G.kabL||[]).includes(k)&&!(k==='hujan'&&G.atap));G.kabar=one(L.length?L:['bola']);G.kabL=[...(G.kabL||[]),G.kabar].slice(-6)}
-function kartuKabar(L){const k=kabarK(G);if(!k&&!G.upah)return'';const ok=k&&redamK(L),nm=(k&&k.lawan||[]).map(x=>PROG[x].s||PROG[x].n);
+function kartuKabar(L){const k=kabarK(G);if(!k&&!G.upah)return'';const ok=k&&redamK(L),nm=(k&&k.lawan||[]).filter(terbuka).map(x=>PROG[x].s||PROG[x].n);
  return`<div class="kbr ${k&&k.enak?'enak':ok?'redam':''}"><small>Kabar bulan ini</small>${k?`<h3>${k.n}</h3><p>${k.t}</p><p><b>${k.e}.</b></p>${nm.length||k.atap?`<p class="lw">${ok?'Sudah diredam, dampaknya tinggal sepertiga.':'Bisa diredam dengan: '+(k.atap?'atap court':nm.join(' atau '))+'.'}</p>`:''}`:''}${G.upah?`<p><b>Upah minimum naik.</b> Biaya operasional +7% mulai sekarang.</p>`:''}</div>`}
 // ---------- gangguan di court: court macet sampai diketuk. n: tulisan di court, k: jumlah ketukan
 const GANGGU=[

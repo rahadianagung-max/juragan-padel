@@ -47,6 +47,8 @@ const UPS=[
  {k:'tunggu',n:'Ruang tunggu + AC',c:40,g:1,d:'Pengunjung nggak ngomel saat court penuh. Colokan cuma satu.'},
  {k:'prime',n:'Harga jam prime',c:30,g:0,d:'Tarif naik 25% jam 17.00-21.00. Idenya dari ojol pas hujan.'},
  {k:'redam',n:'Peredam suara',c:90,g:0,d:'Emosi warga naik 65% lebih lambat. Bunyi "pok" jadi "puk".'},
+ {k:'lounge',n:'Lounge VIP',c:350,g:10,lv:1,b:g=>g.member*.13,d:'Sofa kulit, handuk hangat, dan pelayan yang tahu namamu. Kartu VIP-nya lebih sering dipamerkan daripada dipakai.'},
+ {k:'es',n:'Kolam es dan sauna',c:280,g:7,lv:1,m:1.5,d:'Habis kalah, berendam di air 4 derajat. Teriakannya terdengar sampai parkiran.'},
  {k:'neon',n:'Neon "Good Vibes Only"',c:35,g:1,d:'Pengunjung naik 8%. Vibes tidak dijamin.'}];
 const EVENTS=[ // when: syarat muncul; tiap pilihan mengembalikan kalimat hasil
  {k:'parkir',first:1,t:'Tukang parkir liar muncul',b:'"Mundur, terus, kiri dikit, op!" Tidak ada yang menyuruh dia. Pelanggan bayar dua kali dan mulai cemberut.',when:()=>G.month>1&&!G.liar,

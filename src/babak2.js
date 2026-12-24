@@ -8,13 +8,14 @@ const biayaReno=()=>Math.round(G.courts*COURT[G.jenis].c*.25*(100-G.kondisi)/60)
 const peluangRusak=g=>COURT[g.jenis].rusak*(g.babak===2?1+Math.max(0,80-g.kondisi)/40:1);
 const usangPuas=i=>G.babak===2&&G.kondisi<60?-(60-G.kondisi)*.45*[.6,1.1,.7,.9][i]:0;
 const mega=()=>G.rival.find(v=>v.mega);
-const ausBulan=()=>{if(G.babak===2)G.kondisi=Math.max(0,G.kondisi-B2.aus[G.jenis]*(.5+R.occ))};
-const siapBabak=()=>G.month>=8&&(G.courts>=5||G.cab.some(v=>!v.buka)||G.life>1500);
+const ausBulan=()=>{if(G.babak===2)G.kondisi=Math.max(0,G.kondisi-B2.aus[G.jenis]*(.5+R.occ)*(G.ringan&&G.life<JALUR[3].l?.6:1))};
+const siapBabak=()=>lvl()>=4;
 // modal Court-porasi Raya menyesuaikan: saat datang, porsimu ditekan ke sekitar sasaran
-function kuatMega(sasaran){const me=tarikKu(),ln=G.rival.reduce((s,v)=>s+tarikRival(v),0),satu=tarikRival({q:1,fas:4,price:Math.round(fairOf(G)*.97/5)*5,promo:0});return lim((me/sasaran-me-ln)/satu,1.2,2.6)}
+function kuatMega(sasaran){const me=tarikKu(),ln=G.rival.reduce((s,v)=>s+tarikRival(v),0),satu=tarikRival({q:1,fas:4,price:Math.round(fairOf(G)*.97/5)*5,promo:0});return lim((me/sasaran-me-ln)/satu,sasaran>.6?.6:1.2,2.6)}
 function masukMega(sasaran){if(G.rival.length>=3){const x=[...G.rival].sort((a,b)=>a.hp-b.hp)[0];G.rival=G.rival.filter(v=>v!==x)}const q=kuatMega(sasaran);G.rival.push({n:'Court-porasi Raya',x:.97,q,col:'#14213d',d:'Cabangnya 27, sisanya masih rencana. Direkturnya belum pernah pegang raket.',price:Math.round(fairOf(G)*.97/5)*5,fas:4,promo:1,hp:1e9,mega:1});G.megaK=B2.kuat;G.megaM=G.month;G.megaA='';pasar()}
-function mulaiBabak(){G.babak=2;G.babakM=G.month;G.kondisi=72;G.sewaM=G.month+2;masukMega(.43);paused=true;const m=$('mbox'),L=[['Court-porasi Raya datang','Jaringan raksasa buka di seberang jalan. Mereka pergi kalau kamu terus pegang 45% pengunjung.'],['Sewa lahan naik tiap tahun','Pemilik tanah sudah lihat parkiranmu penuh. Tanahnya bisa dibeli kalau kasmu kuat.'],['Court mulai menua','Karpet dan kaca aus tiap bulan. Court usang sering rusak dan bikin kesal, jadi renovasi sebelum di bawah 60%.']];
- m.innerHTML=`<h2>Babak 2: kamu mulai diperhitungkan</h2><p>Bisnismu sudah besar, dan semua orang menyadarinya. Termasuk yang tidak diundang.</p><ol class="tj">${L.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="note" style="margin-bottom:14px">Ketiganya bisa dipantau di Kantor Juragan.</p><button class="btn" id="bt">Siapa takut</button>`;
+// yang naik level 4 karena lama bertahan (labanya belum besar) dapat versi yang lebih ringan
+function mulaiBabak(){G.babak=2;G.babakM=G.month;const kecil=G.life<JALUR[3].l;G.kondisi=kecil?86:72;G.sewaM=G.month+(kecil?5:2);masukMega(kecil?.72:.43);G.ringan=kecil?1:0;paused=true;const m=$('mbox'),L=[['Court-porasi Raya datang','Jaringan raksasa buka di seberang jalan. Mereka pergi kalau kamu terus pegang 45% pengunjung.'],['Sewa lahan naik tiap tahun','Pemilik tanah sudah lihat parkiranmu penuh. Tanahnya bisa dibeli kalau kasmu kuat.'],['Court mulai menua','Karpet dan kaca aus tiap bulan. Court usang sering rusak dan bikin kesal, jadi renovasi sebelum di bawah 60%.']];
+ m.innerHTML=`<h2>Babak 2: kamu mulai diperhitungkan</h2><p>Namamu sudah dikenal, termasuk oleh yang tidak diundang.</p><ol class="tj">${L.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="note" style="margin-bottom:14px">Ketiganya bisa dipantau di Kantor Juragan.</p><button class="btn" id="bt">Siapa takut</button>`;
  $('modal').hidden=false;m.scrollTop=0;snd('bad');$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0;rencana()}}
 function pemilikTanah(){const s=sewaG(G),dp=Math.round(s*3),ht=hargaTanah(),naik=x=>{G.sewaX=(G.sewaX||1)*x;return rp(sewaG(G))};G.sewaM=G.month+B2.tahun;
  const o=[['Terima, sewa naik 25%',()=>`Sewanya jadi ${naik(1.25)} per bulan. Beliau pamit sambil menghitung mobil di parkiran.`]];

@@ -20,6 +20,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
 - `src/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
 - `src/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
+- `src/level.js`: level pemain, fitur yang terbuka bertahap, kabar burung, peta level, dan tantangan level 5 (pajak) dan 7 (penantang takhta)
 - `src/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `src/cabang.js`: cabang di kota lain
 - `src/eksib.js`: match exhibition, pro Spanyol di pusat dan artis ibu kota di cabang
@@ -31,7 +32,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
 - `src/tujuan.js`: target pemain
 - `src/saran.js`, `src/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
-- `src/babak2.js`: tantangan tahap akhir
+- `src/babak2.js`: tantangan level 4 (Court-porasi Raya, sewa naik, court menua)
 - `src/game.js`: alur utama
 
 ## Catatan

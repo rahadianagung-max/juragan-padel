@@ -18,7 +18,7 @@ const tolakYouth=L=>!jalan('academy')?'Butuh academy':blnAc()<YT.bln?`Academy ${
 function mulaiYouth(){G.anak=YT.awal;G.ytM=G.month;say('Delapan anak datang. Yang ikut turun dari mobil ada 21 orang.')}
 function tutupYouth(){G.prog=G.prog.filter(p=>p.k!=='youth');G.anak=0}
 // akhir bulan: hitung umur academy, sebut hasil youth, lalu siapkan satu cerita untuk bulan depan
-function bulanYouth(L){const b=blnAc();G.acB=jalan('academy')?b+1:0;if(G.acB===YT.bln&&!jalan('youth'))L.hasil.push('Academy genap 3 bulan, youth academy sudah bisa dibuka');if(!jalan('youth'))return;
+function bulanYouth(L){const b=blnAc();G.acB=jalan('academy')?b+1:0;if(G.acB===YT.bln&&!jalan('youth'))L.hasil.push(terbuka('youth')?'Academy genap 3 bulan, youth academy sudah bisa dibuka':`Academy genap 3 bulan. Youth academy terbuka di level ${FITUR.youth}`);if(!jalan('youth'))return;
  if(G.atlet)nama(1.5*Math.min(3,Math.ceil(G.atlet/2)));if(L.ortu>=1)L.hasil.push(`Youth academy: ${Math.round(G.anak)} anak, ${Math.round(L.ortu)} orang tua jadi member`);
  if(!G.ekor.some(e=>YK.includes(e.k)||YJ.includes(e.k))&&Math.random()<.8){const s=G.ytL||[],P=[...YK,...(!G.pst&&tim().length?YJ:[])].filter(k=>!s.includes(k)&&(k!=='atletjr'||G.month-(G.ytM||0)>=1&&G.anak>=12)),k=P.includes('atletjr')&&Math.random()<.5?'atletjr':one(P.length?P:YK.slice(1));G.ytL=[...s,k].slice(-5);G.ekor.push({k,m:G.month+1})}}
 const YK=['atletjr','keluarga','nunggu','pagar','kelupaan','jersey'];
