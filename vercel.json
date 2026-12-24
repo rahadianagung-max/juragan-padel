@@ -1,0 +1,5 @@
+{
+  "git": { "deploymentEnabled": { "claude/*": false } },
+  "redirects": [{ "source": "/", "destination": "/game", "permanent": false }],
+  "rewrites": [{ "source": "/game", "destination": "/game/index.html" }]
+}

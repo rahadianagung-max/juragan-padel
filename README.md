@@ -1,1 +1,22 @@
-# juragan-padel
+# Juragan Padel
+
+Game manajemen lapangan padel di browser HP, dari Trekkr. Dimainkan di https://trekkr.online/game
+
+HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
+
+## Isi
+- `game/index.html`: halaman, gaya, dan urutan pemuatan skrip
+- `game/data.js`: angka dasar (lokasi, court, fasilitas, program)
+- `game/art.js`: gambar lapangan
+- `game/puas.js`: kepuasan pemain
+- `game/drama.js`: kejadian lucu di lapangan
+- `game/cabang.js`: cabang di kota lain
+- `game/tujuan.js`: target pemain
+- `game/saran.js`, `game/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
+- `game/babak2.js`: tantangan tahap akhir
+- `game/game.js`: alur utama
+
+## Catatan
+- Berkas harus tetap di folder `game/`, karena trekkr.online/game mengambil isinya dari alamat `/game/...`.
+- Progres pemain tersimpan di browser untuk alamat trekkr.online. Jangan alihkan pemain ke alamat lain, nanti progresnya hilang.
+- Push ke `main` langsung terpasang di Vercel. Branch `claude/*` tidak dipasang, supaya hemat jatah.
