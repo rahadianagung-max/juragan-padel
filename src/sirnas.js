@@ -13,7 +13,7 @@ const siapSir=()=>[
  ['Data level pemain',(G.papan?.6:0)+(jalan('regular')||G.siapL.includes('regular')?.4:0),G.papan?jalan('regular')||G.siapL.includes('regular')?'Lengkap':'Tanpa liga':'Tidak ada','Pasang Leaderboard dan jalankan Liga Trekkr.'],
  ['Fasilitas',lim((nFas()+(G.atap?1.5:0))/5,0,1),`${nFas()} fasilitas${G.atap?', beratap':''}`,'Tambah fasilitas di Kantor Juragan.'],
  ['Nama dan kepuasan',lim(G.fame/140+rataPuas()/200,0,1),`Puas ${Math.round(rataPuas())}%`,'Naikkan nama lewat promosi dan jaga pemain tetap puas.']];
-const nilaiSiap=()=>siapSir().reduce((s,x)=>s+x[1],0)*15+Math.min(3,G.atlet||0)*3;
+const nilaiSiap=()=>siapSir().reduce((s,x)=>s+x[1],0)*15+Math.min(3,Math.ceil((G.atlet||0)/2))*3;
 const peluangSir=()=>{const v=nilaiSiap()+10-3*Math.min(3,sirG().n);return v<60?['Kecil','bad']:v<72?['Lumayan','']:['Besar','ok']};
 const alasanSir=()=>{const s=sirG();return G.courts<SIRB.court?`Butuh ${SIRB.court} court`:G.month<s.lagi?`Bisa lagi bulan ${s.lagi}`:G.cash<SIRB.pitch?'Uang kurang':''};
 // hak tuan rumah hangus kalau tidak digelar; selama juragan bertugas di cabang, batasnya ikut mundur
