@@ -18,7 +18,7 @@ HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
 - `game/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `game/cabang.js`: cabang di kota lain
 - `game/eksib.js`: match exhibition, pro Spanyol di pusat dan artis ibu kota di cabang
-- `game/sirnas.js`: pitching Sirkuit Nasional ke PBPI (mulai 4 court) dan jadi tuan rumahnya
+- `game/sirnas.js`: pitching Sirkuit Nasional ke PDPI (mulai 4 court) dan jadi tuan rumahnya
 - `game/drama3.js`: drama khas kota cabang
 - `game/daerah.js`: komentar pemain cabang dalam bahasa daerah beserta artinya
 - `game/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
