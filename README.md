@@ -14,6 +14,7 @@ HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
 - `game/sponsor.js`: sponsor plesetan, tawaran dan nego, kontrak, logo, plus dramanya
 - `game/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
 - `game/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
+- `game/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
 - `game/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `game/cabang.js`: cabang di kota lain
 - `game/tujuan.js`: target pemain
