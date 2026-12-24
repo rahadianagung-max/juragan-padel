@@ -189,11 +189,10 @@ function bust(){const o=G,S=o.bank+o.bank2>0&&o.bank+o.bank2>=o.inv?['Court disi
  G=fresh(o.runs+1);G.sound=o.sound;G.dseen=o.dseen;save();show('report');$('copy').onclick=e=>copy(e.target,txt);$('again').onclick=()=>{D=null;buildPage()}}
 // ---------- modal & rencana bangun
 let D=null;
-const PRE={aman:{nm:'Aman',mobil:1,mertua:1,bank:750,inv:0,t:'bagi'},imbang:{nm:'Seimbang',mobil:1,mertua:0,bank:1250,inv:1000,t:'bagi'},nekat:{nm:'Nekat',mobil:1,mertua:1,bank:2500,inv:2000,t:'janji'},sultan:{nm:'Sultan',mobil:1,mertua:1,bank:3500,inv:3000,t:'bagi'}};
 const tabung=()=>500+Math.min(G.runs,6)*50,dana=()=>tabung()+(D.mobil?200:0)+(D.mertua?400:0)+D.bank+D.inv;
 const asG=()=>Object.assign(fresh(),{merek:(D.merek||'').trim()||usul(),loc:D.loc,jenis:D.jenis,courts:D.n,up:D.up,parkir:D.parkir,bank:D.bank,bankP:D.bank/tenorB(D.bank),mertua:D.mertua?400:0,inv:D.inv,invT:D.inv?D.t:'',invLeft:24});
 const MAKSDANA=()=>tabung()+200+400+BANKP.at(-1)+INVP.at(-1);
-const siapD=()=>{if(!D){D={loc:'ruko',jenis:'tiongkok',n:2,atap:0,izin:1,parkir:1,up:{}};Object.assign(D,PRE.aman,{pre:'aman',merek:usul()})}};
+const siapD=()=>{if(!D){D={loc:'ruko',jenis:'tiongkok',n:2,atap:0,izin:1,parkir:1,up:{},mobil:0,mertua:0,bank:0,inv:0,t:'bagi',merek:usul()}}};
 const biaya=()=>COURT[D.jenis].c*D.n+(D.atap?CFG.atap*D.n:0)+CFG.dasar+(D.izin?CFG.izin:0)+sewaLahan(D.loc,D.n)*CFG.deposit+UPS.reduce((s,u)=>s+(D.up[u.k]?u.c:0),0);
 // langkah 1: pilih mau membangun apa; ke: bagian yang dituju saat kembali dari halaman modal
 function buildPage(ke){siapD();mode='plan';snap(buildPage);const g=Object.assign(asG(),{bank:0,mertua:0,inv:0,invT:''}),harga=Math.round(fairOf(g)/10)*10,be=impas(g,harga),b=biaya(),lebih=b-MAKSDANA(),kurang=D.modal?b-dana():0;
@@ -226,8 +225,7 @@ function modalPage(){siapD();D.modal=1;mode='plan';snap(modalPage);
  $('plan').innerHTML=`<div class="top"><div><small>Langkah 2 dari 3</small><h2>Kumpulkan uangnya</h2></div></div><div class="body">
  <div class="goal" style="margin:0 0 16px"><small>${(D.merek||'').trim()||'Tanpa nama'}: ${D.n} court ${COURT[D.jenis].n}, ${LOC[D.loc].n}</small><h3 style="display:flex;justify-content:space-between;gap:10px"><span>Butuh ${rp(b)}</span><span style="flex:none;color:${sisa<0?'#ff9b8f':'#5fe39a'}">${sisa<0?'Kurang '+rp(-sisa):'Cukup'}</span></h3><div class="bar"><i style="width:${lim(ada/b*100,0,100)}%;background:${sisa<0?'var(--yel)':'#2fbf78'}"></i></div>
  ${sisa<0?`<p style="margin:10px 0 8px;font-size:14px;font-weight:600">Cari uang lagi di bawah, atau kecilkan bangunannya:</p><div class="hm">${hematD().map(([k,n,v])=>`<button data-ke="${k}"><b>${n}</b><span>hemat sampai ${rp(v)}</span></button>`).join('')}</div>`:''}</div>
- <h3>Paket cepat</h3><div class="pk h3 h2">${Object.entries(PRE).map(([k,p])=>{const o=D;D={...D,...p};const t=dana();D=o;return`<button data-pre="${k}" class="${D.pre===k?'on':''}"><b>${p.nm}</b><em>${rp(t)}</em><span style="font-weight:600;color:${t<b?'var(--red)':'#0a7a43'}">${t<b?'Kurang':'Cukup'}</span></button>`}).join('')}</div>
- <h3>Atau racik sendiri</h3><div class="pk">
+ <h3>Sumber uang</h3><div class="pk">
  ${src(1,'','Tabungan',rp(tabung()),'Hasil bertahun-tahun nggak ngopi.')}
  ${src(D.mobil,'','Jual mobil','+Rp200 jt','Tanpa cicilan. Survei lokasi naik ojol.',mini('mobil',[[0,'Jangan'],[1,'Jual']],D.mobil))}
  ${src(D.mertua,'','Pinjam mertua','+Rp400 jt','Cicil Rp10 jt/bulan, tanpa bunga. Bunganya berupa pertanyaan.',mini('mertua',[[0,'Jangan'],[1,'Pinjam']],D.mertua))}
@@ -236,8 +234,8 @@ function modalPage(){siapD();D.modal=1;mode='plan';snap(modalPage);
  </div></div><div class="foot"><div class="sum"><div>Terkumpul<b>${rp(ada)}</b></div><div>${sisa<0?'Kurang':'Sisa buat pembukaan'}<b class="${sisa<60?'bad':''}">${rp(Math.abs(sisa))}</b></div><div style="grid-column:1/-1">${sisa<0?'Uangnya belum cukup buat bangunan ini. Cari lagi, atau ubah bangunannya.':tipis?'Sisa kas tipis, bulan pertama biasanya belum untung.':`Cicilan ${rp(cicil(g))}/bln. Court harus terisi <b style="display:inline" class="${be>=.6?'bad':''}">${Math.round(be*100)}%</b> (${ris})`}</div></div>
  <div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button class="btn alt" id="bk" style="margin:0;padding-left:16px;padding-right:16px">Ubah bangunan</button><button class="btn" id="ok2" style="margin:0" ${sisa<0?'disabled':''}>${sisa<0?'Uang kurang':'Bangun!'}</button></div></div>`;
  keep('plan');
- $('plan').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{Object.assign(D,PRE[b.dataset.pre],{pre:b.dataset.pre});modalPage()});$('plan').querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>buildPage(b.dataset.ke));
- $('plan').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D[b.dataset.k]=isNaN(v)?v:+v;D.pre='';modalPage()});$('bk').onclick=()=>buildPage();
+ $('plan').querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>buildPage(b.dataset.ke));
+ $('plan').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D[b.dataset.k]=isNaN(v)?v:+v;modalPage()});$('bk').onclick=()=>buildPage();
  $('ok2').onclick=()=>{if(sisa<0)return;const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.courtAwal=D.n;G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=sisa;G.modal=dana();G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:D.t,bunga:0,bagi:0,sejak:1};G.price=Math.round(harga/10)*10;G.month=1;save();proyek()}}
 function proyek(){const M=[['Tiga bulan kemudian...','Kaca sempat terpasang terbalik. Mandor pulang kampung dua kali. Entah bagaimana, '+merek()+' akhirnya berdiri.'],['Akhirnya jadi juga','Tukang bilang "minggu depan beres" selama sebelas minggu. Minggu ke-12 dia benar, dan spanduk '+merek()+' dipasang.']],m=one(M);hide();mode='title';hud();ask(m[0],m[1],[['Susun rencana pembukaan',()=>{rencana();bukaTujuan(1);return null}]])}
 // ---------- rencana bulanan: program dipilih sebelum bulan dibuka
