@@ -10,6 +10,7 @@ HTML, CSS, dan JavaScript biasa: tanpa build, tanpa framework, tanpa dependensi.
 - `game/art.js`: gambar lapangan
 - `game/puas.js`: kepuasan pemain
 - `game/drama.js`: kejadian lucu di lapangan
+- `game/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
 - `game/cabang.js`: cabang di kota lain
 - `game/tujuan.js`: target pemain
 - `game/saran.js`, `game/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi

@@ -227,9 +227,9 @@ for(const d of DRAMA){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
 const isiD=x=>typeof x==='function'?x():x;
 function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x!==e);const d=DRAMA.find(d=>d.k===e.k);if(!d.when||d.when())return d}
  // aturan yang sudah berlaku mencegah dramanya muncul lagi
- const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
+ const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
 // dua drama per turnamen: hari pertama siluman atau goodie bag, lalu bad call atau siluman yang belum muncul
-function dramaTurnamen(T){const a=T.d1?(T.d1==='siluman'||Math.random()<.5?'badcall':'siluman'):one(['siluman','goodie']);if(!T.d1)T.d1=a;else T.d2=a;R.drAt=1e9;return dramaPemain(DRAMA.find(d=>d.k===a))}
+function dramaTurnamen(T){const a=T.d1?(T.d1==='siluman'||Math.random()<.5?'badcall':'siluman'):!T.d1&&Math.random()<(jalan('academy')?.4:.15)?'kudahitam':one(G.papan&&jalan('regular')?['siluman','goodie','goodie']:['siluman','goodie']);if(!T.d1)T.d1=a;else T.d2=a;R.drAt=1e9;return dramaPemain(DRAMA.find(d=>d.k===a))}
 function dramaPemain(d=pilihDrama()){if(!d)return false;if(!d.x&&!d.tr)G.dseen.push(d.k);
  ask(isiD(d.t),isiD(d.b),d.o.map(o=>{const c=o.c||0,a=o.a&&ATURAN[o.a];return[isiD(o.l)+((a?` (aturan tetap, ${a.b(G)?rp(a.b(G))+'/bln':'gratis'})`:c?` (${c>0?'+':''}${rp(Math.abs(c))})`:'').replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt')),()=>{const v=isiD(o.p),p=puasG();if(c)money(c);if(o.a){G.atur[o.a]=1;G.kenal[o.a]=1}if(o.e)G.ekor.push({k:o.e,m:G.month+1});if(o.f)o.f();
   GK.forEach((g,i)=>p[g]=lim(p[g]+v[i],3,99));sinkron();G.kenang=G.kenang.filter(x=>x.k!==d.k);G.kenang.push({k:d.k,d:v.map(x=>x*.5),n:2});hud();return isiD(o.h)}]}),d);return true}

@@ -22,7 +22,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(rugi&&G.cash<-n*4)T(100,`Kas tinggal cukup ±${Math.max(0,Math.floor(G.cash/-n))} bulan kalau rugi terus. Bulan depan pilih program murah saja dan tunda belanja.`);
  else if(G.cash<2*tp)T(60,`Sisakan kas minimal ${rp(2*tp)}, cukup untuk 2 bulan biaya. Sekarang baru ${rp(G.cash)}.`);
  if(L.prog&&L.prog>masuk*.22&&(rugi||L.prog>Math.max(0,n)))T(rugi?92:45,`Program makan ${rp(L.prog)}, atau ${Math.round(L.prog/masuk*100)}% pemasukan. Bulan depan ambil yang murah dulu.`);
- if(R.occ<R.be){const kr=(R.be-R.occ)*jam*2,s=b[1]<.35?(jalan('academy')?'Siang paling sepi, coba Promo jam sepi.':'Siang paling sepi. Promo jam sepi atau Padel academy bisa mengisinya.'):b[3]<.5?'Malam masih longgar, coba Liga Mingguan Trekkr.':b[0]<.35?'Pagi masih kosong, coba Promo jam sepi.':'Undang komunitas untuk menambah pengunjung.';T(88,`Court terisi ${Math.round(R.occ*100)}%, padahal impas ${Math.round(R.be*100)}%. Kurang ±${Math.max(1,Math.round(kr))} jam main per hari. ${s}`)}
+ if(R.occ<R.be){const kr=(R.be-R.occ)*jam*2,s=b[1]<.4||b[0]<.4?(jalan('academy')?'Pagi dan siang masih longgar, coba Promo jam sepi.':'Pagi dan siang paling sepi. Padel academy mengisinya dengan murid rutin.'):b[3]<.5?'Malam masih longgar, coba Liga Mingguan Trekkr.':'Undang komunitas untuk menambah pengunjung.';T(88,`Court terisi ${Math.round(R.occ*100)}%, padahal impas ${Math.round(R.be*100)}%. Kurang ±${Math.max(1,Math.round(kr))} jam main per hari. ${s}`)}
  if(G.price/fair()>1.15)T(85,`Tarif Rp${G.price} rb kemahalan untuk kepuasan sekarang. Yang wajar sekitar Rp${wajar} rb.`);
  else if(G.price/fair()<.88&&R.occ>.7)T(70,`Court sudah ramai tapi tarifmu di bawah wajar. Naik Rp10 rb bisa menambah ±${rp(L.sewa/G.price*9)} per bulan.`);
  if(ut>masuk*.35)T(rugi?72:40,`Cicilan makan ${Math.round(ut/masuk*100)}% pemasukan. ${G.bank>0&&G.cash>3*tp?'Kasmu lega, bayar sebagian utang bank supaya cicilan turun.':'Tahan utang baru dulu.'}`);
@@ -36,7 +36,7 @@ function kumpulSaran(b){const L=R.log,n=R.net,S=[],T=(p,t)=>S.push([p,t]),tp=bia
  if(G.babak===2&&!G.tanah&&G.sewaM-G.month<=1&&G.sewaM>=G.month)T(62,`Pemilik tanah sebentar lagi datang menaikkan sewa. Siapkan ${rp(Math.round(sewaG(G)*3))} kalau mau kontrak panjang yang naiknya kecil.`);
  if(G.babak===2&&!G.tanah&&G.cash-hargaTanah()>=2*tp)T(37,`Kasmu cukup untuk membeli tanah. Sewa ${rp(sewaG(G))} per bulan bisa hilang selamanya.`);
  if(R.share<.5)T(56,`Pesaing mengambil ${Math.round(100-R.share*100)}% pengunjung. Lawan lewat kepuasan dan fasilitas, bukan perang harga.`);
- if(L.setia<.85)T(52,`${Math.round(100-L.setia*100)}% member berhenti bulan ini. ${G.papan?'Liga Mingguan Trekkr bikin mereka betah.':'Trekkr Leaderboard dan Liga bikin mereka betah.'}`);
+ {const k=kunciMati();if(k&&(L.setia<.85||loyalG()<.6)&&(k!=='turnamen'||G.member>=PROG.turnamen.m)&&(G.month>2))T(L.setia<.8?74:55,`${L.setia<.9?Math.round(100-L.setia*100)+'% member berhenti bulan ini. ':''}${KUNCI[k].m}`)}
  if(rataPuas()<50)T(58,'Pemain mulai kesal, bulan depan bisa makin sepi. Ketuk deretan wajah saat main untuk melihat sebabnya.');
  if(G.fame<18)T(38,'Orang mulai lupa tempatmu. Undang komunitas atau bikin turnamen.');
  if(!rugi){const u=FASU.filter(u=>!G.up[u.k]&&G.cash-u.c>=2*tp).map(u=>[u,kiraFas(u,G,R.occ)-u.g]).filter(x=>x[1]>3).sort((a,b)=>a[0].c/a[1]-b[0].c/b[1])[0];if(u)T(36,`${u[0].n} bisa menambah ±${rp(Math.round(u[1]))} per bulan. Modalnya ${rp(u[0].c)}.`)}

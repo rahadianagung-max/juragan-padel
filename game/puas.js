@@ -32,7 +32,7 @@ function faktor(g){const i=GK.indexOf(g),L=[],add=(k,d)=>{if(Math.abs(d)>=1)L.pu
  add('parkir',[[4,2,6,6],[0,0,0,-1],[-7,-4,-8,-10]][G.parkir][i]);if(G.atap)add('atap',RASA.atap[i]);
  for(const u of UPS)if(G.up[u.k]&&RASA[u.k])add(u.k,RASA[u.k][i]);
  for(const k in ATURAN)if(G.atur&&G.atur[k])add(k,RASA[k][i]);
- const P={...(G.progB||{})};if(G.papan)P.papan=1;for(const k in P){const d=RASA[k][i];add(k,d>0?d*bosanK(k):d)}
+ const P={...(G.progB||{})};if(G.papan)P.papan=1;for(const k in P){const d=rasaP(k)[i];add(k,d>0?d*bosanK(k):d)}add(...ukurPuas(i));
  if(G.antre>.05)add('antre',-G.antre*[14,12,12,24][i]*(G.up.tunggu?.45:1));if(tutup()<=20||G.early>0)add('tutup',[-1,-8,-4,-13][i]);if(G.liar==='jatah'||(R&&R.van))add('liar',-5);for(const x of G.kenang||[])add('d_'+x.k,x.d[i]);add('usang',usangPuas(i));add('manja',-Math.min(9,(G.month-1)*.6));
  return L.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))}
 // kesenangan yang ditumpuk makin tipis efeknya, kekesalan dihitung penuh
@@ -41,7 +41,7 @@ function puasMinggu(antre){G.antre=antre;const p=puasG();for(const k of GK)p[k]+
 // ---------- tampilan
 const warnaP=h=>h<42?'#e3222b':h<62?'#ffc91f':'#2fbf78';
 const wajah=(h,s=30)=>{const m=lim((h-50)/6,-6,6);return`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${warnaP(h)}" stroke="#14213d" stroke-width="2.6"/><circle cx="11" cy="13" r="2" fill="#14213d"/><circle cx="21" cy="13" r="2" fill="#14213d"/><path d="M9.500 ${21-m*.35}Q16 ${21+m} 22.500 ${21-m*.35}" fill="none" stroke="#14213d" stroke-width="2.600" stroke-linecap="round"/></svg>`};
-const sukaTeks=k=>{const r=RASA[k];if(!r)return'';const p=GK.filter((g,i)=>r[i]>=4).map(g=>GRUP[g].n),m=GK.filter((g,i)=>r[i]<=-4).map(g=>GRUP[g].n);return`<span class="sk">${p.length===4?'<i class="ps">Semua suka</i>':p.length?`<i class="ps">Suka: ${p.join(', ')}</i>`:''}${m.length?`<i class="mn">Kesal: ${m.join(', ')}</i>`:''}</span>`};
+const sukaTeks=k=>{const r=rasaP(k);if(!r)return'';const p=GK.filter((g,i)=>r[i]>=4).map(g=>GRUP[g].n),m=GK.filter((g,i)=>r[i]<=-4).map(g=>GRUP[g].n);return`<span class="sk">${p.length===4?'<i class="ps">Semua suka</i>':p.length?`<i class="ps">Suka: ${p.join(', ')}</i>`:''}${m.length?`<i class="mn">Kesal: ${m.join(', ')}</i>`:''}</span>`};
 const alasan=(g,n=2)=>{const L=faktor(g),t=x=>`<i class="${x.d>0?'ps':'mn'}">${x.d>0?'+':'-'} ${NAMA[x.k]}${x.d>0&&bosanK(x.k)<.7?' (mulai bosan)':''}</i>`;return[...L.filter(x=>x.d>0).slice(0,n),...L.filter(x=>x.d<0).slice(0,n)].map(t).join('')};
 const daftarPuas=(n=2)=>{const p=puasG();return GK.map(g=>`<div class="gp">${wajah(p[g],38)}<div><b>${GRUP[g].n} <em>${Math.round(p[g])}%</em></b>${n>1?`<small>Maunya ${GRUP[g].mau}.</small>`:''}<span class="sk">${alasan(g,n)||'<i>Biasa saja.</i>'}</span></div></div>`).join('')};
 function bukaPuas(){if(paused&&!beku)return;paused=true;const m=$('mbox');m.innerHTML=`<h2>Kata pemain</h2><p>Yang puas datang lebih sering dan mengajak teman. Yang kesal pindah ke sebelah.</p>${daftarPuas()}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0}}
