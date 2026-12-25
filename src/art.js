@@ -7,7 +7,7 @@ const lot=i=>[(i%2)*LA,(i>>1)*LB];
 function fit(){const r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);viewT=null}
 const ROWS=()=>Math.ceil(Math.min(CFG.maxCourt,G.courts+1)/2);
 function cam(n){const rows=ROWS(),A=2*LA-4,B=rows*LB-4,w=(A+B)*.9,h=(A+B)*.5;
- const u=Math.min((W-20)/w,H*.66/h),x=W/2-(A-B)/2*.9*u,y=H*.6-(A+B)/4*u;
+ const u=Math.min((W-20)/w,H*.66/h),x=W/2-(A-B)/2*.9*u,y=H*.625-(A+B)/4*u;
  if(!viewT)viewT=[u,x,y];else viewT=viewT.map((v,i)=>v+([u,x,y][i]-v)*.06);[U,OX,OY]=viewT}
 function poly(pts,f,s,lw=1){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(f){cx.fillStyle=f;cx.fill()}if(s){cx.strokeStyle=s;cx.lineWidth=lw;cx.stroke()}}
 function seg(p,q,c,lw){cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();cx.moveTo(...p);cx.lineTo(...q);cx.stroke()}
@@ -37,8 +37,6 @@ const RSPOT=[[-10,-10],[-1,-20],[-20,-1]],RKCL=[[8,-20],[-20,8],[17,-20],[-20,17
 const utamaR=()=>{const L=G.rival||[],m=L.filter(v=>v.mega);return[...m,...L.filter(v=>!v.mega)]};
 // papan nama lapangan pemain, berdiri di pinggir jalan kanan bawah, di atas pengatur tarif
 function plang(){if(!G.merek||mode==='title')return;const s=W<380?11:14;cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(G.merek).width+18,x=W-w/2-6,y=H-84;for(const d of[-.32,.32])seg([x+w*d,y+10],[x+w*d,y+34],'#1c2c4c',4);bubble(x,y,G.merek,'#e3222b','#fff',s,9);plangS(y-s-15)}
-// daftar pesaing di kiri atas, warnanya sama dengan gedung dan bilah pengunjung
-function daftarRival(){if(mode!=='play')return;const L=utamaR(),nl=L.length-3;if(nl>0){cx.font=`700 11px ${DISP}`;const t=`+${nl} lapangan lain`;bubble(60+cx.measureText(t).width/2+5,72+63,t,'#fffdf4','#14213d',11,5)}L.slice(0,3).forEach((v,i)=>{const t=v.n+' '+v.price+'rb'+(v.promo>0?', promo!':'');cx.font=`700 11px ${DISP}`;bubble(60+cx.measureText(t).width/2+5,72+i*21,t,v.col,'#fff',11,5)})}
 function rivalK(){utamaR().slice(3,3+RKCL.length).forEach((v,i)=>{const[a,b]=RKCL[i],h=4;box(a,b,7,7,h,'#ececec','#cfd3dc',v.col);box(a-.3,b-.3,7.6,7.6,.7,v.col,v.col,v.col,h)})}
 function rivals(){utamaR().slice(0,3).forEach((v,i)=>{const[a,b]=RSPOT[i],h=6;box(a,b,8,8,h,'#f4f4f4','#d5d8e0',v.col);box(a-.4,b-.4,8.8,8.8,.8,v.col,v.col,v.col,h);})}
 function crowd(){if(!R)return;const e=ROWS()*LB,n=Math.min(12,Math.round(R.crowd||0));for(let k=0;k<n;k++){const f=FOLK[(k*3+R.seed)%FOLK.length],x=1+(k%6)*3.4,y=e-2.2+(k>5?1.7:0),p=P(x,y);person(cx,p[0],p[1],U*3.6,f,TIERS[k%4].c,calm?0:now*3+k,k%2?1:-1)}
@@ -123,23 +121,22 @@ function scene(dt){now+=dt;if(!W)return;siapkan();cam(G.courts);
  const h=R?R.hour:16.5,night=h<17?0:h>19?1:(h-17)/2,dawn=h<8?(8-h)/2:0,dusk=h>15.5&&h<19?1-Math.abs(h-17.3)/1.8:0;
  const g=cx.createLinearGradient(0,0,0,H*.5);let top=mix('#3f9fe8','#131b4a',night),bot=mix('#c9ecfb','#3a3f86',night);if(dusk>0||dawn>0){const k=Math.max(dusk,dawn*.7);g.addColorStop(0,top);g.addColorStop(1,`rgba(255,${160-night*40|0},${95+night*30|0},1)`);cx.fillStyle=bot;cx.fillRect(0,0,W,H);cx.globalAlpha=Math.min(1,k);cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalAlpha=1}else{g.addColorStop(0,top);g.addColorStop(1,bot);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
  // gedung jauh
- const hy=P(-12,-12)[1];cx.fillStyle=mix('#8fbfdf','#28306b',night);for(let i=0;i<13;i++){const w=W/9,x=i*W/11-10,hh=30+(i*37%60);cx.fillRect(x,hy-hh-U*3,w*.62,hh+90)}
- poly([P(-24,-24),P(140,-24),P(140,140),P(-24,140)],mix('#b9c98f','#8fa07a',night));
+ latarKota(night);
  // jalan depan
  const eb=ROWS()*LB;poly([P(-30,eb+1),P(34,eb+1),P(34,eb+9),P(-30,eb+9)],'#6b7280');poly([P(29,-30),P(37,-30),P(37,eb+9),P(29,eb+9)],'#6b7280');
  for(let x=-24;x<30;x+=7)flat(x,eb+4.7,3.5,.5,0,'#ffe27a');for(let y=-24;y<eb+2;y+=7)flat(32.8,y,.5,3.5,0,'#ffe27a');
- HOUSES.forEach((o,i)=>{if(!inFac(o))house(o[0],o[1],i,night,0)});
+ HOUSES.forEach((o,i)=>{if(!inFac(o)&&!kosongK(o))house(o[0],o[1],i,night,0)});
  const cars=R?Math.min(9,R.courts.filter(c=>c.st==='play').length*2):4;for(let i=0;i<cars;i++)i%2?car(29.3,eb-6-i*5,['#e3222b','#f2f2f2','#2c3550','#ffc91f'][i%4],0):car(21-i*4.4,eb+1.6,['#f2f2f2','#2c3550','#0b8a4d','#c0c6d2'][i%4],1);
  // gerobak
  box(38.5,eb-9,4,6,3,'#e3222b','#b3151d','#ffc91f');box(37.6,eb-9.6,5.6,7.2,.5,'#ffc91f','#e0a800','#fffdf4',5);
  if(night>0){cx.fillStyle=`rgba(12,16,58,${.5*night})`;cx.fillRect(0,0,W,H);if(night>.35&&G.loc==='permukiman')HOUSES.forEach((o,i)=>{if(i%3&&!inFac(o)){const[a,b]=o,q=(x,s)=>poly(s?[P(a+7,b+x,1.4),P(a+7,b+x+1.6,1.4),P(a+7,b+x+1.6,2.9),P(a+7,b+x,2.9)]:[P(a+x,b+7,1.4),P(a+x+1.6,b+7,1.4),P(a+x+1.6,b+7,2.9),P(a+x,b+7,2.9)],'#ffe27a');if(o[0]===-12)q(4.2,1);if(o[1]===-12)q(1.2,0)}})}
- rivalK();facil();rivals();
+ rivalK();rivals();facil();pohonKota();pohonDepan(eb);
  for(let i=0;i<ROWS()*2;i++)i<G.courts?court(i,R?R.courts[i]:{st:'play',players:DEMO,t:0,dur:1,lbl:0},night):plotSale(i);
- papan();crowd();plang();daftarRival();
+ papan();crowd();plang();
  if(R&&R.van){const[a,b]=VAN(),p=P(a,b);person(cx,p[0],p[1],U*4.6,{sk:'#a86f43',h:'cap',hc:'#ff7a1a',n:''},'#ff7a1a',now*5);bubble(p[0],p[1]-U*5.6,'Terus! '+'Usir '+R.van+'x','#ff7a1a','#fff',13)}
  if(R&&G.warga>60&&G.loc==='permukiman'){const l=HOUSES.map((o,i)=>[o,i]).filter(([o])=>(o[0]===-12&&o[1]>0&&o[1]<eb)||(o[1]===-12&&o[0]>0&&o[0]<28));l.forEach(([o,i],n)=>{if(n%3===0){const p=P(o[0]+7,o[1]+7,6+(calm?0:Math.sin(now*7+i)*.4));if(p[0]>25&&p[0]<W-25)bubble(p[0],p[1],'BERISIK!','#e3222b','#fff',12)}})}
  if(R&&R.rain>0){cx.fillStyle='#24345a55';cx.fillRect(0,0,W,H);cx.strokeStyle='#d5ecffb0';cx.lineWidth=1.4;cx.beginPath();for(const d of drops){const y=((d[1]+now*d[2]*1.7)%1)*H,x=d[0]*W-y*.08;cx.moveTo(x,y);cx.lineTo(x-2,y+14)}cx.stroke()}
- if(R&&mode==='play'&&jalan('turnamen'))bubble(W/2,76,'Pakai turnamenpadel.com','#d2f802','#090d14',14,8);
+ if(R&&mode==='play'&&jalan('turnamen'))bubble(W/2,90,'Pakai turnamenpadel.com','#d2f802','#090d14',14,8);
  floats=floats.filter(f=>(f.l-=dt)>0);for(const f of floats){cx.globalAlpha=Math.min(1,f.l*2);cx.font=`700 ${f.s}px ${DISP}`;cx.textAlign='center';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#14213d';const y=f.y-(1.5-f.l)*34,w=cx.measureText(f.t).width/2+6,x=Math.max(w,Math.min(W-w,f.x));cx.strokeText(f.t,x,y);cx.fillStyle=f.c;cx.fillText(f.t,x,y);if(f.h!=null)muka(x-w-9,y-6,10,f.h);cx.globalAlpha=1}}
 function muka(x,y,r,h){const m=Math.max(-1,Math.min(1,(h-50)/36))*r*.42;cx.lineWidth=2;cx.strokeStyle='#14213d';cx.fillStyle=h<42?'#e3222b':h<62?'#ffc91f':'#2fbf78';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.stroke();cx.fillStyle='#14213d';cx.beginPath();cx.arc(x-r*.35,y-r*.2,1.6,0,7);cx.arc(x+r*.35,y-r*.2,1.6,0,7);cx.fill();cx.beginPath();cx.moveTo(x-r*.45,y+r*.35);cx.quadraticCurveTo(x,y+r*.35+m*1.6,x+r*.45,y+r*.35);cx.stroke()}
 const DEMO=[{f:0,show:0},{f:2,show:1},{f:1,show:2},{f:4,show:3}];

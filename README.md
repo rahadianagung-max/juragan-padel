@@ -33,6 +33,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
 - `src/area.js`: satu area berisi 5 sampai 10 lapangan yang berebut pemain; jumlah pesaing, porsi, peringkat, dan gerakan pesaing
 - `src/asal.js`: kota asal yang dipilih saat mulai main, dan pengaruhnya ke sewa, tarif, pesaing, dan pengunjung
+- `src/latar.js`: latar tiap kota (pantai, gunung, gedung), pohon, dan teks berjalan tarif pesaing
 - `src/kota.js`: watak tiap kota cabang (siapa yang main, musim, drama khas, misi, dan tingkat kesulitan)
 - `src/koper.js`: tawaran uang cucian dari Om Koper saat mau bangkrut: auto sultan, lalu ditangkap KPK (Komisi Pemburu Koper)
 - `src/youth.js`: youth academy (terbuka setelah academy jalan 3 bulan) dan drama keluarganya
