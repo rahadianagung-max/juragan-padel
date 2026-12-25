@@ -72,7 +72,7 @@ function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));
  let m=0,n=0;for(let h=6;h<close;h+=.5){m+=peak(h);n++}
  R={t:0,hour:6,close,mean:m/n,end:CFG.minggu*4,week:0,courts:[...Array(G.courts)].map((_,i)=>({st:'open',players:[],t:.3+i*.35,dur:1})),busy:0,tot:0,crowd:0,walk:[],seed:Math.random()*9|0,rain:0,basah:0,van:0,
   rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),sayT:2,
-  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;
+  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;
  $('spd').textContent=speed+'x';$('pause').textContent='Jeda';$('when').textContent=`${diMana()}, mgg 1, 06.00`;$('day').firstElementChild.style.transform='scaleX(0)';tray();hud();pasar();
  G.pst?sayL(wakil(G.loc),depan(LOGAT[G.loc].halo)):say(G.month===1?'Pintu dibuka. Orang datang sendiri, tugasmu bikin mereka punya alasan.':`Bulan ${G.month} dimulai. ${one(['Kopi sudah diseduh, kaca sudah dilap.','Mas Udin sudah menyapu, sebagian.','Grup WA sudah ramai dari subuh.'])}`);
  hint(G.month===1?'Pengunjung masuk otomatis. Bulan ini jalankan rencanamu, atur tarif di bawah':'',7);}
@@ -91,7 +91,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
  R.courts.forEach((c,i)=>{const siap=c.st!=='seal';R.tot+=dt;b[1]+=dt;
   if(c.st==='play'){if(tutupHujan){bayar(c,i);return}c.t+=dt;R.busy+=dt;b[0]+=dt;noise++;if(Math.random()<dt*.5)snd('pok');if(c.t>=c.dur){bayar(c,i);if(Math.random()<peluangRusak(G))rusakin(c);else if(Math.random()<peluangG(G))ganggu(c);else if(Math.random()<f)isi(c,i,h)}}
   else if(c.st==='open'){if((c.t-=dt)<=0){c.t=rnd(.5,1.1);if(!tutupHujan&&(i===0&&h>=16&&jalan('eksib')||i===1&&jamAnak(h)&&jalan('youth')||Math.random()<f))isi(c,i,h)}}
-  else if(c.st==='fix'){if((c.t-=dt)<=0){if(G.up.udin)perbaiki(c,i);else{perbaiki(c,i,1.5);rate(-.05);say('Kelamaan rusak, terpaksa panggil tukang darurat. Lebih mahal, dan dia minta kopi.')}}}
+  else if(c.st==='fix'){if((c.t-=dt)<=0){if(G.up.udin)perbaiki(c,i);else{R.log.telat.push(c.rs[0]);perbaiki(c,i,1.5);rate(-.05);say('Kelamaan rusak, terpaksa panggil tukang darurat. Lebih mahal, dan dia minta kopi.')}}}
   else if(c.st==='gg')jalanG(c,dt);
   else if((c.t-=dt)<=0)c.st='open'});
  const lebih=full?0:Math.max(0,D-G.courts);R.log.tolak+=lebih*dt*H/2/R.end;R.crowd+=((full?11:jalan('eksib')?7:jalan('komunitas')?5:1)+Math.min(8,D*1.2+lebih*4)-1-R.crowd)*Math.min(1,dt*1.5);R.lb+=lebih*dt;R.lt+=dt;

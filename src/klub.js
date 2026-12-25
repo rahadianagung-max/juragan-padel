@@ -1,26 +1,8 @@
 // ---------- angle utama game: ini klub olahraga, bukan kos-kosan
-// Orang balik karena punya progres dan tujuan, bukan karena murah. Isinya: nasihat mertua, alasan pemain berhenti, dan cerita satu pemain.
+// Orang balik karena punya progres dan tujuan, bukan karena murah. Isinya: nasihat mertua dan cerita satu pemain. Alasan pemain berhenti ada di pergi.js.
 // G.nas: jawaban ke mertua waktu pembukaan, G.nas2: nasihat kedua sudah lewat, G.kis: cerita pemain yang sedang diikuti
 const NASIHAT='Mertua ikut meninjau. "Gampang ini, Nak. Sama kayak kos-kosan Bapak. Bangun, sewakan, tidur."';
 const jawabNasihat=lanjut=>[['Siap, Pak. Tinggal terima uang',()=>{G.nas='kos';return lanjut()}],['Ini klub olahraga, Pak, bukan kos-kosan',()=>{G.nas='klub';return lanjut()}]];
-
-// ---------- kenapa pemain berhenti. w: bobot, q: ucapan mereka, o: obatnya
-const PERGI={
- academy:{n:'Tidak tambah jago',q:'Setahun main, servis saya masih doa.'},
- papan:{n:'Tidak tahu posisinya',q:'Saya ini jago atau cuma percaya diri?'},
- regular:{n:'Tidak ada target minggu ini',q:'Main, pulang, main, pulang. Kayak ngantor.'},
- turnamen:{n:'Tidak ada yang dikejar',q:'Latihan terus. Buat apa, buat siapa?'},
- harga:{n:'Pindah ke yang lebih murah',q:'Sebelah beda Rp20 ribu, Kak. Prinsip.',o:'Penyewa memang begitu. Yang punya tujuan jarang pindah.'},
- layanan:{n:'Kesal dengan tempatnya',q:'Handuknya lebih basah dari saya.',o:'Lihat keluhannya di Kata pemain.'},
- hidup:{n:'Urusan hidup',q:'Istri bilang pilih. Saya pilih.',o:'Pindah kota, cedera, atau menikah. Tidak ada obatnya.'}};
-const termurah=()=>G.rival.length?Math.min(...G.rival.map(v=>v.price*(v.promo>0?.75:1))):0;
-function alasanPergi(){const W={};for(const k of KK)if(terbuka(k))W[k]=aktifK(k)?0:KUNCI[k].b*(1-nyala[k]());const c=termurah(),x=c?G.price/c-1:0;W.harga=(x>.08?Math.min(.3,.06+.35*x):0)+(G.price>fair()*1.1?.12:0);W.layanan=.45*(1-lim(rataPuas()/72,0,1));W.hidup=.05;
- const t=Object.values(W).reduce((a,b)=>a+b,0);return Object.entries(W).map(([k,w])=>({k,p:w/t})).filter(x=>x.p>=.08).sort((a,b)=>b.p-a.p).slice(0,3)}
-const BOSAN='Mereka tidak bosan padel. Mereka bosan karena mainnya tidak ke mana-mana.';
-function kartuPergi(){if(G.pst||!R||!R.log)return'';const n=Math.round(R.log.kabur||0);
- if(n<1)return G.month>4&&G.member<8?`<div class="pg"><h3>Tidak ada yang berhenti bulan ini</h3><p class="note">Karena yang tersisa cuma Mas Udin, dan dia digaji.</p></div>`:'';
- const A=alasanPergi().slice(0,n),J=A.map(x=>Math.max(1,Math.floor(n*x.p)));while(J.reduce((a,b)=>a+b,0)>n)J[J.indexOf(Math.max(...J))]--;
- return`<div class="pg"><h3>${n} pemain berhenti. Alasan terbanyak:</h3>${A.map(({k},i)=>{const x=PERGI[k];return`<div><b>${x.n}</b><em>${J[i]} orang</em><span>"${x.q}"</span><small>${KUNCI[k]?`Obatnya: ${KUNCI[k].n}`:x.o}</small></div>`}).join('')}<p>${KUNCI[A[0].k]?BOSAN:A[0].k==='harga'?'Yang datang karena murah akan pergi karena ada yang lebih murah.':A[0].k==='layanan'?'Tujuannya sudah ada. Sekarang tempatnya jangan bikin kesal.':'Pemainmu sudah punya tujuan. Yang pergi pun berjanji akan balik.'}</p></div>`}
 
 // ---------- cerita satu pemain: naik satu tangga tiap kali ada program yang memberinya tujuan baru
 const TANGGA=[['academy','Bisa'],['papan','Posisi'],['regular','Target'],['turnamen','Puncak']];
@@ -79,5 +61,5 @@ function tungguKisah(L){const k=G.kis,K=k&&KISAH[k.i];if(!K||G.pst||k.t==='tamat
 EVENTS.push({k:'nasihat',first:1,when:()=>!G.pst&&!G.nas2&&G.month>=3&&G.occL<.5,t:'Mertua menelepon: "Kok kosong?"',
  get b(){return`${G.nas==='klub'?'"Katanya klub. Klub apa yang isinya cicak?" ':''}"Kosan Bapak kalau kosong, ya sewanya diturunkan. Langsung penuh. Apa susahnya?"`},
  o:[['Turunkan tarif 20%',()=>{G.nas2=1;const a=impas(G,G.price);G.price=Math.max(100,Math.round(G.price*.8/5)*5);const b=impas(G,G.price);return`Tarif jadi Rp${G.price} rb. Seminggu agak ramai, lalu lapangan sebelah ikut turun dan penyewanya pindah lagi. Supaya impas, court sekarang harus terisi ${Math.round(b*100)}%, tadinya ${Math.round(a*100)}%.`}],
-  ['Tanya pemain kenapa mereka berhenti',()=>{G.nas2=1;semuaPuas(1);const x=alasanPergi().find(x=>KUNCI[x.k]);return x?`Tidak ada yang menyebut harga duluan. Yang paling sering: "${PERGI[x.k].q}"\n\n${BOSAN} Coba ${KUNCI[x.k].n}.`:'"Tempatnya enak kok, Bos. Tujuannya juga ada. Kurang ramai saja." Berarti tinggal mengajak lebih banyak orang.'}],
+  ['Tanya pemain kenapa mereka berhenti',()=>{G.nas2=1;semuaPuas(1);const x=alasanPergi().find(x=>KUNCI[x.k]);return x?`Tidak ada yang menyebut harga duluan. Yang paling sering: "${ucapP(x.k)}"\n\n${BOSAN} Coba ${KUNCI[x.k].n}.`:'"Tempatnya enak kok, Bos. Tujuannya juga ada. Kurang ramai saja." Berarti tinggal mengajak lebih banyak orang.'}],
   ['Ajak mertua main satu match',()=>{G.nas2=1;G.member+=1;return'Beliau kalah 6-0. Besok paginya sudah di depan gerbang, minta tanding ulang. "Bukan karena murah," katanya. "Bapak belum selesai sama orang itu."'}]]});
