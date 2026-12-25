@@ -4,9 +4,10 @@ function rp(j){const s=j<0?'-':'';j=Math.abs(j);return s+'Rp'+(j>=1000?num(j/100
 const KEY='juragan-padel-v3',store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 const fresh=(runs=0)=>({pst:null,pk:-1,mewah:0,month:0,cash:0,price:250,rating:3.8,warga:10,courts:2,loc:'ruko',jenis:'tiongkok',atap:0,izin:0,parkir:0,up:{},papan:0,kl:[],siapL:[],newsM:0,newsC:0,cab:[],untung:0,raja:0,puas:null,atur:{},progB:{},bosan:{},antre:0,puasM:0,kenang:[],kenal:{},ekor:[],dseen:[],siluman:0,target:0,courtAwal:0,babak:1,babakM:0,newsB:0,kondisi:100,sewaX:1,sewaM:0,tanah:0,megaK:0,megaM:0,megaN:0,megaA:'',merek:'',spon:null,sponM:0,sponU:'',sponL:[],newsS:0,kabar:'',kabM:0,kabL:[],mas:[],masL:[],masB:[],masM:0,pohon:0,opsX:1,upah:0,loyal:null,turM:-9,tv:2,pinjam:null,bank2:0,bank2A:0,bank2P:0,bunga2:0,fasL:null,saran:null,blokL:null,occL:0,netL:0,buzz:0,owe:0,oweLeft:0,early:0,runs,life:0,best:0,seen:[],sound:true,bank:0,bankP:0,mertua:0,inv:0,invT:'',invLeft:0,modal:0,liar:'',
  fame:13,member:6,buka:0,siap:[],bukaH:'',murid:0,anak:0,atlet:0,jr:null,jrB:50,jrE:null,jrS:0,jrF:0,jrPl:0,prog:[],cd:{},pernah:{},influN:0,eksN:0,gaung:0,sir:null,rival:[],rivN:0,rivNext:2,lamaF:{},pjM:0,pjL:0,tkh:null,tkR:0,tkB:0,newsT:0,nas:'',nas2:0,kis:null});
-let G=Object.assign(fresh(),store.get()||{}),R=null,paused=false,beku=false,mode='title',speed=1;
-{const o=store.get();if(o&&o.month)pindahLevel(o)}
-{const o=store.get();if(o&&!o.tv&&o.target>=6)G.target=o.target+1} // simpanan lama: ada target baru di urutan ke-7
+let G,R=null,paused=false,beku=false,mode='title',speed=1;
+function muatG(o){G=Object.assign(fresh(),o||{});if(o&&o.month)pindahLevel(o);
+ if(o&&!o.tv&&o.target>=6)G.target=o.target+1} // simpanan lama: ada target baru di urutan ke-7
+muatG(store.get());
 {const L={'Padel Kita Bersama Jaya':0,'Padel Masih Cicilan':0,'Smash & Sip Club':13,'Court Handuk Tebal':13,'Court Kripto':9,'Padel Sambil Rebahan':10,'Padel Mantan Terindah':8,'Padel Katanya Murah':4,'Court Kata Dokter':7};for(const v of G.rival||[])if(v.mega)v.n='Court-porasi Raya';else if(v.n in L){const b=RIVAL[L[v.n]];v.n=b.n;v.d=b.d}} // simpanan lama: nama pesaing diperbarui
 // ---------- nama lapangan pemain
 const USUL=['Padel Kadal','Court Bude Sri','Padel-ivery','Court-ang Tidur','Padel Mang Ujang','Court-ma Manis','Padel Encok','Court Mbah Dukun','Padel Om Botak','Court-ir Kilat','Padel Kesel','Court-si Goyang'],NMAX=22;
@@ -15,7 +16,7 @@ const isianNama=v=>`<div class="nm"><input id="nm" maxlength="${NMAX}" value="${
 // f dipanggil tiap nama berubah
 function pasangNama(f){const e=$('nm');e.oninput=()=>f(bersih(e.value));e.onkeydown=v=>{if(v.key==='Enter')e.blur()};$('nmx').onclick=()=>{e.value=usul(e.value);f(e.value)}}
 function gantiNama(){const m=$('mbox');let v=G.merek;m.innerHTML=`<h2>Ganti nama lapangan</h2><p>Spanduk lama bisa dijadikan alas ngepel.</p>${isianNama(v)}<button class="btn" id="nmo" style="margin-top:14px">Simpan</button>`;$('modal').hidden=false;pasangNama(x=>v=x);$('nmo').onclick=()=>{G.merek=v.trim()||G.merek;$('modal').hidden=true;shop()}}
-const save=()=>store.set(G);
+const save=()=>{store.set(G);catatSimpan()};
 // ---------- suara
 let ac;function snd(k){if(!G.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const S={pok:[[520,.05]],in:[[420,.06],[620,.07]],cash:[[880,.07],[1175,.07],[1568,.13]],bad:[[220,.14],[160,.2]],seru:[[660,.07],[880,.07],[1100,.07],[1320,.16]],pel:[[300,.05]],qm:[[440,.08],[660,.08],[990,.08],[1480,.2]]}[k];let t=ac.currentTime;for(const[f,d]of S){const o=ac.createOscillator(),g=ac.createGain();o.type=k==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(k==='pok'?.05:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
 // ---------- angka inti
@@ -321,9 +322,9 @@ function jeda(v){if(mode!=='play')return;beku=v;lapisJeda()}
 function lapisJeda(){$('lapis').hidden=!beku;$('app').classList.toggle('jeda',beku);$('pause').textContent=beku?'Lanjut':'Jeda'}
 $('lapis').onclick=()=>jeda(false);
 $('pause').onclick=()=>jeda(!beku);document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda(true)});
-$('cont').hidden=!(store.get()&&G.month>0);$('cont').onclick=()=>G.month===1&&!G.buka?rencana():shop();$('new').textContent=$('cont').hidden?'Mulai bisnis':'Mulai dari nol';
-let sure=false;$('new').onclick=()=>{if(!$('cont').hidden&&!sure){sure=true;$('new').textContent='Yakin? Ketuk lagi untuk hapus progres';return}const s=G.dseen;G=fresh(G.runs);G.dseen=s;D=null;buildPage()};
-if(!$('cont').hidden)$('new').classList.add('alt');
+$('cont').onclick=()=>G.month===1&&!G.buka?rencana():shop();
+$('new').onclick=()=>{if(tahanAkun())return;if(!$('cont').hidden&&!sure){sure=true;$('new').textContent='Yakin? Ketuk lagi untuk hapus progres';return}const s=G.dseen;G=fresh(G.runs);G.dseen=s;D=null;buildPage()};
+mulaiAkun();
 let last=0,hudT=0;function loop(t){const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
  if(mode==='play'&&R&&!paused){if(!beku)for(let i=0;i<speed&&mode==='play'&&!paused;i++)step(dt);if(hintT>0&&(hintT-=dt)<=0)hint('');
   if(mode==='play'){const h=Math.floor(R.hour);$('when').textContent=`${diMana()}, mgg ${R.week+1}, ${String(h).padStart(2,'0')}.00`;$('day').firstElementChild.style.transform=`scaleX(${Math.min(1,R.t/R.end)})`;
