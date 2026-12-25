@@ -28,6 +28,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/sirnas.js`: pitching Sirkuit Nusantara ke PDPI (mulai 4 court) dan jadi tuan rumahnya
 - `src/ketua.js`: jadi Ketua PDPI Provinsi (level 4) lalu Nasional (level 5): kampanye, kebijakan bulanan, intrik, dugaan KKN, dan laporan akhir jabatan
 - `src/puas.js` (`kaliPuas`, `batasIsi`): court terisi terikat pada kepuasan pemain
+- `src/bukacab.js`: halaman buka cabang dua langkah (kota, court, fasilitas, karyawan, parkir, lalu modal), fasilitas cabang, dan segel
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
 - `src/koper.js`: tawaran uang cucian dari Om Koper saat mau bangkrut: auto sultan, lalu ditangkap KPK (Komisi Pemburu Koper)
 - `src/youth.js`: youth academy (terbuka setelah academy jalan 3 bulan) dan drama keluarganya
