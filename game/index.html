@@ -1,16 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Juragan Padel | Trekkr</title>
-<!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6PGLZP7EPD"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-// Buang parameter sensitif (email, token, kode login) dari URL sebelum dikirim ke GA.
-(function(){var u;try{u=new URL(location.href);}catch(e){gtag('config','G-6PGLZP7EPD');return;}
-['e','email','t','token','code','key','access_token','refresh_token'].forEach(function(k){u.searchParams.delete(k);});
-u.hash='';gtag('config','G-6PGLZP7EPD',{page_location:u.toString()});})();
-</script>
+<!-- Google Analytics: src/ukur.js -->
 <meta name="robots" content="noindex">
 <meta name="description" content="Semua orang buka lapangan padel, yang main tinggal cicak. Ramaikan lewat academy, liga, dan turnamen, urus dramanya, lalu buka cabang di 4 kota.">
 <meta property="og:type" content="website">
@@ -170,10 +161,10 @@ p.us.asg{margin:0 0 16px!important;line-height:1.4;font-weight:500}.goal.asg p{m
 @media(max-height:700px){.ad{height:106px;margin-bottom:9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .jrk{display:flex;gap:12px;align-items:center;margin:0 0 12px}.jrk h2,.jrk h3,.jrk p{margin:0}.jrk p{font-size:14px;line-height:1.35;margin-top:3px}.mkj{width:60px;height:60px;flex:none;display:block}.twj .mini button:not(.on){color:var(--ink)}#slj:disabled{background:var(--soft);color:#5b5f6b;box-shadow:none;cursor:default}.duaj{display:flex;flex:none}.duaj .mkj{width:52px;height:52px}.duaj .mkj+.mkj{margin-left:-14px;box-shadow:-3px 0 0 var(--cloth);border-radius:12px}.kcl{gap:10px;margin:0 0 8px}.kcl .mkj{width:42px;height:42px}.kcl p{margin:0}.pk button.cj{grid-template-columns:44px minmax(0,1fr) auto}.cj .mkj{width:44px;height:44px;grid-row:1/3}.cj span{grid-column:2/-1!important}.ks p.rgj{color:var(--red);font-weight:700}
-#akun{z-index:9}#akun .btn:disabled{background:var(--soft);color:#5b5f6b;box-shadow:none}#awan{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:8;max-width:88%;width:max-content;background:var(--grn);color:#fff;border-radius:12px;padding:9px 14px;font:600 14px/1.3 var(--disp);box-shadow:0 3px 0 #14213d66}#awan[hidden]{display:none}#awan.gagal{background:var(--ink)}
+#shop .btn.wa{margin:0 0 20px}.btn.wa{display:grid;place-items:center}#duaT{margin:0}#cont[hidden]+#duaT{grid-template-columns:1fr}#duaT .btn{font-size:16px}#cont[hidden]+#duaT .btn{font-size:18px}#awan:not(.gagal){pointer-events:none}@media(max-height:640px){.start{gap:9px}.start .btn{min-height:46px}.start #duaT{gap:9px}}.btn.wa,.box a.btn.wa{background:#0b7a48;color:#fff;box-shadow:0 5px 0 #06512f}#akun{z-index:9}#akun .btn:disabled{background:var(--soft);color:#5b5f6b;box-shadow:none}#awan{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:8;max-width:88%;width:max-content;background:var(--grn);color:#fff;border-radius:12px;padding:9px 14px;font:600 14px/1.3 var(--disp);box-shadow:0 3px 0 #14213d66}#awan[hidden]{display:none}#awan.gagal{background:var(--ink)}
 .ak-l{display:block;font:700 14px/1.2 var(--disp);margin:4px 0 6px}.ak-i{width:100%;height:50px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1 var(--disp);padding:0 12px;margin:0 0 10px;user-select:text;-webkit-user-select:text}.ak-i:focus{outline:3px solid var(--yel)}.ak-o{font-size:22px;letter-spacing:.25em;text-align:center}
 .ak-c{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:0 0 14px}.ak-c input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}.box .ak-m{font-size:15px;font-weight:600;margin:12px 0;color:#b0141c}.box .ak-m:empty{display:none}.box .ak-m.ok{color:#087040}.box .ak-a{text-align:center;font-size:14px;color:var(--mut);margin:14px 0 8px}
-.ak-x{display:block;margin:0 auto;padding:12px 16px;background:none;color:var(--mut);font:600 15px/1 var(--disp);text-decoration:underline}.box a{color:var(--blue)}.btn small{font-size:14px;font-weight:400}#akunT{overflow-wrap:anywhere}#akunT button{background:none;color:var(--yel);font:700 14px/1 var(--disp);padding:8px 6px;text-decoration:underline}
+.ak-x{display:block;margin:0 auto;padding:12px 16px;background:none;color:var(--mut);font:600 15px/1 var(--disp);text-decoration:underline}.box a{color:var(--blue)}.btn small{font-size:14px;font-weight:400}#akunT{display:flex;justify-content:center;align-items:center;gap:4px;min-width:0}#akunT[hidden]{display:none}#akunT span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#akunT button{background:none;color:var(--yel);font:700 14px/1 var(--disp);padding:8px 6px;text-decoration:underline}
 </style></head><body>
 <div id="app" class="home">
  <div id="hud">
@@ -195,7 +186,7 @@ p.us.asg{margin:0 0 16px!important;line-height:1.4;font-weight:500}.goal.asg p{m
  <button id="lapis" hidden aria-label="Game dijeda. Ketuk untuk lanjut"><b>Game dijeda</b><span>Lanjut</span></button>
  <div class="sheet" id="title">
   <div class="spanduk"><h1>Juragan<br>Padel</h1><p>Emang lo pikir<br>gampang ngurusnya?</p></div>
-  <div class="start"><button class="btn yel" id="cont">Lanjut</button><button class="btn" id="new">Mulai bisnis</button><small id="akunT" hidden></small><small>Angka dan tokohnya karangan. Court kosongnya terinspirasi kisah nyata.</small></div>
+  <div class="start"><button class="btn yel" id="cont">Lanjut</button><div class="dua2" id="duaT"><button class="btn" id="new">Mulai bisnis</button><a class="btn wa" data-wa="judul" href="https://wa.me/" target="_blank" rel="noopener">Ajak teman via WA</a></div><small id="akunT" hidden></small><small>Angka dan tokohnya karangan. Court kosongnya terinspirasi kisah nyata.</small></div>
  </div>
  <div class="sheet" id="plan" hidden></div>
  <div class="sheet" id="shop" hidden></div>
@@ -204,6 +195,27 @@ p.us.asg{margin:0 0 16px!important;line-height:1.4;font-weight:500}.goal.asg p{m
  <button id="awan" hidden role="status"></button>
  <div class="sheet dim" id="akun" hidden></div>
 </div>
+<script>// ukur.js
+// ---------- ukur: Google Analytics, properti yang sama dengan Trekkr, dan tombol ajak teman lewat WhatsApp
+// Hanya aktif di *.trekkr.online. Yang dikirim cuma kejadian dan angka game, tanpa nama lapangan, nama, atau email.
+const GA='G-6PGLZP7EPD',UKUR=/(^|\.)trekkr\.online$/.test(location.hostname);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+const ukur=(n,d)=>{if(UKUR)gtag('event','juragan_'+n,d||{})};
+if(UKUR){const u=new URL(location.href),dari={wa:'whatsapp',badge:'badge'}[u.searchParams.get('dari')],pulang=/access_token|error/.test(u.hash);
+ u.searchParams.delete('dari');if(!pulang&&location.search.includes('dari='))history.replaceState(null,'',u.pathname+u.search+u.hash);
+ // alamat dibersihkan dulu dari email, token, dan kode login, sama seperti di Trekkr
+ for(const k of['e','email','t','token','code','key','access_token','refresh_token'])u.searchParams.delete(k);u.hash='';
+ if(dari){u.searchParams.set('utm_source',dari);u.searchParams.set('utm_medium','share');u.searchParams.set('utm_campaign','juragan_padel')}
+ gtag('js',new Date());gtag('config',GA,{page_location:u.toString(),...(pulang?{ignore_referrer:true}:{})});
+ // sepulang dari Google, alamat halaman memuat token: tunggu sampai akun.js membersihkannya
+ (function pasang(){if(/access_token|error/.test(location.hash))return setTimeout(pasang,400);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(s)})()}
+// ---------- ajak teman lewat WhatsApp: teksnya disusun saat tombol diketuk, memakai angka terbaru
+const ALAMAT='https://juragan.trekkr.online/';
+function teksWA(){const u=ALAMAT+'?dari=wa';if(G.month<2)return'Emang lo pikir gampang ngurus lapangan padel? Cobain Juragan Padel, gratis di browser HP: '+u;
+ const A=angkaPamer();return`Gue lagi ngurus ${merek()} di game Juragan Padel. ${A.bln} bulan jalan, ${A.laba<0?'sudah rugi':'sudah laba'} ${rp(Math.abs(A.laba))}. Emang lo pikir gampang ngurusnya? Coba kalahin gue: ${u}`.replace(/\u00a0/g,' ')}
+const tombolWA=t=>`<a class="btn wa" data-wa="${t}" href="https://wa.me/" target="_blank" rel="noopener">Ajak teman lewat WhatsApp</a>`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent(teksWA());ukur('bagikan',{cara:'wa',tempat:a.dataset.wa})},true);
+</script>
 <script>// data.js
 // Semua isi & angka game ada di sini. Uang dalam satuan juta rupiah.
 const CFG={iklan:0, // 1: tampilkan kartu Bonus iklan di laporan bulanan
@@ -2037,7 +2049,7 @@ const PANGKAT=[
  {n:'Pejuang Cicilan',d:'Tutup bulan pertama',l:['#e6c492','#c69458','#8d6130'],m:['#d9ae74','#b98548'],bg:['#8a5a2c','#5f3a17'],q:['Punya lapangan padel. Punya cicilannya juga.','Owner, founder, sekaligus tukang pel.','Belum kaya, tapi sudah bisa bilang "court saya".']},
  {n:'Pengusaha Muda',d:'Total laba Rp150 jt, atau bertahan 5 bulan',l:['#ffffff','#dfe7f2','#8fa3bf'],m:['#3d8df0','#1257ab'],bg:['#1667c7','#0b3f80'],q:['Dulu booking. Sekarang yang punya.','Baru mulai, sudah ditanya kapan buka franchise.','Muda, punya court, jarang tidur.']},
  {n:'Bos Lapangan',d:'Total laba Rp600 jt, atau bertahan 10 bulan',l:['#ffd2a1','#cf8040','#7d4115'],m:['#12a45d','#07603a'],bg:['#0b8a4d','#064d2b'],q:['Main gratis di lapangan sendiri.','Pemain antre. Saya cukup mengangguk.','Grup WA-nya saya yang bikin, saya juga yang mute.']},
- {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Mertua sudah berhenti bertanya.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
+ {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Tetangga mulai ikut-ikutan bikin court.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
  {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
@@ -2046,7 +2058,7 @@ const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)
 const pangkat=()=>Math.max(G.pk,pangkatKini());
 const RANK=()=>PANGKAT[pangkat()].n;
 // dipanggil di laporan; mengembalikan pangkat baru, atau -1
-function cekPangkat(){const p=pangkat();if(p<=G.pk)return-1;G.pk=p;save();return p}
+function cekPangkat(){const p=pangkat();if(p<=G.pk)return-1;G.pk=p;save();ukur('level',{level:p+1,bulan:G.month});return p}
 // ---------- gambar
 const TAU=Math.PI*2;
 function logam(q,x,y,r,l){const g=q.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,l[1]);g.addColorStop(.28,l[0]);g.addColorStop(.5,l[1]);g.addColorStop(.75,l[2]);g.addColorStop(1,l[1]);return g}
@@ -2093,7 +2105,7 @@ function angkaPamer(){if(G.pst)return diPusat(angkaPamer);const c=kotaBuka(),cou
   st:[[String(court),c.length?`court di ${c.length+1} kota`:'court'],[num(member,0),'member'],[Math.round(G.occL*100)+'%','court terisi'],G.best>0?[rp(G.best),'rekor sebulan']:[Math.round(rataPuas())+'%','pemain puas']]}}
 const muat=(q,t,w,s,f)=>{do q.font=f(s);while(q.measureText(t).width>w&&(s-=2)>18);return s};
 const TITAN=s=>`400 ${s}px "Titan One","Arial Black",sans-serif`,LEX=(s,b=600)=>`${b} ${s}px Lexend,system-ui,sans-serif`;
-function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=1080,Hg=story?1920:1350;c.width=Wd;c.height=Hg;const q=c.getContext('2d'),p=PANGKAT[n],A=angkaPamer(),x=Wd/2,y=story?640:330,r=story?250:195,emas=n===6,tk=emas?'#14213d':'#fff';
+function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=1080,Hg=story?1920:1350;c.width=Wd;c.height=Hg;const q=c.getContext('2d'),p=PANGKAT[n],A=angkaPamer(),x=Wd/2,y=story?640:316,r=story?250:195,emas=n===6,tk=emas?'#14213d':'#fff';
  const g=q.createLinearGradient(0,0,0,Hg);g.addColorStop(0,p.bg[0]);g.addColorStop(1,p.bg[1]);q.fillStyle=g;q.fillRect(0,0,Wd,Hg);
  // sinar di belakang badge, makin tinggi levelnya makin terang
  q.save();q.translate(x,y);q.globalAlpha=.05+n*.022;q.fillStyle=emas?'#fffbe0':n>3?'#ffc91f':'#fff';for(let i=0;i<18;i++){q.rotate(TAU/18);q.beginPath();q.moveTo(0,0);q.lineTo(-150,-2000);q.lineTo(150,-2000);q.closePath();q.fill()}q.restore();
@@ -2102,7 +2114,7 @@ function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=108
  q.textAlign='center';q.textBaseline='alphabetic';let b=y+r+(story?170:138);muat(q,p.n,960,story?124:104,TITAN);q.lineJoin='round';if(!emas){q.strokeStyle='#14213d';q.lineWidth=20;q.strokeText(p.n,x,b+5)}q.fillStyle=emas?'#7d0b12':n>3?'#ffc91f':'#fff';q.fillText(p.n,x,b);
  q.fillStyle=tk;const kt=p.q[iq%p.q.length];muat(q,kt,960,story?46:42,s=>LEX(s));q.fillText(kt,x,b+(story?82:68));
  // struk
- const sx=70,sw=Wd-140,sh=story?500:424,sy=story?1190:750;q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=36;q.shadowOffsetY=14;q.beginPath();q.moveTo(sx,sy);q.lineTo(sx+sw,sy);q.lineTo(sx+sw,sy+sh);for(let i=0;i<=26;i++)q.lineTo(sx+sw-i*sw/26,sy+sh+(i%2?22:0));q.closePath();q.fillStyle='#fffdf4';q.fill();q.restore();
+ const sx=70,sw=Wd-140,sh=story?500:424,sy=story?1190:758;q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=36;q.shadowOffsetY=14;q.beginPath();q.moveTo(sx,sy);q.lineTo(sx+sw,sy);q.lineTo(sx+sw,sy+sh);for(let i=0;i<=26;i++)q.lineTo(sx+sw-i*sw/26,sy+sh+(i%2?22:0));q.closePath();q.fillStyle='#fffdf4';q.fill();q.restore();
  const k=story?1:.86,garis=v=>{q.strokeStyle='#b9b296';q.lineWidth=4;q.setLineDash([14,12]);q.beginPath();q.moveTo(sx+44,v);q.lineTo(sx+sw-44,v);q.stroke();q.setLineDash([])};
  q.fillStyle='#14213d';muat(q,merek(),sw-100,52*k,s=>LEX(s,800));q.fillText(merek(),x,sy+72*k);garis(sy+100*k);
  q.fillStyle='#58617a';q.font=LEX(36*k);q.fillText(`Total ${A.laba<0?'rugi':'laba'} ${A.bln} bulan`,x,sy+152*k);
@@ -2115,10 +2127,10 @@ const lencana=(n,s=180,kunci=0)=>{const c=document.createElement('canvas');c.wid
 const siapHuruf=()=>document.fonts?Promise.race([Promise.all(['400 60px "Titan One"','600 40px Lexend','800 40px Lexend'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 // ---------- layar pamer
 let pmS=1,pmQ=0;
-const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? https://juragan.trekkr.online`.replace(/\u00a0/g,' ')};
+const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? ${ALAMAT}?dari=badge`.replace(/\u00a0/g,' ')};
 function berkasPamer(u,n){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],n,{type:'image/png'})}
 async function pamer(){const m=$('mbox'),n=pangkat();
- m.innerHTML=`<h2>Waktunya pamer</h2><div class="pm-g ${pmS?'':'fd'}"><img id="pmi" alt="Badge Level ${n+1}, ${PANGKAT[n].n}"></div><div class="mini"><button data-f="1">Story</button><button data-f="0">Feed</button><button id="pmq">Ganti kata</button></div><button class="btn" id="pmb" style="margin-top:13px">Bagikan</button><button class="btn alt" id="pmd">Simpan gambar</button><p class="note" id="pmh" style="margin:12px 0 14px">Tombolnya tidak jalan? Tahan gambarnya, lalu simpan.</p><button class="btn yel" id="pmt">Salin teksnya</button>
+ m.innerHTML=`<h2>Waktunya pamer</h2><div class="pm-g ${pmS?'':'fd'}"><img id="pmi" alt="Badge Level ${n+1}, ${PANGKAT[n].n}"></div><div class="mini"><button data-f="1">Story</button><button data-f="0">Feed</button><button id="pmq">Ganti kata</button></div><button class="btn" id="pmb" style="margin-top:13px">Bagikan</button><button class="btn alt" id="pmd">Simpan gambar</button><p class="note" id="pmh" style="margin:12px 0 14px">Tombolnya tidak jalan? Tahan gambarnya, lalu simpan.</p>${tombolWA('badge')}<button class="btn yel" id="pmt">Salin teksnya</button>
  <h3 style="margin-top:20px">Koleksi badge</h3><ul class="pm-k">${PANGKAT.map((p,i)=>`<li class="${i>n?'pm-t':''}"><img alt="" data-l="${i}"><div><b>${i>n?'Level '+(i+1):p.n}</b><span>${i===n?'Badge kamu sekarang':i<n?'Sudah lewat':p.d}</span></div></li>`).join('')}</ul><button class="btn alt" id="bt">Kembali</button>`;
  $('modal').hidden=false;m.scrollTop=0;$('bt').onclick=()=>{$('modal').hidden=true};
  await siapHuruf();if(!$('pmi'))return;
@@ -2126,8 +2138,8 @@ async function pamer(){const m=$('mbox'),n=pangkat();
  gambar();m.querySelectorAll('[data-l]').forEach(e=>e.src=lencana(+e.dataset.l,180,+e.dataset.l>n));
  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{pmS=+b.dataset.f;snd('pok');gambar()});$('pmq').onclick=()=>{pmQ++;snd('pok');gambar()};
  const tahan=()=>{$('pmh').textContent='Browser ini tidak mengizinkan. Tahan gambarnya, lalu pilih simpan.'},unduh=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=nama();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('pmh').textContent='Gambarnya disimpan ke folder unduhan. Kalau tidak ada, tahan gambarnya lalu simpan.'}catch(e){tahan()}};
- $('pmd').onclick=unduh;$('pmt').onclick=e=>copy(e.currentTarget,tulisanPamer());
- $('pmb').onclick=async()=>{const d={files:[file],text:tulisanPamer()};let bisa=false;try{bisa=!!navigator.canShare&&navigator.canShare(d)}catch(e){}if(!bisa)return unduh();try{await navigator.share(d);snd('cash')}catch(e){if(e.name!=='AbortError')tahan()}}}
+ $('pmd').onclick=()=>{ukur('bagikan',{cara:'simpan',level:n+1});unduh()};$('pmt').onclick=e=>{ukur('bagikan',{cara:'salin',level:n+1});copy(e.currentTarget,tulisanPamer())};
+ $('pmb').onclick=async()=>{const d={files:[file],text:tulisanPamer()};let bisa=false;try{bisa=!!navigator.canShare&&navigator.canShare(d)}catch(e){}if(!bisa){ukur('bagikan',{cara:'simpan',level:n+1});return unduh()}try{await navigator.share(d);ukur('bagikan',{cara:'badge',level:n+1});snd('cash')}catch(e){if(e.name!=='AbortError')tahan()}}}
 const pasangPamer=e=>{pasangPeta(e);e.querySelectorAll('[data-pamer]').forEach(b=>b.onclick=pamer);siapHuruf().then(()=>e.querySelectorAll('[data-lc]').forEach(i=>i.src=lencana(+i.dataset.lc)))};
 const kartuPangkat=(baru=0)=>{const n=pangkat(),p=PANGKAT[n+1];return`<div class="goal pk-c"><img data-lc="${n}" alt=""><div><small>${baru?n?'Naik level!':'Badge pertamamu!':'Level '+(n+1)}</small><h3>${PANGKAT[n].n}</h3><p>${baru?PANGKAT[n].q[0]:p?`Menuju level ${n+2}, ${p.n}.`:G.tkR?`Takhta bertahan ${G.tkR}x beruntun.`:'Sudah paling atas. Tinggal menjaga takhta.'}</p></div>${p&&!baru?`<div class="jlr">${jalurLevel()}<p><b>Akan terbuka:</b> ${ISI[n+1].b.join(', ')}.</p><p><b>Tantangan:</b> ${ISI[n+1].t.join(' ')}</p></div><button class="btn alt" data-peta>Peta level</button>`:''}<button class="btn yel" data-pamer>${baru?'Pamerkan badge baru':'Pamerkan badge'}</button></div>`};
 </script>
@@ -2355,7 +2367,7 @@ function kotakMasuk(psn){if(mode==='play')jeda(true);const A=TA(),em=(()=>{try{r
    clearInterval(AKUN.intip);AKUN.intip=setInterval(intipMasuk,3000)}
   catch(x){if(!$('akV'))return;b.disabled=false;b.textContent='Kirim kode ke email';M(x.message&&!/fetch|HTTP/i.test(x.message)?x.message:'Gagal mengirim. Coba lagi sebentar lagi.')}};
  const cek=async()=>{const c=$('akO').value.replace(/\D/g,''),b=$('akY');if(c.length<6)return M('Kodenya 6 angka.');b.disabled=true;b.textContent='Mengecek…';
-  try{await A.verifyCode($('akE').value.trim(),c);await sudahMasuk(await A.token(),true)}catch(x){if(!$('akY'))return;b.disabled=false;b.textContent='Masuk';M('Kode salah atau sudah kedaluwarsa. Coba lagi, atau kirim ulang.')}};
+  try{await A.verifyCode($('akE').value.trim(),c);ukur('masuk',{cara:'email'});await sudahMasuk(await A.token(),true)}catch(x){if(!$('akY'))return;b.disabled=false;b.textContent='Masuk';M('Kode salah atau sudah kedaluwarsa. Coba lagi, atau kirim ulang.')}};
  $('akY').onclick=cek;$('akO').onkeydown=e=>{if(e.key==='Enter')cek()};$('akE').onkeydown=e=>{if(e.key==='Enter')$('akK').click()}}
 // masuk lewat link email di tab lain: sesi Trekkr dibagi ke semua *.trekkr.online
 async function intipMasuk(){if(AKUN.st!=='keluar'&&$('akun').hidden||AKUN.pilih||!TA()||!$('akV'))return;const t=await TA().token();if(t&&$('akV')&&isiToken(t).sub){clearInterval(AKUN.intip);sudahMasuk(t,true)}}
@@ -2366,12 +2378,12 @@ function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di ak
 let sure=false;
 function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
  n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?(ada?'Masuk untuk lanjut':'Masuk untuk main'):s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Mulai bisnis';
- const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`Akun: ${amanH(AKUN.em||'Trekkr')} <button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar}
+ const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar}
 // true kalau tombol di layar judul harus mengurus akun dulu
 function tahanAkun(){if(!WAJIB||AKUN.st==='masuk')return false;if(AKUN.st==='keluar')TA().token().then(t=>t?sudahMasuk(t,true):kotakMasuk());else if(AKUN.st==='putus')mulaiAkun();return true}
 async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();const putus=()=>{AKUN.st='putus';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()};
  try{if(!TA())await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});if(!TA())throw 0}catch(e){return putus()}
- const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();return sudahMasuk(t,!!(h&&h.ok))}
+ const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:'google'});return sudahMasuk(t,!!(h&&h.ok))}
  AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.')}
 document.addEventListener('visibilitychange',()=>{if(!WAJIB)return;if(document.hidden)kirimA(true);else intipMasuk()});
 addEventListener('online',()=>{if(WAJIB&&infoA().kotor)kirimA()});
@@ -2554,7 +2566,7 @@ function endRound(){R.courts.forEach((c,i)=>{if(c.st==='play')bayar(c,i);else if
  if(bankBln(G))G.bank=Math.max(0,G.bank-G.bankP);if(G.bank2>0){G.bunga2+=G.bank2*P2.bunga;G.bank2=G.bank2-G.bank2P<.05?0:G.bank2-G.bank2P}G.mertua-=mertuaBln(G);if(invBln(G)&&--G.invLeft<=0){G.inv=0;G.invT=''}if(G.owe){if(!G.oweLeft)G.oweLeft=5;if(--G.oweLeft<=0){G.owe=0;G.oweLeft=0}}
  ausBulan();bulanYouth(L);if(G.pst)catatCab(ti-to);const cab=bulanCab(cp),jrA=bulanJr(L),hc=cab.reduce((s,x)=>s+x[1],0),keluar=[...row,...utang].reduce((s,x)=>s+x[1],0),net=ti-to+hc;G.cash+=hc-keluar;R.balik=sisa0-totalUtang().sisa;R.cab=cab;G.untung=net>0?(G.untung||0)+1:0;R.costs=[...(L.prog?[['Biaya program',L.prog]]:[]),...(L.jrC?[['Latihan dan tanding atlet',L.jrC]]:[]),...(L.rusak?[[`Perbaikan court (${L.nRusak}x)`,L.rusak]]:[]),...row];R.utang=utang;R.share=pangsa().me;
  G.life+=net;catatPajak(net);G.best=Math.max(G.best,net);R.net=net;if(G.month===1){const v=nilaiBuka(R.occ,R.be),b=BUKA[v];R.buka=b;G.bukaH=v;nama(b.f);rate(b.r);G.member+=b.m}G.occL=R.occ;G.netL=net;G.blokL=L.blok.map(x=>x[1]?x[0]/x[1]:0);G.month++;akhirS(L);G.warga=Math.max(0,G.warga-22);G.buzz=(G.buzz||0)*.4;G.influN*=.8;G.eksN=(G.eksN||0)*.8;G.kenang=G.kenang.filter(x=>--x.n>0);for(const k in PROG)if(PROG[k].w)G.bosan[k]=G.progB[k]?(G.bosan[k]||0)+1:Math.max(0,(G.bosan[k]||0)-2);
- bulanKisah();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;if(G.cash>CFG.debtLimit)save();hud();hint('');G.cash<=CFG.debtLimit?bust():report()}
+ bulanKisah();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;if(G.cash>CFG.debtLimit)save();hud();hint('');ukur(G.cash<=CFG.debtLimit?'bangkrut':'bulan',{bulan:G.month-1,level:pangkat()+1});G.cash<=CFG.debtLimit?bust():report()}
 function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0;const L=R.log,n=R.net,h=one(HEAD[n<0?'rugi':n<20*G.courts?'biasa':n<60*G.courts?'bagus':'gila']),row=barisKas,b=L.blok.map(x=>x[1]?x[0]/x[1]:0),bonus=Math.max(3,Math.round(L.sewa*.06));
  $('report').innerHTML=`<div class="top"><div><small>${merek()}${G.pst?' '+KOTA[G.loc].n:''}, laporan bulan ${G.month-1}</small><h2>${h}</h2></div></div><div class="body">
  ${R.buka?`<div class="goal" style="margin-bottom:18px"><h3>${R.buka.n}!</h3><p style="margin-top:5px;font-size:15px">${R.buka.d}</p><p style="margin-top:7px;font-weight:700;color:var(--yel)">Nama ${R.buka.f>0?"+":""}${R.buka.f}${R.buka.m?`, member +${R.buka.m}`:""}${R.buka.r?`, kepuasan ${R.buka.r>0?"+":""}${Math.round(R.buka.r*30)}`:""}</p></div>`:""}${R.pkN>=0?kartuPangkat(1):''}${hasilTakhta(R.tkh)}${kartuTarget(R.capai)}
@@ -2626,7 +2638,7 @@ function modalPage(){siapD();D.modal=1;mode='plan';snap(modalPage);
  keep('plan');
  $('plan').querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>buildPage(b.dataset.ke));
  $('plan').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D[b.dataset.k]=isNaN(v)?v:+v;modalPage()});$('bk').onclick=()=>buildPage();
- $('ok2').onclick=()=>{if(sisa<0)return;const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=sisa;G.modal=dana();G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:D.t,bunga:0,bagi:0,sejak:1};G.price=Math.round(harga/10)*10;G.month=1;save();proyek()}}
+ $('ok2').onclick=()=>{if(sisa<0)return;const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=sisa;G.modal=dana();G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:D.t,bunga:0,bagi:0,sejak:1};G.price=Math.round(harga/10)*10;G.month=1;save();ukur('mulai',{court:D.n});proyek()}}
 function proyek(){const M=[['Tiga bulan kemudian...','Kaca sempat terpasang terbalik. Mandor pulang kampung dua kali. Entah bagaimana, '+merek()+' akhirnya berdiri.'],['Akhirnya jadi juga','Tukang bilang "minggu depan beres" selama sebelas minggu. Minggu ke-12 dia benar, dan spanduk '+merek()+' dipasang.']],m=one(M);hide();mode='title';hud();ask(m[0],m[1]+'\n\n'+NASIHAT,jawabNasihat(()=>{rencana();bukaTujuan(1);return null}))}
 // ---------- rencana bulanan: program dipilih sebelum bulan dibuka
 const hargaBuka=k=>G.month===1&&PROG[k].cb||PROG[k].c,tetapP=k=>!PROG[k].w;
@@ -2669,7 +2681,7 @@ function keep(id){const y=keepT.y;show(id);$(id).querySelector('.body').scrollTo
 // ---------- kantor
 const labelHarga=()=>{const f=G.price/fair();return f<.8?'Kemurahan':f<1.08?'Pas':f<1.3?'Agak mahal':'Kemahalan'};
 function shop(){if(G.pst)return kantorCab();mode='shop';R=null;const h=hypeOf(G.month),cc=courtCost(),be=impas(G,G.price),s=pangsa(),top=$('shop').querySelector('.body')?.scrollTop||0;
- $('shop').innerHTML=`<div class="top"><div><small>Bulan ${G.month}, pangkat ${RANK()}</small><h2>Kantor Juragan</h2></div><b>${rp(G.cash)}</b></div><div class="body"><div class="mk"><b>${merek()}</b><button id="gn">Ganti nama</button></div>${kartuPangkat()}${kartuTarget()}${kartuUtang()}<h3>Ekspansi</h3>
+ $('shop').innerHTML=`<div class="top"><div><small>Bulan ${G.month}, pangkat ${RANK()}</small><h2>Kantor Juragan</h2></div><b>${rp(G.cash)}</b></div><div class="body"><div class="mk"><b>${merek()}</b><button id="gn">Ganti nama</button></div>${kartuPangkat()}${tombolWA('kantor')}${kartuTarget()}${kartuUtang()}<h3>Ekspansi</h3>
  <p class="note" style="font-size:15px">Garis impas: court terisi <b>${Math.round(be*100)}%</b>. Tren padel: <b>${hypeName(h)}</b>${h<.85?'. Banyak yang jual rugi, harga court diskon 30%!':'.'}</p>
  ${G.courts<CFG.maxCourt?`<div class="goal"><h3>Court ${G.courts+1}: ${rp(cc)}</h3><div class="bar"><i style="width:${lim(G.cash/cc*100,0,100)}%"></i></div><ul class="cek"><li class="${G.occL>=.75?'ya':''}">Court ramai: terisi ${Math.round(G.occL*100)}%, sebaiknya 75%</li><li class="${G.netL>0?'ya':''}">Bulan lalu untung</li><li class="${G.cash-cc>=2*biayaTetap()?'ya':''}">Sisa kas cukup 2 bulan (${rp(2*biayaTetap())})</li></ul><p style="font-size:14px;margin-top:8px;font-weight:600;color:var(--yel)">${G.cash>=cc&&G.occL>=.75&&G.netL>0&&G.cash-cc>=2*biayaTetap()?'Waktunya ekspansi!':'Tiga centang hijau berarti aman ekspansi.'} Garis impas jadi ${Math.round(impas({...G,courts:G.courts+1},G.price)*100)}%.</p><button class="btn yel" id="bc" style="margin-top:12px">${G.cash>=cc?'Bangun sekarang':'Kurang '+rp(cc-G.cash)}</button>${maks2()?`<button class="btn alt" data-utang>Pinjam bank sampai ${rp(maks2())}</button>`:''}</div>`:'<div class="goal"><h3>Pusat penuh, enam court. Saatnya melirik kota lain.</h3></div>'}
  ${kartuS()}${bagianCab()}${kartuBabak()}

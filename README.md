@@ -35,6 +35,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/tujuan.js`: target pemain
 - `src/saran.js`, `src/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
 - `src/babak2.js`: tantangan level 4 (Court-porasi Raya, sewa naik, court menua)
+- `src/ukur.js`: Google Analytics (properti yang sama dengan Trekkr, hanya di *.trekkr.online) dan tombol ajak teman lewat WhatsApp
 - `src/akun.js`: wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
 - `src/game.js`: alur utama
 

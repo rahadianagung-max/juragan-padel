@@ -65,7 +65,7 @@ function kotakMasuk(psn){if(mode==='play')jeda(true);const A=TA(),em=(()=>{try{r
    clearInterval(AKUN.intip);AKUN.intip=setInterval(intipMasuk,3000)}
   catch(x){if(!$('akV'))return;b.disabled=false;b.textContent='Kirim kode ke email';M(x.message&&!/fetch|HTTP/i.test(x.message)?x.message:'Gagal mengirim. Coba lagi sebentar lagi.')}};
  const cek=async()=>{const c=$('akO').value.replace(/\D/g,''),b=$('akY');if(c.length<6)return M('Kodenya 6 angka.');b.disabled=true;b.textContent='Mengecek…';
-  try{await A.verifyCode($('akE').value.trim(),c);await sudahMasuk(await A.token(),true)}catch(x){if(!$('akY'))return;b.disabled=false;b.textContent='Masuk';M('Kode salah atau sudah kedaluwarsa. Coba lagi, atau kirim ulang.')}};
+  try{await A.verifyCode($('akE').value.trim(),c);ukur('masuk',{cara:'email'});await sudahMasuk(await A.token(),true)}catch(x){if(!$('akY'))return;b.disabled=false;b.textContent='Masuk';M('Kode salah atau sudah kedaluwarsa. Coba lagi, atau kirim ulang.')}};
  $('akY').onclick=cek;$('akO').onkeydown=e=>{if(e.key==='Enter')cek()};$('akE').onkeydown=e=>{if(e.key==='Enter')$('akK').click()}}
 // masuk lewat link email di tab lain: sesi Trekkr dibagi ke semua *.trekkr.online
 async function intipMasuk(){if(AKUN.st!=='keluar'&&$('akun').hidden||AKUN.pilih||!TA()||!$('akV'))return;const t=await TA().token();if(t&&$('akV')&&isiToken(t).sub){clearInterval(AKUN.intip);sudahMasuk(t,true)}}
@@ -76,12 +76,12 @@ function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di ak
 let sure=false;
 function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
  n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?(ada?'Masuk untuk lanjut':'Masuk untuk main'):s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Mulai bisnis';
- const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`Akun: ${amanH(AKUN.em||'Trekkr')} <button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar}
+ const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar}
 // true kalau tombol di layar judul harus mengurus akun dulu
 function tahanAkun(){if(!WAJIB||AKUN.st==='masuk')return false;if(AKUN.st==='keluar')TA().token().then(t=>t?sudahMasuk(t,true):kotakMasuk());else if(AKUN.st==='putus')mulaiAkun();return true}
 async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();const putus=()=>{AKUN.st='putus';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()};
  try{if(!TA())await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});if(!TA())throw 0}catch(e){return putus()}
- const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();return sudahMasuk(t,!!(h&&h.ok))}
+ const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:'google'});return sudahMasuk(t,!!(h&&h.ok))}
  AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.')}
 document.addEventListener('visibilitychange',()=>{if(!WAJIB)return;if(document.hidden)kirimA(true);else intipMasuk()});
 addEventListener('online',()=>{if(WAJIB&&infoA().kotor)kirimA()});

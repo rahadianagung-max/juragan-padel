@@ -5,7 +5,7 @@ const PANGKAT=[
  {n:'Pejuang Cicilan',d:'Tutup bulan pertama',l:['#e6c492','#c69458','#8d6130'],m:['#d9ae74','#b98548'],bg:['#8a5a2c','#5f3a17'],q:['Punya lapangan padel. Punya cicilannya juga.','Owner, founder, sekaligus tukang pel.','Belum kaya, tapi sudah bisa bilang "court saya".']},
  {n:'Pengusaha Muda',d:'Total laba Rp150 jt, atau bertahan 5 bulan',l:['#ffffff','#dfe7f2','#8fa3bf'],m:['#3d8df0','#1257ab'],bg:['#1667c7','#0b3f80'],q:['Dulu booking. Sekarang yang punya.','Baru mulai, sudah ditanya kapan buka franchise.','Muda, punya court, jarang tidur.']},
  {n:'Bos Lapangan',d:'Total laba Rp600 jt, atau bertahan 10 bulan',l:['#ffd2a1','#cf8040','#7d4115'],m:['#12a45d','#07603a'],bg:['#0b8a4d','#064d2b'],q:['Main gratis di lapangan sendiri.','Pemain antre. Saya cukup mengangguk.','Grup WA-nya saya yang bikin, saya juga yang mute.']},
- {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Mertua sudah berhenti bertanya.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
+ {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Tetangga mulai ikut-ikutan bikin court.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
  {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
@@ -14,7 +14,7 @@ const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)
 const pangkat=()=>Math.max(G.pk,pangkatKini());
 const RANK=()=>PANGKAT[pangkat()].n;
 // dipanggil di laporan; mengembalikan pangkat baru, atau -1
-function cekPangkat(){const p=pangkat();if(p<=G.pk)return-1;G.pk=p;save();return p}
+function cekPangkat(){const p=pangkat();if(p<=G.pk)return-1;G.pk=p;save();ukur('level',{level:p+1,bulan:G.month});return p}
 // ---------- gambar
 const TAU=Math.PI*2;
 function logam(q,x,y,r,l){const g=q.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,l[1]);g.addColorStop(.28,l[0]);g.addColorStop(.5,l[1]);g.addColorStop(.75,l[2]);g.addColorStop(1,l[1]);return g}
@@ -61,7 +61,7 @@ function angkaPamer(){if(G.pst)return diPusat(angkaPamer);const c=kotaBuka(),cou
   st:[[String(court),c.length?`court di ${c.length+1} kota`:'court'],[num(member,0),'member'],[Math.round(G.occL*100)+'%','court terisi'],G.best>0?[rp(G.best),'rekor sebulan']:[Math.round(rataPuas())+'%','pemain puas']]}}
 const muat=(q,t,w,s,f)=>{do q.font=f(s);while(q.measureText(t).width>w&&(s-=2)>18);return s};
 const TITAN=s=>`400 ${s}px "Titan One","Arial Black",sans-serif`,LEX=(s,b=600)=>`${b} ${s}px Lexend,system-ui,sans-serif`;
-function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=1080,Hg=story?1920:1350;c.width=Wd;c.height=Hg;const q=c.getContext('2d'),p=PANGKAT[n],A=angkaPamer(),x=Wd/2,y=story?640:330,r=story?250:195,emas=n===6,tk=emas?'#14213d':'#fff';
+function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=1080,Hg=story?1920:1350;c.width=Wd;c.height=Hg;const q=c.getContext('2d'),p=PANGKAT[n],A=angkaPamer(),x=Wd/2,y=story?640:316,r=story?250:195,emas=n===6,tk=emas?'#14213d':'#fff';
  const g=q.createLinearGradient(0,0,0,Hg);g.addColorStop(0,p.bg[0]);g.addColorStop(1,p.bg[1]);q.fillStyle=g;q.fillRect(0,0,Wd,Hg);
  // sinar di belakang badge, makin tinggi levelnya makin terang
  q.save();q.translate(x,y);q.globalAlpha=.05+n*.022;q.fillStyle=emas?'#fffbe0':n>3?'#ffc91f':'#fff';for(let i=0;i<18;i++){q.rotate(TAU/18);q.beginPath();q.moveTo(0,0);q.lineTo(-150,-2000);q.lineTo(150,-2000);q.closePath();q.fill()}q.restore();
@@ -70,7 +70,7 @@ function gambarPamer(n,story,iq){const c=document.createElement('canvas'),Wd=108
  q.textAlign='center';q.textBaseline='alphabetic';let b=y+r+(story?170:138);muat(q,p.n,960,story?124:104,TITAN);q.lineJoin='round';if(!emas){q.strokeStyle='#14213d';q.lineWidth=20;q.strokeText(p.n,x,b+5)}q.fillStyle=emas?'#7d0b12':n>3?'#ffc91f':'#fff';q.fillText(p.n,x,b);
  q.fillStyle=tk;const kt=p.q[iq%p.q.length];muat(q,kt,960,story?46:42,s=>LEX(s));q.fillText(kt,x,b+(story?82:68));
  // struk
- const sx=70,sw=Wd-140,sh=story?500:424,sy=story?1190:750;q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=36;q.shadowOffsetY=14;q.beginPath();q.moveTo(sx,sy);q.lineTo(sx+sw,sy);q.lineTo(sx+sw,sy+sh);for(let i=0;i<=26;i++)q.lineTo(sx+sw-i*sw/26,sy+sh+(i%2?22:0));q.closePath();q.fillStyle='#fffdf4';q.fill();q.restore();
+ const sx=70,sw=Wd-140,sh=story?500:424,sy=story?1190:758;q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=36;q.shadowOffsetY=14;q.beginPath();q.moveTo(sx,sy);q.lineTo(sx+sw,sy);q.lineTo(sx+sw,sy+sh);for(let i=0;i<=26;i++)q.lineTo(sx+sw-i*sw/26,sy+sh+(i%2?22:0));q.closePath();q.fillStyle='#fffdf4';q.fill();q.restore();
  const k=story?1:.86,garis=v=>{q.strokeStyle='#b9b296';q.lineWidth=4;q.setLineDash([14,12]);q.beginPath();q.moveTo(sx+44,v);q.lineTo(sx+sw-44,v);q.stroke();q.setLineDash([])};
  q.fillStyle='#14213d';muat(q,merek(),sw-100,52*k,s=>LEX(s,800));q.fillText(merek(),x,sy+72*k);garis(sy+100*k);
  q.fillStyle='#58617a';q.font=LEX(36*k);q.fillText(`Total ${A.laba<0?'rugi':'laba'} ${A.bln} bulan`,x,sy+152*k);
@@ -83,10 +83,10 @@ const lencana=(n,s=180,kunci=0)=>{const c=document.createElement('canvas');c.wid
 const siapHuruf=()=>document.fonts?Promise.race([Promise.all(['400 60px "Titan One"','600 40px Lexend','800 40px Lexend'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 // ---------- layar pamer
 let pmS=1,pmQ=0;
-const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? https://juragan.trekkr.online`.replace(/\u00a0/g,' ')};
+const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? ${ALAMAT}?dari=badge`.replace(/\u00a0/g,' ')};
 function berkasPamer(u,n){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],n,{type:'image/png'})}
 async function pamer(){const m=$('mbox'),n=pangkat();
- m.innerHTML=`<h2>Waktunya pamer</h2><div class="pm-g ${pmS?'':'fd'}"><img id="pmi" alt="Badge Level ${n+1}, ${PANGKAT[n].n}"></div><div class="mini"><button data-f="1">Story</button><button data-f="0">Feed</button><button id="pmq">Ganti kata</button></div><button class="btn" id="pmb" style="margin-top:13px">Bagikan</button><button class="btn alt" id="pmd">Simpan gambar</button><p class="note" id="pmh" style="margin:12px 0 14px">Tombolnya tidak jalan? Tahan gambarnya, lalu simpan.</p><button class="btn yel" id="pmt">Salin teksnya</button>
+ m.innerHTML=`<h2>Waktunya pamer</h2><div class="pm-g ${pmS?'':'fd'}"><img id="pmi" alt="Badge Level ${n+1}, ${PANGKAT[n].n}"></div><div class="mini"><button data-f="1">Story</button><button data-f="0">Feed</button><button id="pmq">Ganti kata</button></div><button class="btn" id="pmb" style="margin-top:13px">Bagikan</button><button class="btn alt" id="pmd">Simpan gambar</button><p class="note" id="pmh" style="margin:12px 0 14px">Tombolnya tidak jalan? Tahan gambarnya, lalu simpan.</p>${tombolWA('badge')}<button class="btn yel" id="pmt">Salin teksnya</button>
  <h3 style="margin-top:20px">Koleksi badge</h3><ul class="pm-k">${PANGKAT.map((p,i)=>`<li class="${i>n?'pm-t':''}"><img alt="" data-l="${i}"><div><b>${i>n?'Level '+(i+1):p.n}</b><span>${i===n?'Badge kamu sekarang':i<n?'Sudah lewat':p.d}</span></div></li>`).join('')}</ul><button class="btn alt" id="bt">Kembali</button>`;
  $('modal').hidden=false;m.scrollTop=0;$('bt').onclick=()=>{$('modal').hidden=true};
  await siapHuruf();if(!$('pmi'))return;
@@ -94,7 +94,7 @@ async function pamer(){const m=$('mbox'),n=pangkat();
  gambar();m.querySelectorAll('[data-l]').forEach(e=>e.src=lencana(+e.dataset.l,180,+e.dataset.l>n));
  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{pmS=+b.dataset.f;snd('pok');gambar()});$('pmq').onclick=()=>{pmQ++;snd('pok');gambar()};
  const tahan=()=>{$('pmh').textContent='Browser ini tidak mengizinkan. Tahan gambarnya, lalu pilih simpan.'},unduh=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=nama();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('pmh').textContent='Gambarnya disimpan ke folder unduhan. Kalau tidak ada, tahan gambarnya lalu simpan.'}catch(e){tahan()}};
- $('pmd').onclick=unduh;$('pmt').onclick=e=>copy(e.currentTarget,tulisanPamer());
- $('pmb').onclick=async()=>{const d={files:[file],text:tulisanPamer()};let bisa=false;try{bisa=!!navigator.canShare&&navigator.canShare(d)}catch(e){}if(!bisa)return unduh();try{await navigator.share(d);snd('cash')}catch(e){if(e.name!=='AbortError')tahan()}}}
+ $('pmd').onclick=()=>{ukur('bagikan',{cara:'simpan',level:n+1});unduh()};$('pmt').onclick=e=>{ukur('bagikan',{cara:'salin',level:n+1});copy(e.currentTarget,tulisanPamer())};
+ $('pmb').onclick=async()=>{const d={files:[file],text:tulisanPamer()};let bisa=false;try{bisa=!!navigator.canShare&&navigator.canShare(d)}catch(e){}if(!bisa){ukur('bagikan',{cara:'simpan',level:n+1});return unduh()}try{await navigator.share(d);ukur('bagikan',{cara:'badge',level:n+1});snd('cash')}catch(e){if(e.name!=='AbortError')tahan()}}}
 const pasangPamer=e=>{pasangPeta(e);e.querySelectorAll('[data-pamer]').forEach(b=>b.onclick=pamer);siapHuruf().then(()=>e.querySelectorAll('[data-lc]').forEach(i=>i.src=lencana(+i.dataset.lc)))};
 const kartuPangkat=(baru=0)=>{const n=pangkat(),p=PANGKAT[n+1];return`<div class="goal pk-c"><img data-lc="${n}" alt=""><div><small>${baru?n?'Naik level!':'Badge pertamamu!':'Level '+(n+1)}</small><h3>${PANGKAT[n].n}</h3><p>${baru?PANGKAT[n].q[0]:p?`Menuju level ${n+2}, ${p.n}.`:G.tkR?`Takhta bertahan ${G.tkR}x beruntun.`:'Sudah paling atas. Tinggal menjaga takhta.'}</p></div>${p&&!baru?`<div class="jlr">${jalurLevel()}<p><b>Akan terbuka:</b> ${ISI[n+1].b.join(', ')}.</p><p><b>Tantangan:</b> ${ISI[n+1].t.join(' ')}</p></div><button class="btn alt" data-peta>Peta level</button>`:''}<button class="btn yel" data-pamer>${baru?'Pamerkan badge baru':'Pamerkan badge'}</button></div>`};
