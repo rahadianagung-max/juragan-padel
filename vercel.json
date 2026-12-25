@@ -3,6 +3,7 @@
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "juragan-padel.vercel.app" }], "destination": "https://juragan.trekkr.online/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "juragan-padel.vercel.app" }], "destination": "https://juragan.trekkr.online/:path*", "permanent": false },
+    { "source": "/pasang", "destination": "/?pasang=1", "permanent": false },
     { "source": "/game", "destination": "/", "permanent": false },
     { "source": "/game/index.html", "destination": "/", "permanent": false }
   ],

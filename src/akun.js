@@ -11,7 +11,12 @@ const perangkat=()=>{let d=lsB(KDEV);if(!d){d=Array.from(crypto.getRandomValues(
 const isiToken=t=>{try{const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p))))}catch(e){return{}}};
 const amanH=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-async function rpcJ(fn,arg,akhir){const t=await TA().token();if(!t)throw{keluar:1};if(isiToken(t).sub!==AKUN.uid){location.reload();throw{ganti:1}}
+// Kunci sesi tanpa risiko keluar sendiri: saat offline, token() milik Trekkr menghapus sesi yang kedaluwarsa. Jadi pastikan servernya terjangkau dulu.
+async function kunciA(){await muatTA();let x=0;try{x=+localStorage.getItem('trekkr_player_exp')||0}catch(e){}
+ if(navigator.onLine===false)throw{luring:1};
+ if(x&&x-Date.now()<95e3){const c=new AbortController(),j=setTimeout(()=>c.abort(),7000);try{await fetch(TA().SUPA_URL+'/auth/v1/settings',{headers:{apikey:TA().SUPA_ANON},signal:c.signal,cache:'no-store'})}catch(e){throw{luring:1}}finally{clearTimeout(j)}}
+ return TA().token()}
+async function rpcJ(fn,arg,akhir){const t=await kunciA();if(!t)throw{keluar:1};if(isiToken(t).sub!==AKUN.uid){location.reload();throw{ganti:1}}
  const isi=JSON.stringify(arg||{}),c=new AbortController(),j=setTimeout(()=>c.abort(),12000);
  try{const r=await fetch(TA().SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,keepalive:!!akhir&&isi.length<60000,headers:{apikey:TA().SUPA_ANON,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:isi});
   if(r.status===401)throw{keluar:1};if(!r.ok)throw{kode:r.status};return await r.json()}finally{clearTimeout(j)}}
@@ -48,7 +53,7 @@ function kotakA(h){const a=$('akun');a.innerHTML=`<div class="box" role="dialog"
 function tutupA(){clearInterval(AKUN.intip);$('akun').hidden=true;$('akun').innerHTML=''}
 async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(j.sub!==AKUN.uid){if(mode==='report'&&!AKUN.uid)save();return location.reload()}tutupA();AKUN.st='masuk';$('awan').hidden=true;return kirimA()}
  AKUN.uid=j.sub||'';AKUN.em=j.email||'';AKUN.st='cek';segarJudul();tutupA();
- try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
+ try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;if(!e.keluar&&infoA().uid===AKUN.uid&&store.get())return luringA();AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
  hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st!=='masuk')return;const lj=tandaL();tandaL(0);if(AKUN.pilih)return;if(lj&&G.month>1)$('cont').click();else if(langsung&&!G.month)buildPage()}
 function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?psn:'';if(!TA())return muatTA().then(()=>kotakMasuk(psn),()=>awan('Login Trekkr belum bisa dibuka. Cek internet, lalu ketuk di sini',()=>kotakMasuk(psn)));
  const tamu=!AKUN.uid&&G.month>1,A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
@@ -70,9 +75,9 @@ function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?p
   try{await A.verifyCode($('akE').value.trim(),c);ukur('masuk',{cara:'email'});await sudahMasuk(await A.token(),true)}catch(x){if(!$('akY'))return;b.disabled=false;b.textContent='Masuk';M('Kode salah atau sudah kedaluwarsa. Coba lagi, atau kirim ulang.')}};
  $('akY').onclick=cek;$('akO').onkeydown=e=>{if(e.key==='Enter')cek()};$('akE').onkeydown=e=>{if(e.key==='Enter')$('akK').click()}}
 // masuk lewat link email di tab lain: sesi Trekkr dibagi ke semua *.trekkr.online
-async function intipMasuk(){if(AKUN.st!=='keluar'&&$('akun').hidden||AKUN.pilih||!TA()||!$('akV'))return;const t=await TA().token();if(t&&$('akV')&&isiToken(t).sub){clearInterval(AKUN.intip);sudahMasuk(t,true)}}
+async function intipMasuk(){if(AKUN.st!=='keluar'&&$('akun').hidden||AKUN.pilih||!TA()||!$('akV'))return;const t=await kunciA().catch(()=>'');if(t&&$('akV')&&isiToken(t).sub){clearInterval(AKUN.intip);sudahMasuk(t,true)}}
 function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di akun ${amanH(AKUN.em)}. Di HP ini kamu juga keluar dari Trekkr dan Trekkr Academy.</p><button class="btn" id="akY">Keluar</button><button class="btn alt" id="akX">Batal</button>`);
- $('akX').onclick=tutupA;$('akY').onclick=async()=>{$('akY').disabled=true;await kirimA();const i=infoA(),d=store.get();if(i.kotor&&d)lsT(KEY+':'+AKUN.uid,{d,rev:i.rev});lsT(KEY,null);lsT(KA,null);TA().clear();location.reload()}}
+ $('akX').onclick=tutupA;$('akY').onclick=async()=>{$('akY').disabled=true;await kirimA();if(!TA()){tutupA();return awan('Sedang offline. Coba keluar lagi saat tersambung')}const i=infoA(),d=store.get();if(i.kotor&&d)lsT(KEY+':'+AKUN.uid,{d,rev:i.rev});lsT(KEY,null);lsT(KA,null);TA().clear();location.reload()}}
 
 // ---- layar judul
 let sure=false;
@@ -80,7 +85,7 @@ const tamuBoleh=()=>AKUN.st==='keluar'&&G.month<2;
 function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?tamuBoleh()?'tamu':AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'&&s!=='tamu'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
  n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?'Masuk untuk lanjut':s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Mulai bisnis';
  const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):s==='tamu'?'<span>Bulan pertama tanpa login.</span><button id="akunM">Masuk</button>':'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar;if($('akunM'))$('akunM').onclick=bukaMasuk}
-const bukaMasuk=()=>{TA()?TA().token().then(t=>t?sudahMasuk(t,true):kotakMasuk()):kotakMasuk()};
+const bukaMasuk=()=>kunciA().catch(()=>'').then(t=>t?sudahMasuk(t,true):kotakMasuk());
 // tanda di tab ini: sehabis masuk (dan halaman dimuat ulang) langsung lanjut ke Kantor Juragan
 const tandaL=v=>{try{if(v===undefined)return sessionStorage.getItem('juragan-padel-lanjut');v?sessionStorage.setItem('juragan-padel-lanjut','1'):sessionStorage.removeItem('juragan-padel-lanjut')}catch(e){}};
 // tamu yang mau masuk bulan kedua: true kalau harus login dulu
@@ -88,9 +93,12 @@ function gerbang(){if(!WAJIB||AKUN.st==='masuk'||G.month<2)return false;tandaL(1
 // true kalau tombol di layar judul harus mengurus akun dulu
 function tahanAkun(){if(!WAJIB||AKUN.st==='masuk'||tamuBoleh())return false;if(AKUN.st==='keluar'){tandaL(1);bukaMasuk()}else if(AKUN.st==='putus')mulaiAkun();return true}
 const muatTA=()=>TA()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=()=>TA()?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)});
+// pernah masuk di HP ini tapi server tidak terjangkau: lanjut dari simpanan di HP, dikirim begitu tersambung
+function luringA(){const i=infoA(),d=store.get();if(i.uid&&d){AKUN.uid=i.uid;AKUN.st='masuk';muatG(d);segarJudul();awan('Sedang offline. Progres disimpan di HP ini dulu',kirimA)}
+ else{AKUN.st=i.uid||G.month>1?'putus':'keluar';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()}}
 async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();
- try{await muatTA()}catch(e){AKUN.st=infoA().uid||G.month>1?'putus':'keluar';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';return segarJudul()}
- const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:'google'});return sudahMasuk(t,!!(h&&h.ok))}
+ let h,t;try{await muatTA();h=TA().consumeHash();t=await kunciA()}catch(e){return luringA()}
+ if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:'google'});return sudahMasuk(t,!!(h&&h.ok))}
  AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.')}
 document.addEventListener('visibilitychange',()=>{if(!WAJIB)return;if(document.hidden)kirimA(true);else intipMasuk()});
 addEventListener('online',()=>{if(WAJIB&&infoA().kotor)kirimA()});

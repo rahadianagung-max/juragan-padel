@@ -1,0 +1,20 @@
+// ---------- pasang sebagai aplikasi (PWA): tombol di halaman depan dan Kantor Juragan, tautan langsung /pasang
+// Berkas lain: /sw.js (tetap terbuka saat offline) dan /game/manifest.webmanifest.
+const PSG={ev:null,ua:navigator.userAgent},diApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const iosP=/iPhone|iPad|iPod/.test(PSG.ua)||/Macintosh/.test(PSG.ua)&&navigator.maxTouchPoints>1,dalamP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(PSG.ua);
+const sembunyiP=v=>document.documentElement.classList.toggle('terpasang',v);sembunyiP(diApp||!WAJIB);if(diApp)ukur('buka_app')
+addEventListener('beforeinstallprompt',e=>{if(!WAJIB)return;e.preventDefault();PSG.ev=e;sembunyiP(false)});
+addEventListener('appinstalled',()=>{PSG.ev=null;sembunyiP(true);ukur('pasang');if($('psL'))tutupA()});
+const tombolPasang=t=>`<button class="btn psg" data-pasang="${t}">Pasang di layar HP</button>`;
+function langkahP(){if(dalamP)return[`Ketuk menu <b>⋮</b> atau <b>•••</b> di pojok layar.`,`Pilih <b>Buka di ${iosP?'Safari':'Chrome'}</b>. Kalau tidak ada, salin alamat di bawah lalu buka di sana.`,'Ketuk <b>Pasang di layar HP</b> sekali lagi.'];
+ if(iosP)return['Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas). Kalau tidak terlihat, ketuk <b>•••</b> dulu.','Gulir, lalu pilih <b>Tambah ke Layar Utama</b> (Add to Home Screen).','Ketuk <b>Tambah</b>. Ikonnya muncul di layar utama.'];
+ if(/Android/.test(PSG.ua))return['Ketuk menu <b>⋮</b> di pojok browser.','Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.','Ketuk <b>Instal</b>. Ikonnya muncul di layar utama.'];
+ return['<b>Di HP:</b> buka alamat di bawah, lalu ketuk tombol pasang.','<b>Di komputer:</b> pakai Chrome atau Edge, lalu klik ikon pasang di ujung kolom alamat.']}
+function kotakPasang(){const tamu=WAJIB&&AKUN.st!=='masuk'&&G.month>0;
+ kotakA(`<h2>Pasang di layar HP</h2><p>Buka game langsung dari ikonnya, layar penuh, dan tetap bisa main saat sinyal putus. Tidak memakan memori besar.</p>${iosP&&tamu?'<p><b>Di iPhone, aplikasinya menyimpan data terpisah dari Safari.</b> Progres tanpa akun tidak ikut pindah. Masuk dulu supaya tersimpan.</p>':''}<ol class="ps-l" id="psL">${langkahP().map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn alt" id="psS">Salin alamatnya</button><button class="ak-x" id="akX">Tutup</button>`);
+ $('psS').onclick=e=>{const b=e.currentTarget,u=ALAMAT+'pasang',no=()=>{b.textContent=u;b.style.userSelect='text'};try{navigator.clipboard.writeText(u).then(()=>{b.textContent='Tersalin!'},no)}catch(x){no()}};$('akX').onclick=tutupA}
+async function pasangApp(t){ukur('mau_pasang',{tempat:t});const e=PSG.ev;if(!e)return kotakPasang();PSG.ev=null;try{await e.prompt();await e.userChoice}catch(x){kotakPasang()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pasang]');if(b)pasangApp(b.dataset.pasang)});
+const pasangSW=()=>'serviceWorker'in navigator?navigator.serviceWorker.register('/sw.js').catch(()=>{}):0;
+if(WAJIB)addEventListener('load',pasangSW);
+if(/[?&]pasang=/.test(location.search)&&!location.hash){history.replaceState(null,'',location.pathname);if(!diApp)addEventListener('load',()=>setTimeout(kotakPasang,300))}
