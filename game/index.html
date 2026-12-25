@@ -2301,7 +2301,7 @@ function tantangLevel(){siapTakhta();return tagihPajak()}
 </script>
 <script>// akun.js
 // ---------- akun Trekkr dan simpanan di server
-// Wajib masuk hanya di *.trekkr.online. Di tempat lain (berkas lokal, pratinjau) game jalan tanpa akun, untuk uji coba.
+// Bulan pertama boleh tanpa akun (tamu). Mulai bulan kedua wajib masuk: lihat gerbang(). Hanya berlaku di *.trekkr.online. Di tempat lain (berkas lokal, pratinjau) game jalan tanpa akun, untuk uji coba.
 // Login memakai modul yang sama dengan Trekkr (trekkr-auth.js): satu akun, satu sesi, satu database.
 // Simpanan: tabel juragan_saves lewat fungsi jp_load dan jp_save (trekkrgit: supabase/migrations/25_juragan_saves.sql).
 const WAJIB=/(^|\.)trekkr\.online$/.test(location.hostname),TA=()=>window.TrekkrAuth;
@@ -2332,14 +2332,15 @@ let jamAwan=0;function awan(t,f){const a=$('awan');clearTimeout(jamAwan);a.textC
 // ---- samakan simpanan di HP ini dengan yang di server, sekali setelah masuk
 async function cocokkan(){let i=infoA(),lokal=store.get();
  if(i.uid&&i.uid!==AKUN.uid){if(i.kotor&&lokal)lsT(KEY+':'+i.uid,{d:lokal,rev:i.rev});const c=lsB(KEY+':'+AKUN.uid);lsT(KEY+':'+AKUN.uid,null);lokal=c?c.d:null;lsT(KEY,lokal);i={uid:AKUN.uid,rev:c?c.rev:null,kotor:c?1:0};lsT(KA,i)}
- else if(!i.uid){i={uid:AKUN.uid,rev:null,kotor:lokal&&lokal.month>0?1:0};lsT(KA,i)}
+ // baru masuk di HP ini: bawa progres tamu, atau sisa yang belum terkirim sebelum keluar
+ else if(!i.uid){const c=lsB(KEY+':'+AKUN.uid),tamu=lokal&&lokal.month>0;if(!tamu&&c){lokal=c.d;lsT(KEY,lokal);lsT(KEY+':'+AKUN.uid,null)}i={uid:AKUN.uid,rev:!tamu&&c?c.rev:null,kotor:tamu||c?1:0};lsT(KA,i)}
  const ada=lokal&&lokal.month>0;let s;try{s=await rpcJ('jp_load')}catch(e){if(e.keluar||e.ganti||!ada||i.rev==null)throw e;muatG(lokal);AKUN.gagal++;awan('Sedang offline. Progres disimpan di HP ini dulu',kirimA);if(i.kotor)setTimeout(kirimA,8000);return}
- if(s&&s.rev!==i.rev&&!(i.kotor&&s.dev===perangkat())){if(i.kotor&&ada){muatG(lokal);AKUN.st='masuk';return bentrok({rev:s.rev,month:s.data.month,merek:s.data.merek,at:s.at})}
+ if(s&&s.rev!==i.rev&&!(i.kotor&&i.rev!=null&&s.dev===perangkat())){if(i.kotor&&ada){muatG(lokal);AKUN.st='masuk';return bentrok({rev:s.rev,month:s.data.month,merek:s.data.merek,at:s.at})}
   lsT(KEY,s.data);ubahA({rev:s.rev,kotor:0});muatG(s.data);AKUN.blnT=s.data.month;return}
  muatG(lokal);if(s)AKUN.blnT=s.data.month;if(i.kotor)setTimeout(kirimA,50)}
 // dua perangkat memainkan akun yang sama: pemain yang memilih
 function bentrok(r){AKUN.pilih=true;if(mode==='play')jeda(true);const d=store.get()||{},n=(m,b)=>`${amanH(m||'Lapangan tanpa nama')}, bulan ${b}`,tg=new Date(r.at).toLocaleString('id-ID',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
- const k=kotakA(`<h2>Ada dua progres</h2><p>Akunmu juga dimainkan di perangkat lain. Pilih satu untuk dilanjutkan. Yang satunya terhapus.</p><button class="btn ch" id="akS">Dari akun: ${n(r.merek,r.month)}<br><small>disimpan ${tg}</small></button><button class="btn ch alt" id="akL">Dari HP ini: ${n(d.merek,d.month)}</button><p class="ak-m" id="akM" role="status"></p>`);
+ const k=kotakA(`<h2>Ada dua progres</h2><p>Akunmu sudah punya progres lain. Pilih satu untuk dilanjutkan. Yang satunya terhapus.</p><button class="btn ch" id="akS">Dari akun: ${n(r.merek,r.month)}<br><small>disimpan ${tg}</small></button><button class="btn ch alt" id="akL">Dari HP ini: ${n(d.merek,d.month)}</button><p class="ak-m" id="akM" role="status"></p>`);
  const jalan=f=>async()=>{k.querySelectorAll('button').forEach(b=>b.disabled=true);try{await f()}catch(e){k.querySelectorAll('button').forEach(b=>b.disabled=false);$('akM').textContent='Gagal terhubung. Coba lagi.'}};
  $('akS').onclick=jalan(async()=>{const s=await rpcJ('jp_load');lsT(KEY,s.data);ubahA({rev:s.rev,kotor:0});location.reload()});
  $('akL').onclick=jalan(async()=>{const s=await rpcJ('jp_save',{p_data:store.get(),p_rev:null,p_dev:perangkat(),p_force:true});ubahA({rev:s.rev,kotor:0});AKUN.pilih=false;tutupA();segarJudul();awan('Progres tersimpan di akunmu')})}
@@ -2347,18 +2348,19 @@ function bentrok(r){AKUN.pilih=true;if(mode==='play')jeda(true);const d=store.ge
 // ---- masuk dan keluar
 function kotakA(h){const a=$('akun');a.innerHTML=`<div class="box" role="dialog" aria-modal="true">${h}</div>`;a.hidden=false;return a}
 function tutupA(){clearInterval(AKUN.intip);$('akun').hidden=true;$('akun').innerHTML=''}
-async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(j.sub!==AKUN.uid)return location.reload();tutupA();AKUN.st='masuk';$('awan').hidden=true;return kirimA()}
+async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(j.sub!==AKUN.uid){if(mode==='report'&&!AKUN.uid)save();return location.reload()}tutupA();AKUN.st='masuk';$('awan').hidden=true;return kirimA()}
  AKUN.uid=j.sub||'';AKUN.em=j.email||'';AKUN.st='cek';segarJudul();tutupA();
  try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
- hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st==='masuk'&&langsung&&!AKUN.pilih&&!G.month)buildPage()}
-function kotakMasuk(psn){if(mode==='play')jeda(true);const A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
- kotakA(`<h2>Masuk dulu, Juragan</h2><p>Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p>
+ hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st!=='masuk')return;const lj=tandaL();tandaL(0);if(AKUN.pilih)return;if(lj&&G.month>1)$('cont').click();else if(langsung&&!G.month)buildPage()}
+function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?psn:'';if(!TA())return muatTA().then(()=>kotakMasuk(psn),()=>awan('Login Trekkr belum bisa dibuka. Cek internet, lalu ketuk di sini',()=>kotakMasuk(psn)));
+ const tamu=!AKUN.uid&&G.month>1,A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
+ kotakA(`<h2>${tamu?'Simpan progresmu':'Masuk dulu, Juragan'}</h2><p>${tamu?`Sayang kalau ${amanH(merek())} hilang. Masuk sekali, lalu lanjut ke bulan ${G.month}. Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password.`:'Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.'}</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p>
  <div id="akG"></div><label class="ak-l" for="akE">Email</label><input class="ak-i" id="akE" type="email" inputmode="email" autocomplete="email" placeholder="email@contoh.com" value="${amanH(em)}">
  <label class="ak-c"><input type="checkbox" id="akC"><span>Saya mau menerima kabar dari Trekkr, TurnamenPadel, dan Trekkr Academy lewat email. Bisa berhenti kapan saja.</span></label>
  <button class="btn alt" id="akK">Kirim kode ke email</button><p class="ak-m" id="akM" role="status"></p>
  <div id="akV" hidden><label class="ak-l" for="akO">Kode dari email</label><input class="ak-i ak-o" id="akO" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><button class="btn" id="akY">Masuk</button><p class="note">Belum ada? Cek folder spam atau promosi. Kalau kamu mengetuk link di email, kembali saja ke halaman ini.</p></div>
  <p class="note">Dengan masuk, kamu menyetujui <a href="https://trekkr.online/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> Trekkr.</p><button class="ak-x" id="akX">Nanti saja</button>`);
- const M=(t,ok)=>{const m=$('akM');if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok)}};if(typeof psn==='string')M(psn);$('akX').onclick=tutupA;
+ const M=(t,ok)=>{const m=$('akM');if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok)}};M(psn);$('akX').onclick=()=>{tandaL(0);tutupA()};
  A.settings().then(s=>{const g=$('akG');if(!g||!s.google)return;if(A.inApp()){g.innerHTML='<p class="note">Mau masuk dengan Google? Buka halaman ini di Chrome atau Safari. Di sini, pakai email saja.</p>';return}
   g.innerHTML='<button class="btn" id="akB">Lanjutkan dengan Google</button><p class="ak-a">atau pakai email</p>';
   $('akB').onclick=()=>{try{$('akC').checked?localStorage.setItem('trekkr_auth_consent','1'):localStorage.removeItem('trekkr_auth_consent')}catch(e){}location.href=A.SUPA_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+'/')}});
@@ -2376,13 +2378,20 @@ function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di ak
 
 // ---- layar judul
 let sure=false;
-function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
- n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?(ada?'Masuk untuk lanjut':'Masuk untuk main'):s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Mulai bisnis';
- const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar}
+const tamuBoleh=()=>AKUN.st==='keluar'&&G.month<2;
+function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?tamuBoleh()?'tamu':AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'&&s!=='tamu'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
+ n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?'Masuk untuk lanjut':s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Mulai bisnis';
+ const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):s==='tamu'?'<span>Bulan pertama tanpa login.</span><button id="akunM">Masuk</button>':'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar;if($('akunM'))$('akunM').onclick=bukaMasuk}
+const bukaMasuk=()=>{TA()?TA().token().then(t=>t?sudahMasuk(t,true):kotakMasuk()):kotakMasuk()};
+// tanda di tab ini: sehabis masuk (dan halaman dimuat ulang) langsung lanjut ke Kantor Juragan
+const tandaL=v=>{try{if(v===undefined)return sessionStorage.getItem('juragan-padel-lanjut');v?sessionStorage.setItem('juragan-padel-lanjut','1'):sessionStorage.removeItem('juragan-padel-lanjut')}catch(e){}};
+// tamu yang mau masuk bulan kedua: true kalau harus login dulu
+function gerbang(){if(!WAJIB||AKUN.st==='masuk'||G.month<2)return false;tandaL(1);ukur('minta_login',{bulan:G.month});bukaMasuk();return true}
 // true kalau tombol di layar judul harus mengurus akun dulu
-function tahanAkun(){if(!WAJIB||AKUN.st==='masuk')return false;if(AKUN.st==='keluar')TA().token().then(t=>t?sudahMasuk(t,true):kotakMasuk());else if(AKUN.st==='putus')mulaiAkun();return true}
-async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();const putus=()=>{AKUN.st='putus';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()};
- try{if(!TA())await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});if(!TA())throw 0}catch(e){return putus()}
+function tahanAkun(){if(!WAJIB||AKUN.st==='masuk'||tamuBoleh())return false;if(AKUN.st==='keluar'){tandaL(1);bukaMasuk()}else if(AKUN.st==='putus')mulaiAkun();return true}
+const muatTA=()=>TA()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=()=>TA()?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)});
+async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();
+ try{await muatTA()}catch(e){AKUN.st=infoA().uid||G.month>1?'putus':'keluar';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';return segarJudul()}
  const h=TA().consumeHash(),t=await TA().token();if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:'google'});return sudahMasuk(t,!!(h&&h.ok))}
  AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.')}
 document.addEventListener('visibilitychange',()=>{if(!WAJIB)return;if(document.hidden)kirimA(true);else intipMasuk()});
@@ -2580,7 +2589,7 @@ ${kartuKisah()} <h3 style="margin-top:20px">Kata pemain</h3><div style="margin:0
  ${L.hasil.length?`<p class="note">${L.hasil.join('. ')}.</p>`:''}
  ${CFG.iklan?`<div class="tk"><h3>Bonus iklan: +${rp(bonus)}</h3><p>Tonton 5 detik, bonusnya masuk kas. Tidak wajib.</p><button id="ad">Lihat iklan</button></div>`:''}
  ${G.kl.length&&(G.papan||jalan('regular')||L.hasil.some(x=>x.startsWith('Liga')))?`<div class="tk"><h3>Trekkr Leaderboard</h3>${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p><a href="${PROG.papan.p[2]}" target="_blank" rel="noopener">${PROG.papan.p[3]}</a></div>`:''}
- ${R.pkN>=0?'':kartuPangkat()}</div><div class="foot"><button class="btn" id="toShop">${G.pst?'Ke Kantor '+KOTA[G.loc].n:'Ke Kantor Juragan'}</button></div>`;
+ ${R.pkN>=0?'':kartuPangkat()}</div><div class="foot"><button class="btn" id="toShop">${WAJIB&&AKUN.st!=='masuk'?'Simpan dan lanjut bulan '+G.month:G.pst?'Ke Kantor '+KOTA[G.loc].n:'Ke Kantor Juragan'}</button></div>`;
  show('report');pasangUtang($('report'));$('toShop').onclick=shop;if($('ad'))$('ad').onclick=()=>sponsor(()=>{G.cash+=bonus;G.life+=bonus;save();hud();const a=$('ad');a.disabled=true;a.textContent='Bonus masuk. Terima kasih!';snd('cash')});
  pasangPamer($('report'));if(naik)rayaLevel(lv0)}
 function copy(b,t){const ok=()=>{b.textContent='Tersalin! Tempel di grup padel'},no=()=>{b.textContent=t;b.style.userSelect='text'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
@@ -2638,7 +2647,7 @@ function modalPage(){siapD();D.modal=1;mode='plan';snap(modalPage);
  keep('plan');
  $('plan').querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>buildPage(b.dataset.ke));
  $('plan').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D[b.dataset.k]=isNaN(v)?v:+v;modalPage()});$('bk').onclick=()=>buildPage();
- $('ok2').onclick=()=>{if(sisa<0)return;const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=sisa;G.modal=dana();G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:D.t,bunga:0,bagi:0,sejak:1};G.price=Math.round(harga/10)*10;G.month=1;save();ukur('mulai',{court:D.n});proyek()}}
+ $('ok2').onclick=()=>{if(sisa<0)return;const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=sisa;G.modal=dana();G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:D.t,bunga:0,bagi:0,sejak:1};G.price=Math.round(harga/10)*10;G.month=1;save();ukur('mulai',{court:D.n,tamu:AKUN.st==='masuk'?0:1});proyek()}}
 function proyek(){const M=[['Tiga bulan kemudian...','Kaca sempat terpasang terbalik. Mandor pulang kampung dua kali. Entah bagaimana, '+merek()+' akhirnya berdiri.'],['Akhirnya jadi juga','Tukang bilang "minggu depan beres" selama sebelas minggu. Minggu ke-12 dia benar, dan spanduk '+merek()+' dipasang.']],m=one(M);hide();mode='title';hud();ask(m[0],m[1]+'\n\n'+NASIHAT,jawabNasihat(()=>{rencana();bukaTujuan(1);return null}))}
 // ---------- rencana bulanan: program dipilih sebelum bulan dibuka
 const hargaBuka=k=>G.month===1&&PROG[k].cb||PROG[k].c,tetapP=k=>!PROG[k].w;
@@ -2680,7 +2689,7 @@ function snap(f){const b=$('plan').querySelector('.body');keepT.y=b&&!$('plan').
 function keep(id){const y=keepT.y;show(id);$(id).querySelector('.body').scrollTop=y}
 // ---------- kantor
 const labelHarga=()=>{const f=G.price/fair();return f<.8?'Kemurahan':f<1.08?'Pas':f<1.3?'Agak mahal':'Kemahalan'};
-function shop(){if(G.pst)return kantorCab();mode='shop';R=null;const h=hypeOf(G.month),cc=courtCost(),be=impas(G,G.price),s=pangsa(),top=$('shop').querySelector('.body')?.scrollTop||0;
+function shop(){if(gerbang())return;if(G.pst)return kantorCab();mode='shop';R=null;const h=hypeOf(G.month),cc=courtCost(),be=impas(G,G.price),s=pangsa(),top=$('shop').querySelector('.body')?.scrollTop||0;
  $('shop').innerHTML=`<div class="top"><div><small>Bulan ${G.month}, pangkat ${RANK()}</small><h2>Kantor Juragan</h2></div><b>${rp(G.cash)}</b></div><div class="body"><div class="mk"><b>${merek()}</b><button id="gn">Ganti nama</button></div>${kartuPangkat()}${tombolWA('kantor')}${kartuTarget()}${kartuUtang()}<h3>Ekspansi</h3>
  <p class="note" style="font-size:15px">Garis impas: court terisi <b>${Math.round(be*100)}%</b>. Tren padel: <b>${hypeName(h)}</b>${h<.85?'. Banyak yang jual rugi, harga court diskon 30%!':'.'}</p>
  ${G.courts<CFG.maxCourt?`<div class="goal"><h3>Court ${G.courts+1}: ${rp(cc)}</h3><div class="bar"><i style="width:${lim(G.cash/cc*100,0,100)}%"></i></div><ul class="cek"><li class="${G.occL>=.75?'ya':''}">Court ramai: terisi ${Math.round(G.occL*100)}%, sebaiknya 75%</li><li class="${G.netL>0?'ya':''}">Bulan lalu untung</li><li class="${G.cash-cc>=2*biayaTetap()?'ya':''}">Sisa kas cukup 2 bulan (${rp(2*biayaTetap())})</li></ul><p style="font-size:14px;margin-top:8px;font-weight:600;color:var(--yel)">${G.cash>=cc&&G.occL>=.75&&G.netL>0&&G.cash-cc>=2*biayaTetap()?'Waktunya ekspansi!':'Tiga centang hijau berarti aman ekspansi.'} Garis impas jadi ${Math.round(impas({...G,courts:G.courts+1},G.price)*100)}%.</p><button class="btn yel" id="bc" style="margin-top:12px">${G.cash>=cc?'Bangun sekarang':'Kurang '+rp(cc-G.cash)}</button>${maks2()?`<button class="btn alt" data-utang>Pinjam bank sampai ${rp(maks2())}</button>`:''}</div>`:'<div class="goal"><h3>Pusat penuh, enam court. Saatnya melirik kota lain.</h3></div>'}
