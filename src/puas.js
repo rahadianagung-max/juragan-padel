@@ -25,6 +25,17 @@ const sinkron=()=>{G.rating=lim(2+.03*rataPuas(),1,5)};
 const semuaPuas=d=>{const p=puasG();for(const k of GK)p[k]=lim(p[k]+d,3,99);sinkron()};
 // kelompok yang puas datang lebih sering, yang kecewa menghilang
 const minatPuas=()=>{const p=puasG();return GK.reduce((s,k)=>s+GRUP[k].w[G.loc]*lim((p[k]/60)**1.35,.15,1.75),0)};
+// court terisi terikat pada kepuasan. PQ.p: kepuasan yang dianggap biasa, e: kepekaan, r: ruang di atas kepuasan
+const PQ={p:62,e:1.7,r:10};
+// member dan peserta program yang kesal bolos, yang puas mengajak teman
+const kaliPuas=()=>lim((rataPuas()/PQ.p)**PQ.e,.25,1.7);
+// sebanyak apa pun programnya, court tidak bisa terisi jauh di atas kepuasan pemain (persen)
+const batasIsi=(p=rataPuas())=>lim(p+PQ.r,12,94);
+const teksIsi=(p,kira='')=>`<p class="note isiP" style="margin:0 0 16px">Pemain puas ${kira}${Math.round(p)}%, jadi court paling banyak terisi ${kira||'sekitar '}${Math.round(batasIsi(p))}%.</p>`;
+// alasan terbesar yang bikin kelompok paling kesal tidak puas
+function biangK(){const p=puasG(),g=[...GK].sort((a,b)=>p[a]-p[b])[0],x=faktor(g).filter(x=>x.d<0&&x.k!=='manja'&&!KUNCI[x.k])[0];return`${GRUP[g].n} paling kesal${x?`, soal ${NAMA[x.k]}`:''}`}
+// peluang court kosong terisi per jam; permintaan dibatasi kepuasan
+const isiF=D=>{const q=batasIsi()/100;return Math.min(lim(D/G.courts,0,.97),.8*q/(2.45*(1-q)+.8*q))};
 const bosanK=k=>k==='regular'||!PROG[k]||!PROG[k].w?1:Math.max(.35,1-.22*((G.bosan||{})[k]||0));
 // semua alasan satu kelompok senang atau kesal, dengan bobotnya
 function faktor(g){const i=GK.indexOf(g),L=[],add=(k,d)=>{if(Math.abs(d)>=1)L.push({k,d})},r=G.price/(fairOf(G)*(.8+G.rating/19)*(.7+.3*hypeOf(G.month)));
@@ -44,7 +55,7 @@ const wajah=(h,s=30)=>{const m=lim((h-50)/6,-6,6);return`<svg width="${s}" heigh
 const sukaTeks=k=>{const r=rasaP(k);if(!r)return'';const p=GK.filter((g,i)=>r[i]>=4).map(g=>GRUP[g].n),m=GK.filter((g,i)=>r[i]<=-4).map(g=>GRUP[g].n);return`<span class="sk">${p.length===4?'<i class="ps">Semua suka</i>':p.length?`<i class="ps">Suka: ${p.join(', ')}</i>`:''}${m.length?`<i class="mn">Kesal: ${m.join(', ')}</i>`:''}</span>`};
 const alasan=(g,n=2)=>{const L=faktor(g),t=x=>`<i class="${x.d>0?'ps':'mn'}">${x.d>0?'+':'-'} ${NAMA[x.k]}${x.d>0&&bosanK(x.k)<.7?' (mulai bosan)':''}</i>`;return[...L.filter(x=>x.d>0).slice(0,n),...L.filter(x=>x.d<0).slice(0,n)].map(t).join('')};
 const daftarPuas=(n=2)=>{const p=puasG();return GK.map(g=>`<div class="gp">${wajah(p[g],38)}<div><b>${GRUP[g].n} <em>${Math.round(p[g])}%</em></b>${n>1?`<small>Maunya ${GRUP[g].mau}.</small>`:''}<span class="sk">${alasan(g,n)||'<i>Biasa saja.</i>'}</span></div></div>`).join('')};
-function bukaPuas(){if(paused&&!beku)return;paused=true;const m=$('mbox');m.innerHTML=`<h2>Kata pemain</h2><p>Yang puas datang lebih sering dan mengajak teman. Yang kesal pindah ke sebelah.</p>${daftarPuas()}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0}}
+function bukaPuas(){if(paused&&!beku)return;paused=true;const m=$('mbox');m.innerHTML=`<h2>Kata pemain</h2><p>Yang puas datang lebih sering dan mengajak teman. Yang kesal pindah ke sebelah. Dengan kepuasan ${Math.round(rataPuas())}%, court-mu paling banyak terisi sekitar ${Math.round(batasIsi())}%.</p>${daftarPuas()}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0}}
 let panelK='';function panelPuas(){const p=puasG(),k=GK.map(g=>Math.round(p[g]/3)).join();if(k===panelK)return;panelK=k;$('puas').innerHTML=GK.map(g=>wajah(p[g],28)).join('')}
 const ringkasPuas=r=>{const p=puasG();return`<div class="rp">${GK.map(g=>{const a=Math.round(r[g]),d=a-Math.round(p[g]);return`<div>${wajah(a,32)}<b>${a}%<i class="${d<0?'mn':'ps'}">${d?(d>0?'+':'')+d:''}</i></b><small>${GRUP[g].n}</small></div>`}).join('')}</div>`};
 // ---------- celetukan: alasan nyata di balik kepuasan, bukan kalimat acak

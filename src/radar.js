@@ -1,7 +1,7 @@
 // ---------- radar investor: court yang ramai dan untung mengundang orang lain buka di sebelah
 // Tekanannya mengikuti sukses, bukan umur usaha: yang masih sepi atau rugi tidak kena. G.panas 0 sampai 100, penuh = ada yang buka.
 // mulai: level mulai aktif, sepi: okupansi yang tidak menarik perhatian, naik: kecepatan, turun: per bulan saat sepi atau rugi, kuat: pesaing menguat per level, q: tambahan mutu saat investor masuk
-const RDR={mulai:3,sepi:.55,naik:90,turun:12,sisa:30,kuat:.22,q:.2,kelas:.1,padat:30,desak:.14,upah:.1};
+const RDR={mulai:3,sepi:.55,naik:90,turun:12,sisa:30,kuat:.14,q:.18,kelas:.06,padat:32,desak:.12,upah:.06};
 // makin tinggi level, makin banyak academy lain yang berebut murid jam sepi
 const porsiKelas=()=>.6-RDR.kelas*tekan();
 // karyawan lama minta naik gaji seiring besarnya usaha
