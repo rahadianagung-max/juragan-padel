@@ -2941,7 +2941,7 @@ function kartuPergi(){if(G.pst||!R||!R.log)return'';const n=Math.round(R.log.kab
  return`<div class="pg"><h3>${n} pemain berhenti. Alasan terbanyak:</h3>${A.map((x,i)=>`<div><b>${x.n}</b><em>${J[i]} orang</em><span>"${x.q}"</span><small>${x.o}</small></div>`).join('')}<p>${KUNCI[A[0].k]?BOSAN:A[0].k==='harga'?'Yang datang karena murah akan pergi karena ada yang lebih murah.':A[0].k==='layanan'?'Tujuannya sudah ada. Sekarang tempatnya jangan bikin kesal.':'Pemainmu sudah punya tujuan. Yang pergi pun berjanji akan balik.'}</p></div>`}
 </script>
 <script>// raya.js
-// ---------- perayaan modal kembali: bank, mertua, dan investor masing-masing dirayakan sekali saat uangnya sudah balik
+// ---------- perayaan modal kembali: bank, mertua, investor, dan bank tiap cabang dirayakan sekali saat uangnya sudah balik
 // G.ray: yang sudah dirayakan. Simpanan lama yang sudah lunas sebelum fitur ini ada dianggap sudah dirayakan
 STAF.push({n:'Mas Bank',h:'short',hc:'#14213d',sk:'#dba377',baju:'#1667c7',alat:'nota'},{n:'Ibu Mertua',h:'hijab',hc:'#0f766e',sk:'#c98d5e',baju:'#d9487d',alat:'nota'},{n:'Om Investor',h:'short',hc:'#8a8f98',sk:'#cf9768',baju:'#2b2f3a',kaca:1,alat:'nota'});
 const BALIK={
@@ -2951,8 +2951,10 @@ const BALIK={
  bagi:()=>G.pinjam.inv>0&&G.pinjam.t==='bagi'&&G.pinjam.bagi>=G.pinjam.inv-.05,
  bank2:()=>G.bank2A>0&&!(G.bank2>.05)};
 const sudahBalik=()=>G.pinjam?Object.keys(BALIK).filter(k=>BALIK[k]()):[];
-function siapRaya(){if(G.ray||!G.pinjam)return;G.ray={};for(const k of sudahBalik())G.ray[k]=1}
-const antreRaya=()=>{siapRaya();return G.ray?sudahBalik().filter(k=>!G.ray[k]):[]};
+// cabang yang utangnya lunas; tandanya (v.rb) ikut cabangnya, jadi hilang kalau cabangnya dijual
+const cabLunas=()=>G.cab.filter(v=>v.bankP>0&&!(v.bank>.05)&&!v.rb),cabR=k=>k.startsWith('cab_')&&G.cab.find(v=>v.k===k.slice(4));
+function siapRaya(){if(!G.pinjam)return;if(!G.ray){G.ray={};for(const k of sudahBalik())G.ray[k]=1}if(!G.rayC){G.rayC=1;for(const v of cabLunas())v.rb=1}}
+const antreRaya=()=>{siapRaya();return G.ray?[...sudahBalik().filter(k=>!G.ray[k]),...cabLunas().map(v=>'cab_'+v.k)]:[]};
 const NRAYA={bank:'Utang bank',mertua:'Uang mertua',janji:'Uang investor',bagi:'Modal investor',bank2:'Pinjaman kedua'};
 // c: biaya, n: popularitas, p: kepuasan. Pesta besar biayanya ikut jumlah court
 const RAYA={
@@ -2981,14 +2983,27 @@ const RAYA={
   o:[['Syukuran sate bareng semua pemain',1,5,4,'Dua ratus tusuk habis dalam satu set. Tusuknya dipakai mencatat skor.'],
    ['Traktir semua yang main hari ini es teh',2,2,2,'Yang main hari ini mendadak 60 orang. Sebagian tidak membawa raket.'],
    ['Tepuk tangan sendiri, lanjut kerja',0,0,0,'Tepuk tangannya pelan, tapi tulus.']]}};
-const biayaRaya=c=>c===1?6+G.courts*4:c;
+const RKOTA={
+ makassar:'Mas Bank datang mengantar surat lunas, lalu diajak makan coto. Suratnya baru diserahkan setelah mangkuk ketiga.',
+ bandung:'Mas Bank terlambat dua jam karena macet, lalu terlambat lagi karena mampir ke factory outlet. Surat lunasnya dibungkus tas belanja.',
+ jakarta:'Surat lunasnya dikirim lewat kurir. Kurirnya sempat nyasar, karena di jalan yang sama ada tujuh lapangan padel.',
+ surabaya:'Mas Bank datang jam 1 siang dan langsung diajak main. Surat lunasnya basah, tapi tanda tangannya masih terbaca.',
+ bali:'Mas Bank datang mengantar surat lunas, lalu memperpanjang dinasnya seminggu. Alasannya "verifikasi lapangan". Lapangannya di pantai.'},
+RMGR={keponakan:'Keponakanmu mengaku dari awal sudah yakin. Ibunya yang menyuruh.',gym:'Manajermu langsung menawari petugas banknya member tahunan.',pro:'Manajermu menyiapkan laporan pelunasan 40 slide. Slide terakhirnya cuma bertuliskan "Akhirnya".'};
+const kartuCabR=v=>({t:`Utang cabang ${KOTA[v.k].n} lunas!`,w:['Mas Bank','Juragan'],s:['Buka cabang lagi, Kak?','Saya baru napas'],
+ b:()=>`${rp(v.bankP*48)} sudah kembali setelah 48 kali cicilan. ${RKOTA[v.k]} ${RMGR[v.m]}`,
+ o:[[`Pesta besar di court ${KOTA[v.k].n}`,1,6,0,'Semua pemain diundang, dan yang datang dua kali lipatnya. Sisanya mengaku pemain bulan depan.'],
+  ['Traktir manajer dan semua karyawannya',3,2,0,'Mereka pilih tempat yang paling mahal, lalu minta notanya atas nama pusat.'],
+  ['Kirim ucapan selamat di grup karyawan',0,1,0,'Dibalas 14 stiker dan satu pertanyaan soal bonus. Pertanyaannya kamu balas pakai stiker.']]});
+const biayaRaya=(c,v)=>c===1?6+(v?v.n:G.courts)*4:c;
+const namaR=(v,n)=>{if(!v||v===cabKu())nama(n);else v.fame=lim(v.fame+n,0,100)},namaBalik=k=>cabR(k)?'Utang cabang '+KOTA[k.slice(4)].n:NRAYA[k];
 // dipanggil di awal Rencana, atau langsung saat pemain melunasi sendiri. Satu per satu kalau lunasnya bersamaan
-function cekRaya(){const k=antreRaya()[0];if(!k)return false;const x=RAYA[k],t=totalUtang(),habis=k!=='bagi'&&t.awal&&t.sisa<.05&&antreRaya().length===1;G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('seru');
+function cekRaya(){const k=antreRaya()[0];if(!k)return false;const v=cabR(k),x=v?kartuCabR(v):RAYA[k],t=totalUtang(),habis=k!=='bagi'&&t.awal&&t.sisa<.05&&antreRaya().length===1;if(v)v.rb=1;else G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('seru');
  ask(habis?'Merdeka dari cicilan!':x.t,x.b()+(habis?`\n\nIni pinjaman terakhirmu. ${bagiHasil()?'Yang tersisa hanya bagi hasil investor.':'Mulai bulan ini tidak ada cicilan lagi.'}`:''),
-  x.o.map(([l,c,n,p,h])=>[l,biayaRaya(c),n,p,h]).filter(o=>!o[1]||G.cash>=o[1]).map(([l,c,n,p,h])=>[l+(c?` (${rp(c)})`:' (gratis)'),()=>{if(c)money(-c);if(n)nama(n);if(p)semuaPuas(p);konfeti();return h+(n?`\n\nPopularitas +${n}.`:'')}]),{w:x.w,s:x.s,fx:k==='bagi'?'balik':'lunas'});
+  x.o.map(([l,c,n,p,h])=>[l,biayaRaya(c,v),n,p,h]).filter(o=>!o[1]||G.cash>=o[1]).map(([l,c,n,p,h])=>[l+(c?` (${rp(c)})`:' (gratis)'),()=>{if(c)money(-c);if(n)namaR(v,n);if(p)semuaPuas(p);konfeti();return h+(n?`\n\nPopularitas${v?' cabang '+KOTA[v.k].n:''} +${n}.`:'')}]),{w:x.w,s:x.s,fx:k==='bagi'?'balik':'lunas'});
  konfeti();if(mode!=='play')save();return true}
 // kabar kecil di laporan akhir bulan; pestanya menunggu di layar Rencana
-const kabarRaya=()=>{const L=antreRaya();return L.length?`<p class="rya">${L.map(k=>NRAYA[k]).join(' dan ')} sudah kembali semua! Siapkan tumpeng, kita rayakan sebelum buka bulan ini.</p>`:''};
+const kabarRaya=()=>{const L=antreRaya();return L.length?`<p class="rya">${L.map(namaBalik).join(' dan ')} sudah kembali semua! Siapkan tumpeng, kita rayakan sebelum buka bulan ini.</p>`:''};
 // tumpeng dan umbul-umbul di panggung kartu
 function umbulR(c,w,h,t){const W5=['#e3222b','#ffc91f','#2fbf78','#1667c7','#fff'];c.lineWidth=1.5;c.strokeStyle='#14213d';
  for(let i=0;i<13;i++){const a=w*i/12,b=h*.36+Math.sin(i/12*Math.PI)*9;c.fillStyle=W5[i%5];c.beginPath();c.moveTo(a-7,b);c.lineTo(a+7,b);c.lineTo(a+Math.sin(t*3+i)*1.5,b+12);c.closePath();c.fill();c.stroke()}}
@@ -3213,7 +3228,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-klas]'))bukaKla
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat membuka Kantor, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='4f9a286310cc',VB={t:Date.now(),ada:false};
+const VERSI='910b6a9d1c63',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('shop').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
