@@ -25,7 +25,7 @@ function bulanPusat(cicilan){const H=G.pst,m=H.m,x=bulanH(H,m),r=x.r,A=r.akhir;l
 const catatAc=v=>{catatFasC(v);v.ac=jalan('academy')?1:0;v.murid=v.ac?G.murid:0;v.acT=0;v.yt=jalan('youth')?1:0;v.anak=v.yt?G.anak:0;v.acB=v.ac?blnAc():0};
 // catat hasil bulan ini ke data cabang; SOP yang kamu ajarkan tetap menempel setelah pulang
 function catatCab(net){const v=cabKu();if(!v)return;Object.assign(v,{occ:R.occ,net,harga:G.price,umur:(v.umur||0)+1,member:G.member,fame:lim(G.fame,4,100),rating:G.rating,n:G.courts,saing:lim(porsi(),.4,1),bank:Math.max(0,v.bank-v.bankP),sop:Math.min(.3,(v.sop||0)+.1),rw:Math.min(1,rawatC(v)+RW.pegang),rwA:0});
- v.art=G.progB.eksib?3:Math.max(0,(v.art||0)-1);v.artT='';catatAc(v);G.pst.menang=net>0?(G.pst.menang||0)+1:0;if(G.pst.menang>=2)G.pst.beres=1}
+ v.art=G.progB.eksib?3:Math.max(0,(v.art||0)-1);v.artT='';catatAc(v);cekMisi(v);G.pst.menang=net>0?(G.pst.menang||0)+1:0;if(G.pst.menang>=2)G.pst.beres=1}
 const NASIBAC={keponakan:'Academy tetap jalan, tapi dia mengira murid itu tamu yang kelamaan main.',gym:'Academy tetap jalan. Murid barunya sudah ditawari protein.',pro:'Academy tetap jalan, kurikulumnya sudah jadi 40 slide.'};
 // ---------- berangkat dan pulang
 function berangkat(i,m){const v=G.cab[i],H=petik(G,LOKAL),K=KOTA[v.k],o=v.lok||{};Object.assign(H,{m,saran:null,siap:[],bulan:0,menang:0});G.pst=H;

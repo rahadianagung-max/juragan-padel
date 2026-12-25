@@ -42,7 +42,7 @@ function daftarRival(){if(mode!=='play')return;const L=utamaR(),nl=L.length-3;if
 function rivalK(){utamaR().slice(3,3+RKCL.length).forEach((v,i)=>{const[a,b]=RKCL[i],h=4;box(a,b,7,7,h,'#ececec','#cfd3dc',v.col);box(a-.3,b-.3,7.6,7.6,.7,v.col,v.col,v.col,h)})}
 function rivals(){utamaR().slice(0,3).forEach((v,i)=>{const[a,b]=RSPOT[i],h=6;box(a,b,8,8,h,'#f4f4f4','#d5d8e0',v.col);box(a-.4,b-.4,8.8,8.8,.8,v.col,v.col,v.col,h);})}
 function crowd(){if(!R)return;const e=ROWS()*LB,n=Math.min(12,Math.round(R.crowd||0));for(let k=0;k<n;k++){const f=FOLK[(k*3+R.seed)%FOLK.length],x=1+(k%6)*3.4,y=e-2.2+(k>5?1.7:0),p=P(x,y);person(cx,p[0],p[1],U*3.6,f,TIERS[k%4].c,calm?0:now*3+k,k%2?1:-1)}
- for(const w of R.walk){const q=Math.min(1,w.t),a=w.x+(w.a-w.x)*q,b=w.y+(w.b-w.y)*q,p=P(a,b);for(let j=0;j<2;j++)person(cx,p[0]+j*U*1.6,p[1]+j*U*.6,U*3.7,FOLK[(w.f+j)%FOLK.length],TIERS[(w.f+j)%4].c,now*12+j,w.a>w.x?1:-1)}}
+ for(const w of R.walk){const q=Math.min(1,w.t),a=w.x+(w.a-w.x)*q,b=w.y+(w.b-w.y)*q,p=P(a,b);for(let j=0;j<2;j++)person(cx,p[0]+j*U*1.6,p[1]+j*U*.6,U*3.7,orangK((w.f+j)%FOLK.length),TIERS[(w.f+j)%4].c,now*12+j,w.a>w.x?1:-1)}}
 // layar Trekkr Leaderboard di antara dua baris court
 const PAPAN=()=>[9,21.2];
 function papan(){if(!G.papan)return;const[a,b]=PAPAN();box(a+.4,b,.4,.4,2,'#2a3242','#1a2130');box(a+4.8,b,.4,.4,2,'#2a3242','#1a2130');box(a-.2,b-.1,6,.7,5,'#090d14','#05070b','#ff5900',2);for(let i=0;i<4;i++){const z=5.9-i*1.05,w=[4.6,3.9,3.2,2.6][i];poly([P(a+.4,b+.62,z),P(a+.4+w,b+.62,z),P(a+.4+w,b+.62,z-.55),P(a+.4,b+.62,z-.55)],i?'#7e8aa0':'#d2f802')}
@@ -97,7 +97,7 @@ function court(i,c,night){const[a,b]=lot(i),t=now;
  for(const y of[0,4,8,12,16,20])post(a,b+y,3);post(a+5,b,3);post(a+10,b,3);
  const sz=U*(c.tag==='youth'?2.6:c.tag==='academy'?3:3.9),ps=c.players;
  const draw=k=>{const p=ps[k],s=SPOT[k],run=c.st==='play'&&!R?.rain;let x=s[0],y=s[1],po=0;if(run&&!calm){x+=Math.sin(t*2.3+k*2)*1.3;y+=Math.cos(t*1.9+k*1.7)*1.3;po=t*9+k*2}
-  const q=P(a+x,b+y);if(p)person(cx,q[0],q[1],sz,FOLK[p.f],TIERS[p.show].c,po,k<2?-1:1);
+  const q=P(a+x,b+y);if(p)person(cx,q[0],q[1],sz,orangK(p.f),TIERS[p.show].c,po,k<2?-1:1);
 };
  draw(0);draw(1);
  poly([P(a,b+10),P(a+10,b+10),P(a+10,b+10,.95),P(a,b+10,.95)],'#14213d66');seg(P(a,b+10,.95),P(a+10,b+10,.95),'#fff',U*.22);

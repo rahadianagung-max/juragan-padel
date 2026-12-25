@@ -30,7 +30,7 @@ const teksL=(n,x)=>`${n}: "${x[0]}" (${x[1].replace(/\.$/,'')})`,wakil=k=>LOGAT[
 const sayL=(n,x)=>{const e=$('say'),r=document.createRange();say(teksL(n,x));r.selectNodeContents(e);if(r.getBoundingClientRect().height>36)say(`${n}: "${x[0]}"`)},depan=x=>x.map(t=>t.match(/^.*?[!.]/)[0]);
 // celetukan pemain di cabang yang sedang dipegang. Tanpa padanan daerah, komentar biasa tetap dipakai tapi oleh tokoh lokal
 let akhirL='';
-function celetukL(g,L){const A=LOGAT[G.loc],n=A.f[GK.indexOf(g)],B=L.map(x=>A.k[x.k+(x.d>0?'+':'-')]).filter(x=>x&&x[0]!==akhirL),x=B.length&&Math.random()<.5?one(B):one(A.c.filter(x=>x[0]!==akhirL));
+function celetukL(g,L){if(celetukT())return;const A=LOGAT[G.loc],n=A.f[GK.indexOf(g)],B=L.map(x=>A.k[x.k+(x.d>0?'+':'-')]).filter(x=>x&&x[0]!==akhirL),x=B.length&&Math.random()<.5?one(B):one(A.c.filter(x=>x[0]!==akhirL));
  if(!B.length&&L.length&&Math.random()<.35){const y=one(L);return say(`${n}: "${KOMEN[y.k][y.d>0?0:1]}"`)}akhirL=x[0];sayL(n,x)}
 // komentar di kartu cabang: sesuai keadaan cabang, tetap sama selama bulan itu
 function suaraCab(v){const A=LOGAT[v.k],T=[];if(v.occ>.82)T.push(['antre-',3]);if(v.rating<3.3)T.push(['court-',0]);if(v.ac)T.push(['academy+',0]);if(v.keb==='liga'&&G.papan)T.push(['regular+',1]);if(v.rating>4.2)T.push(['court+',2]);
