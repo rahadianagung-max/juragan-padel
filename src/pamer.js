@@ -9,7 +9,7 @@ const PANGKAT=[
  {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
-const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:[4,3,2,1].find(i=>G.life>=JALUR[i].l||G.month-1>=JALUR[i].b)||0;
+const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:[4,3,2,1].find(i=>(G.life>=JALUR[i].l||G.month-1>=JALUR[i].b)&&lulusUji(i))||0;
 // pangkat yang sudah diraih tidak turun lagi
 const pangkat=()=>Math.max(G.pk,pangkatKini());
 const RANK=()=>sultanK()?'Sultan Dadakan':PANGKAT[pangkat()].n;

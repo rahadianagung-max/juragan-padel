@@ -1,13 +1,16 @@
 // ---------- level: fitur terbuka bertahap, dan tiap level membawa tantangan baru
 // Level naik di laporan akhir bulan (G.pk + 1). Level 0 = bulan pembukaan. Syaratnya ada di JALUR, nama dan badge-nya di PANGKAT (pamer.js).
 // Level 2 sampai 5 punya dua jalan: laba (juta) atau lama bertahan (bulan), mana yang lebih dulu. Level 6 dan 7 lewat cabang.
-const JALUR=[0,{l:150,b:5},{l:600,b:10},{l:1500,b:16},{l:3000,b:24}];
+// Dua-duanya harus disertai ujian loyalitas (u, persen): menunggu saja, tanpa program, tidak menaikkan level.
+const JALUR=[0,{l:150,b:5,u:30},{l:600,b:10,u:45},{l:1500,b:16,u:55},{l:3000,b:24,u:65}];
+let tanpaUji=0;
+const lulusUji=i=>tanpaUji||Math.round(loyalG()*100)>=JALUR[i].u;
 const FITUR={papan:1,regular:1,influ:1,atur:1,turnamen:2,eksib:2,sponsor:2,pinjam:2,youth:3,tim:4,sirnas:4,cabang:4,ketua:4,luar:5,ketuaN:5,mewah:5};
 // b: yang terbuka, t: tantangan baru, s: persiapannya
 const ISI=[
  {b:['Trekkr Leaderboard','Liga Mingguan Trekkr','Undang influencer','Aturan main'],t:['Pesaing pertama buka di dekatmu.','Kabar buruk dan masalah juragan mulai berdatangan.'],s:'Pasang Leaderboard dan Liga supaya pemain punya alasan balik.'},
  {b:['Turnamen','Exhibition pro Spanyol','Sponsor','Pinjaman kedua dari bank'],t:['Pesaing mulai usil: review palsu, menyusup ke grup WA, dan meniru programmu.'],s:'Jaga kepuasan pemain, dan sisakan kas untuk membalas.'},
- {b:['Youth academy'],t:['Masalah juragan makin berat, dan bisa datang dua sekaligus.'],s:'Simpan kas untuk 2 bulan biaya. Masalah yang dibiarkan makin parah.'},
+ {b:['Youth academy'],t:['Court yang ramai mengundang investor buka di sebelahmu.','Karyawan minta naik gaji, dan member pindah kalau tidak kebagian jam.','Masalah juragan makin berat, dan bisa datang dua sekaligus.'],s:'Simpan kas untuk 2 bulan biaya. Masalah yang dibiarkan makin parah.'},
  {b:['Cabang di kota lain','Tim atlet junior','Pitching Sirkuit Nusantara','Maju jadi Ketua PDPI Provinsi'],t:['Court-porasi Raya, jaringan raksasa, buka di seberang jalan.','Sewa lahan naik tiap tahun, dan court mulai menua.','Kursi ketua mengundang titipan dan dugaan KKN.'],s:'Siapkan dana renovasi, dan pegang minimal 45% pengunjung.'},
  {b:['Tanding atlet ke luar negeri','Lounge VIP','Kolam es dan sauna','Ketua PDPI Nasional, kalau laporan provinsimu diterima'],t:['Petugas pajak datang tiap 3 bulan, minta 10% dari laba.'],s:'Jangan habiskan semua laba. Sebagian bukan milikmu.'},
  {b:['Ambil alih cabang sendiri','Exhibition artis ibu kota di cabang'],t:['Manajer cabang bisa khilaf, dan cabang bisa rugi.'],s:'Cek hasil cabang tiap bulan. Kalau rugi, turun tangan.'},
@@ -22,23 +25,24 @@ const baruL=(k,coba)=>FITUR[k]===lvl()&&!coba?'<i class="bru">Baru</i>':'';
 // simpanan dari sebelum ada level
 function pindahLevel(o){if(o.lamaF)return;const p=o.pst||o,q=x=>({...(p.pernah||{}),...(o.pernah||{})})[x]||(o.prog||[]).some(y=>y.k===x)||(p.prog||[]).some(y=>y.k===x)||(o.siap||[]).includes(x)?1:0,tim=(o.jr||[]).length||o.atlet?1:0;
  G.lamaF={papan:o.papan||(o.siap||[]).includes('papan')?1:0,regular:q('regular'),influ:q('influ'),turnamen:q('turnamen'),eksib:q('eksib'),youth:q('youth'),atur:Object.values(o.atur||{}).some(Boolean)?1:0,sponsor:o.spon||p.spon?1:0,pinjam:o.bank2A?1:0,tim,luar:tim,sirnas:o.sir?1:0,cabang:(o.cab||[]).length?1:0};
- if(o.month>1)G.pk=Math.max(G.pk,pangkatKini())}
+ if(o.month>1){tanpaUji=1;G.pk=Math.max(G.pk,pangkatKini());tanpaUji=0}}
 // ---------- jarak ke level berikutnya
 // bulan yang masih harus ditutup sebelum naik, menurut laba bulan lalu atau lama bertahan; null = belum bisa diperkirakan
 function sisaLevel(){const n=lvl(),j=JALUR[n];if(n===0)return 1;if(j){const b=j.b-(G.month-1),l=G.netL>0?Math.ceil(Math.max(.01,j.l-G.life)/G.netL):99;return Math.max(1,Math.min(b,l))}
  const T=G.cab.filter(v=>v.buka>0).map(v=>v.buka).sort((a,b)=>a-b);if(n===5)return T[0]||null;if(n===6)return G.cab.length>=4?T[T.length-1]||1:null;return null}
 function jalurLevel(){const n=lvl(),j=JALUR[n],bar=(a,b,v)=>`<div class="jl"><span>${a}</span><b>${b}</b></div><div class="bar"><i style="width:${lim(v*100,0,100)}%"></i></div>`;
  if(n>6)return'';if(!j)return n?bar('Cabang buka',`${G.cab.filter(v=>!v.buka).length}/${n===5?1:4}`,G.cab.filter(v=>!v.buka).length/(n===5?1:4)):'';
- return bar('Total laba',`${rp(G.life)} / ${rp(j.l)}`,G.life/j.l)+bar('atau lama bertahan',`${Math.max(0,G.month-1)} / ${j.b} bulan`,(G.month-1)/j.b)}
+ return bar('Total laba',`${rp(G.life)} / ${rp(j.l)}`,G.life/j.l)+bar('atau lama bertahan',`${Math.max(0,G.month-1)} / ${j.b} bulan`,(G.month-1)/j.b)+bar('dan ujian loyalitas',`${Math.round(loyalG()*100)}% / ${j.u}%`,loyalG()*100/j.u)}
 // kabar burung: muncul dua bulan sebelum naik level, supaya pemain sempat bersiap
-function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel();if(!s||s>2)return'';const x=ISI[n];
+function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel();if(!s||s>2)return'';const x=ISI[n],j=JALUR[n];
+ if(j&&!lulusUji(n))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} tertahan ujian loyalitas</h3><p>Loyalitas pemainmu ${Math.round(loyalG()*100)}%, butuh ${j.u}%. Menyewakan jam saja tidak dihitung, pemain harus punya alasan balik.</p><p class="lw">Cara menaikkannya: ${saranKunci(G.siap||[])}</p></div>`;
  return`<div class="kbr antar"><small>Kabar burung</small><h3>${s>1?'Sekitar 2 bulan lagi':JALUR[n]&&JALUR[n].b>G.month?'Kalau labanya terjaga, akhir bulan ini':'Akhir bulan ini'}: level ${n+1}</h3><p><b>Akan terbuka:</b> ${x.b.join(', ')}.</p><p class="lw">Tantangannya: ${x.t.join(' ')}</p><p><b>Siap-siap:</b> ${x.s}</p></div>`}
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');
  m.innerHTML=`<div class="nl"><img data-lc="${n-1}" alt=""><small>Naik ke level ${n}</small><h2>${PANGKAT[n-1].n}</h2></div><div class="nlb"><h3>Terbuka sekarang</h3><ul>${B.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="nlb tt"><h3>Tantangan baru</h3><ul>${T.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L[L.length-1].s}</p></div><button class="btn" id="bt">Siap</button><button class="btn yel" data-pamer>Pamerkan badge</button>`;
  $('modal').hidden=false;m.scrollTop=0;snd('seru');pasangPamer(m);$('bt').onclick=()=>{$('modal').hidden=true}}
 // ---------- peta level: semua yang sudah dan akan datang
-function bukaPeta(){const m=$('mbox'),n=lvl();m.innerHTML=`<h2>Peta level</h2><p>Tiap level membuka mainan baru, dan mengundang masalah baru.</p>${PANGKAT.map((p,i)=>`<div class="pt ${i<n?'ya':i===n?'ini':''}"><img alt="" data-pl="${i}"><div><small>Level ${i+1}${i===n-1?', kamu di sini':i===n?', berikutnya':''}</small><b>${p.n}</b><p>${p.d}.</p><p><strong>Terbuka:</strong> ${ISI[i].b.join(', ')}.</p><p class="lw"><strong>Tantangan:</strong> ${ISI[i].t.join(' ')}</p></div></div>`).join('')}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;
+function bukaPeta(){const m=$('mbox'),n=lvl();m.innerHTML=`<h2>Peta level</h2><p>Tiap level membuka mainan baru, dan mengundang masalah baru.</p>${PANGKAT.map((p,i)=>`<div class="pt ${i<n?'ya':i===n?'ini':''}"><img alt="" data-pl="${i}"><div><small>Level ${i+1}${i===n-1?', kamu di sini':i===n?', berikutnya':''}</small><b>${p.n}</b><p>${p.d}.</p><p>${JALUR[i]?`<strong>Ujian:</strong> loyalitas pemain ${JALUR[i].u}%.</p><p>`:''}<strong>Terbuka:</strong> ${ISI[i].b.join(', ')}.</p><p class="lw"><strong>Tantangan:</strong> ${ISI[i].t.join(' ')}</p></div></div>`).join('')}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;
  $('modal').hidden=false;m.scrollTop=0;m.querySelectorAll('[data-pl]').forEach(e=>e.src=lencana(+e.dataset.pl,150,+e.dataset.pl>=n));$('bt').onclick=()=>{$('modal').hidden=true;if(mode==='play'){paused=false;last=0}}}
 const pasangPeta=e=>e.querySelectorAll('[data-peta]').forEach(b=>b.onclick=bukaPeta);
 // ---------- tantangan level 5: pajak tiap 3 bulan, 10% dari laba yang terkumpul (G.pjL); cadangan 2 bulan biaya tidak disentuh
