@@ -15,8 +15,8 @@ u.hash='';gtag('config','G-6PGLZP7EPD',{page_location:u.toString()});})();
 <meta name="description" content="Semua orang buka lapangan padel, yang main tinggal cicak. Ramaikan lewat academy, liga, dan turnamen, urus dramanya, lalu buka cabang di 4 kota.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trekkr">
-<meta property="og:title" content="Juragan Padel: court kosong, cicilan penuh. Sanggup ramaikan?">
-<meta property="og:description" content="Isi court-mu lewat academy, liga, dan turnamen. Dramanya gratis, game-nya juga. Langsung main di browser HP.">
+<meta property="og:title" content="Juragan Padel: emang lo pikir gampang ngurusnya?">
+<meta property="og:description" content="Kata mertua: buka aja, pasti rame. Coba isi court-mu lewat academy, liga, dan turnamen. Dramanya gratis, game-nya juga.">
 <meta property="og:url" content="https://juragan.trekkr.online">
 <meta property="og:image" content="https://juragan.trekkr.online/game/og.png">
 <meta property="og:image:width" content="1200">
@@ -127,7 +127,7 @@ h1,h2,h3,p{margin:0}h2{font:700 27px/1.1 var(--disp)}h3{font:700 18px/1.15 var(-
 .spanduk{background:var(--cloth);margin-top:5vh;padding:20px 16px 16px;text-align:center;border-block:7px solid var(--red);box-shadow:0 9px 0 #0003;transform:rotate(-1.6deg) scale(1.03)}
 .spanduk h1{font:400 clamp(50px,15.5vw,76px)/.9 var(--logo);color:var(--red);-webkit-text-stroke:9px var(--yel);paint-order:stroke fill;filter:drop-shadow(0 4px 0 var(--ink))}
 .spanduk p{font-size:clamp(15px,4.5vw,18px);font-weight:700;color:var(--blue);margin-top:12px}
-.spanduk p+p{color:var(--grn);margin-top:0}
+.spanduk p+p{color:var(--grn);margin-top:2px;font-size:clamp(19px,6vw,25px)}
 .start{padding:0 22px;display:grid;gap:13px}.start .btn+.btn{margin:0}
 .start small{color:#fff;text-align:center;font-size:14px;background:#14213dd9;border-radius:9px;padding:6px 10px}
 .top{background:var(--red);color:#fff;padding:14px 16px 12px;display:flex;justify-content:space-between;align-items:end;gap:10px}.top b{padding-right:4px;font:700 23px/1 var(--disp);color:var(--yel);white-space:nowrap}
@@ -195,8 +195,8 @@ p.us.asg{margin:0 0 16px!important;line-height:1.4;font-weight:500}.goal.asg p{m
  <div id="queue"></div>
  <button id="lapis" hidden aria-label="Game dijeda. Ketuk untuk lanjut"><b>Game dijeda</b><span>Lanjut</span></button>
  <div class="sheet" id="title">
-  <div class="spanduk"><h1>Juragan<br>Padel</h1><p>Court kosong, cicilan penuh?</p><p>Sedia: Academy, Liga, Turnamen</p></div>
-  <div class="start"><button class="btn yel" id="cont">Lanjut</button><button class="btn" id="new">Mulai bisnis</button><small id="akunT" hidden></small><small>Prototipe. Angka dan tokohnya karangan. Court kosongnya terinspirasi kisah nyata.</small></div>
+  <div class="spanduk"><h1>Juragan<br>Padel</h1><p>Kata mertua: “Buka aja, pasti rame”</p><p>Emang lo pikir gampang?</p></div>
+  <div class="start"><button class="btn yel" id="cont">Lanjut</button><button class="btn" id="new">Mulai bisnis</button><small id="akunT" hidden></small><small>Angka dan tokohnya karangan. Court kosongnya terinspirasi kisah nyata.</small></div>
  </div>
  <div class="sheet" id="plan" hidden></div>
  <div class="sheet" id="shop" hidden></div>
@@ -2341,7 +2341,7 @@ async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(
  try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
  hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st==='masuk'&&langsung&&!AKUN.pilih&&!G.month)buildPage()}
 function kotakMasuk(psn){if(mode==='play')jeda(true);const A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
- kotakA(`<h2>Masuk dulu, Juragan</h2><p>Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.</p>
+ kotakA(`<h2>Masuk dulu, Juragan</h2><p>Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p>
  <div id="akG"></div><label class="ak-l" for="akE">Email</label><input class="ak-i" id="akE" type="email" inputmode="email" autocomplete="email" placeholder="email@contoh.com" value="${amanH(em)}">
  <label class="ak-c"><input type="checkbox" id="akC"><span>Saya mau menerima kabar dari Trekkr, TurnamenPadel, dan Trekkr Academy lewat email. Bisa berhenti kapan saja.</span></label>
  <button class="btn alt" id="akK">Kirim kode ke email</button><p class="ak-m" id="akM" role="status"></p>

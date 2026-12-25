@@ -50,7 +50,7 @@ async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(
  try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
  hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st==='masuk'&&langsung&&!AKUN.pilih&&!G.month)buildPage()}
 function kotakMasuk(psn){if(mode==='play')jeda(true);const A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
- kotakA(`<h2>Masuk dulu, Juragan</h2><p>Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.</p>
+ kotakA(`<h2>Masuk dulu, Juragan</h2><p>Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p>
  <div id="akG"></div><label class="ak-l" for="akE">Email</label><input class="ak-i" id="akE" type="email" inputmode="email" autocomplete="email" placeholder="email@contoh.com" value="${amanH(em)}">
  <label class="ak-c"><input type="checkbox" id="akC"><span>Saya mau menerima kabar dari Trekkr, TurnamenPadel, dan Trekkr Academy lewat email. Bisa berhenti kapan saja.</span></label>
  <button class="btn alt" id="akK">Kirim kode ke email</button><p class="ak-m" id="akM" role="status"></p>
