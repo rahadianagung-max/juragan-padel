@@ -57,7 +57,7 @@ function kalung(q,x,y,n){const l=PANGKAT[n].l,lapis=[1,1,1,1,1,2,3][n];
 // ---------- isi kartu
 const kotaBuka=()=>G.cab.filter(v=>!v.buka);
 function angkaPamer(){if(G.pst)return diPusat(angkaPamer);const c=kotaBuka(),court=G.courts+c.reduce((s,v)=>s+v.n,0),member=Math.round(G.member+c.reduce((s,v)=>s+(v.member||0),0)),bln=Math.max(1,G.month-1);
- return{laba:G.life,bln,setara:G.life>=10?`Setara ${num(Math.round(G.life/.025/100)*100,0)} es kopi susu @Rp25 rb`:G.life<0?'Boncos dulu, gaya tidak boleh ikut turun':'Baru buka, sudah sombong',
+ return{laba:G.life,bln,setara:ktGelar()?`Merangkap ${ktGelar()}`.replace('Merangkap Mantan','Mantan'):G.life>=10?`Setara ${num(Math.round(G.life/.025/100)*100,0)} es kopi susu @Rp25 rb`:G.life<0?'Boncos dulu, gaya tidak boleh ikut turun':'Baru buka, sudah sombong',
   st:[[String(court),c.length?`court di ${c.length+1} kota`:'court'],[num(member,0),'member'],[Math.round(G.occL*100)+'%','court terisi'],G.best>0?[rp(G.best),'rekor sebulan']:[Math.round(rataPuas())+'%','pemain puas']]}}
 const muat=(q,t,w,s,f)=>{do q.font=f(s);while(q.measureText(t).width>w&&(s-=2)>18);return s};
 const TITAN=s=>`400 ${s}px "Titan One","Arial Black",sans-serif`,LEX=(s,b=600)=>`${b} ${s}px Lexend,system-ui,sans-serif`;
@@ -83,7 +83,7 @@ const lencana=(n,s=180,kunci=0)=>{const c=document.createElement('canvas');c.wid
 const siapHuruf=()=>document.fonts?Promise.race([Promise.all(['400 60px "Titan One"','600 40px Lexend','800 40px Lexend'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 // ---------- layar pamer
 let pmS=1,pmQ=0;
-const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? ${ALAMAT}?dari=badge`.replace(/\u00a0/g,' ')};
+const tulisanPamer=()=>{const A=angkaPamer();return`Level ${pangkat()+1}, ${RANK()}. ${merek()}: ${A.st[0].join(' ')}, ${A.st[1].join(' ')}, total ${A.laba<0?'rugi':'laba'} ${rp(Math.abs(A.laba))}${ktGelar()?`, ${ktGelar()}`:''}${sirG().n?`, ${sirG().n}x tuan rumah Sirnus`:''}${G.atlet?`, cetak ${G.atlet} atlet junior${G.jrPl?` dan ${G.jrPl} piala`:''}`:''}${G.tkB?`, ${G.tkB}x beruntun mempertahankan takhta`:''} di game Juragan Padel. Kamu level berapa? ${ALAMAT}?dari=badge`.replace(/\u00a0/g,' ')};
 function berkasPamer(u,n){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],n,{type:'image/png'})}
 async function pamer(){const m=$('mbox'),n=pangkat();
  m.innerHTML=`<h2>Waktunya pamer</h2><div class="pm-g ${pmS?'':'fd'}"><img id="pmi" alt="Badge Level ${n+1}, ${PANGKAT[n].n}"></div><div class="mini"><button data-f="1">Story</button><button data-f="0">Feed</button><button id="pmq">Ganti kata</button></div><button class="btn" id="pmb" style="margin-top:13px">Bagikan</button><button class="btn alt" id="pmd">Simpan gambar</button><p class="note" id="pmh" style="margin:12px 0 14px">Tombolnya tidak jalan? Tahan gambarnya, lalu simpan.</p>${tombolWA('badge')}<button class="btn yel" id="pmt">Salin teksnya</button>

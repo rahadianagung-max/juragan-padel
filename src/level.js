@@ -2,14 +2,14 @@
 // Level naik di laporan akhir bulan (G.pk + 1). Level 0 = bulan pembukaan. Syaratnya ada di JALUR, nama dan badge-nya di PANGKAT (pamer.js).
 // Level 2 sampai 5 punya dua jalan: laba (juta) atau lama bertahan (bulan), mana yang lebih dulu. Level 6 dan 7 lewat cabang.
 const JALUR=[0,{l:150,b:5},{l:600,b:10},{l:1500,b:16},{l:3000,b:24}];
-const FITUR={papan:1,regular:1,influ:1,atur:1,turnamen:2,eksib:2,sponsor:2,pinjam:2,youth:3,tim:4,sirnas:4,cabang:4,luar:5,mewah:5};
+const FITUR={papan:1,regular:1,influ:1,atur:1,turnamen:2,eksib:2,sponsor:2,pinjam:2,youth:3,tim:4,sirnas:4,cabang:4,ketua:4,luar:5,ketuaN:5,mewah:5};
 // b: yang terbuka, t: tantangan baru, s: persiapannya
 const ISI=[
  {b:['Trekkr Leaderboard','Liga Mingguan Trekkr','Undang influencer','Aturan main'],t:['Pesaing pertama buka di dekatmu.','Kabar buruk dan masalah juragan mulai berdatangan.'],s:'Pasang Leaderboard dan Liga supaya pemain punya alasan balik.'},
  {b:['Turnamen','Exhibition pro Spanyol','Sponsor','Pinjaman kedua dari bank'],t:['Pesaing mulai usil: review palsu, menyusup ke grup WA, dan meniru programmu.'],s:'Jaga kepuasan pemain, dan sisakan kas untuk membalas.'},
  {b:['Youth academy'],t:['Masalah juragan makin berat, dan bisa datang dua sekaligus.'],s:'Simpan kas untuk 2 bulan biaya. Masalah yang dibiarkan makin parah.'},
- {b:['Cabang di kota lain','Tim atlet junior','Pitching Sirkuit Nusantara'],t:['Court-porasi Raya, jaringan raksasa, buka di seberang jalan.','Sewa lahan naik tiap tahun, dan court mulai menua.'],s:'Siapkan dana renovasi, dan pegang minimal 45% pengunjung.'},
- {b:['Tanding atlet ke luar negeri','Lounge VIP','Kolam es dan sauna'],t:['Petugas pajak datang tiap 3 bulan, minta 10% dari laba.'],s:'Jangan habiskan semua laba. Sebagian bukan milikmu.'},
+ {b:['Cabang di kota lain','Tim atlet junior','Pitching Sirkuit Nusantara','Maju jadi Ketua PDPI Provinsi'],t:['Court-porasi Raya, jaringan raksasa, buka di seberang jalan.','Sewa lahan naik tiap tahun, dan court mulai menua.','Kursi ketua mengundang titipan dan dugaan KKN.'],s:'Siapkan dana renovasi, dan pegang minimal 45% pengunjung.'},
+ {b:['Tanding atlet ke luar negeri','Lounge VIP','Kolam es dan sauna','Ketua PDPI Nasional, kalau laporan provinsimu diterima'],t:['Petugas pajak datang tiap 3 bulan, minta 10% dari laba.'],s:'Jangan habiskan semua laba. Sebagian bukan milikmu.'},
  {b:['Ambil alih cabang sendiri','Exhibition artis ibu kota di cabang'],t:['Manajer cabang bisa khilaf, dan cabang bisa rugi.'],s:'Cek hasil cabang tiap bulan. Kalau rugi, turun tangan.'},
  {b:['Mahkota Raja Padel'],t:['Tiap bulan ada penantang yang mengincar takhtamu.'],s:'Lihat tantangannya di layar Rencana sebelum buka bulan.'}];
 function lvl(){return G.pk+1}

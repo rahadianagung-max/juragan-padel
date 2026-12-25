@@ -69,6 +69,7 @@ function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate
  c.fillStyle=f.hc;c.beginPath();
  if(f.h==='hijab'){c.arc(0,-7.9*u,2.25*u,0,7);c.moveTo(0,0);c.ellipse(0,-6.1*u,2.1*u,1.1*u,0,0,7);c.fill();c.fillStyle=f.sk;c.beginPath();c.ellipse(.25*u,-7.7*u,1.4*u,1.45*u,0,0,7);c.fill()}
  else if(f.h==='cap'){c.arc(0,-8.2*u,1.95*u,Math.PI,0);c.rect(0,-8.5*u,2.9*u,.55*u);c.fill();c.strokeStyle='#14213d55';c.lineWidth=.2*u;c.stroke()}
+ else if(f.h==='peci'){c.rect(-1.85*u,-10.5*u,3.7*u,2.1*u);c.fill()}
  else if(f.h==='bald'){c.arc(0,-7.8*u,1.9*u,2.6,3.6);c.fill();c.fillStyle='#e3222b';c.fillRect(-1.85*u,-8.9*u,3.7*u,.6*u)}
  else{c.arc(0,-8.1*u,1.98*u,Math.PI*.95,Math.PI*2.02);c.fill()}
  c.fillStyle='#14213d';c.beginPath();c.arc(.4*u,-7.7*u,.25*u,0,7);c.arc(1.25*u,-7.7*u,.25*u,0,7);c.fill();
