@@ -37,6 +37,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/babak2.js`: tantangan level 4 (Court-porasi Raya, sewa naik, court menua)
 - `src/ukur.js`: Google Analytics (properti yang sama dengan Trekkr, hanya di *.trekkr.online) dan tombol ajak teman lewat WhatsApp
 - `src/pwa.js`: tombol dan petunjuk pasang sebagai aplikasi (tautan langsung `/pasang`) · `sw.js` cadangan offline · `game/manifest.webmanifest` dan `game/icon-*.png`
+- `src/klasemen.js`: Klasemen Juragan (rekor laba antar pemain, hanya yang memilih ikut; server: `26_juragan_klasemen.sql` di trekkrgit)
 - `src/akun.js`: bulan pertama boleh tanpa login, mulai bulan kedua wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
 - `src/game.js`: alur utama
 
