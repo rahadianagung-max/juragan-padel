@@ -14,7 +14,7 @@ const ISI=[
  {b:['Mahkota Raja Padel'],t:['Tiap bulan ada penantang yang mengincar takhtamu.'],s:'Lihat tantangannya di layar Rencana sebelum buka bulan.'}];
 function lvl(){return G.pk+1}
 // yang sudah dipakai pemain sebelum ada level tetap terbuka (G.lamaF)
-function terbuka(k){return!FITUR[k]||lvl()>=FITUR[k]||!!(G.lamaF&&G.lamaF[k])}
+function terbuka(k){return!FITUR[k]||lvl()>=FITUR[k]||sultanK()&&FITUR[k]<=5||!!(G.lamaF&&G.lamaF[k])}
 // yang terkunci hanya ditampilkan samar kalau tinggal satu level lagi
 const segera=k=>!terbuka(k)&&FITUR[k]<=lvl()+1;
 const kunciL=(n,k)=>`<button class="kci" disabled><b>${n}</b><em>Level ${FITUR[k]}</em></button>`;

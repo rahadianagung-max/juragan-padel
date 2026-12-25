@@ -51,6 +51,7 @@ function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`700 ${s}px ${DISP}`;const w=cx.
 function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
 // barang di tangan karyawan: pel punya Mas Udin, nota punya kasir
 function alat(c,k,u,sw){c.save();c.translate(2.9*u,-5*u-sw*u);if(k==='sapu'){c.rotate(.12+sw*.15);c.strokeStyle='#a9713a';c.lineWidth=.45*u;c.beginPath();c.moveTo(0,-3*u);c.lineTo(0,4*u);c.stroke();c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.moveTo(-.5*u,3.4*u);c.lineTo(.5*u,3.4*u);c.lineTo(1.1*u,4.8*u);c.lineTo(-1.1*u,4.8*u);c.closePath();c.fill();c.stroke()}
+ else if(k==='koper'){c.fillStyle='#2b2f3a';c.strokeStyle='#8a93a6';c.lineWidth=.25*u;c.beginPath();c.rect(-1.7*u,.5*u,3.8*u,2.8*u);c.fill();c.stroke();c.beginPath();c.arc(.2*u,.5*u,.8*u,Math.PI,0);c.stroke();c.fillStyle='#ffc91f';c.fillRect(-.2*u,1.6*u,.8*u,.5*u)}
  else{c.rotate(.15+sw*.2);c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.rect(-.9*u,-2.5*u,1.9*u,2.7*u);c.fill();c.stroke();c.beginPath();for(const y of[-1.9,-1.300,-.7]){c.moveTo(-.5*u,y*u);c.lineTo(.6*u,y*u)}c.stroke()}c.restore()}
 // Orang: s = tinggi badan px
 function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate(x,y);c.scale(face,1);
@@ -74,6 +75,7 @@ function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate
  else{c.arc(0,-8.1*u,1.98*u,Math.PI*.95,Math.PI*2.02);c.fill()}
  c.fillStyle='#14213d';c.beginPath();c.arc(.4*u,-7.7*u,.25*u,0,7);c.arc(1.25*u,-7.7*u,.25*u,0,7);c.fill();
  c.strokeStyle='#14213d';c.lineWidth=.22*u;c.beginPath();c.arc(.8*u,-7.1*u,.45*u,.2,2.9);c.stroke();
+ if(f.kaca){c.fillRect(-.3*u,-8.1*u,2.1*u,.8*u)}
  if(f.n==='Bapak Kompetitif'){c.lineWidth=.45*u;c.beginPath();c.moveTo(.2*u,-7.15*u);c.lineTo(1.5*u,-7.15*u);c.stroke()}
  c.restore()}
 const pics={};function pic(fi,t){const k=fi+'_'+t;if(!pics[k]){const c=document.createElement('canvas');c.width=84;c.height=112;person(c.getContext('2d'),34,107,100,FOLK[fi],TIERS[t].c);pics[k]=c.toDataURL()}return pics[k]}

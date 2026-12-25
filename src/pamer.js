@@ -12,7 +12,7 @@ const PANGKAT=[
 const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:[4,3,2,1].find(i=>G.life>=JALUR[i].l||G.month-1>=JALUR[i].b)||0;
 // pangkat yang sudah diraih tidak turun lagi
 const pangkat=()=>Math.max(G.pk,pangkatKini());
-const RANK=()=>PANGKAT[pangkat()].n;
+const RANK=()=>sultanK()?'Sultan Dadakan':PANGKAT[pangkat()].n;
 // dipanggil di laporan; mengembalikan pangkat baru, atau -1
 function cekPangkat(){const p=pangkat();if(p<=G.pk)return-1;G.pk=p;save();ukur('level',{level:p+1,bulan:G.month});return p}
 // ---------- gambar
