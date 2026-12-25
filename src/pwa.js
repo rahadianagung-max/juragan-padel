@@ -1,4 +1,4 @@
-// ---------- pasang sebagai aplikasi (PWA): tombol di Kantor Juragan, tautan langsung /pasang
+// ---------- pasang sebagai aplikasi (PWA): tombol di Kantor Juragan dan di layar jeda, tautan langsung /pasang
 // Berkas lain: /sw.js (tetap terbuka saat offline) dan /game/manifest.webmanifest.
 const PSG={ev:null,ua:navigator.userAgent},diApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const iosP=/iPhone|iPad|iPod/.test(PSG.ua)||/Macintosh/.test(PSG.ua)&&navigator.maxTouchPoints>1,dalamP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(PSG.ua);
