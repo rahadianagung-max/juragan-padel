@@ -7,7 +7,8 @@ const lot=i=>[(i%2)*LA,(i>>1)*LB];
 function fit(){const r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);viewT=null}
 const ROWS=()=>Math.ceil(Math.min(CFG.maxCourt,G.courts+1)/2);
 function cam(n){const rows=ROWS(),A=2*LA-4,B=rows*LB-4,w=(A+B)*.9,h=(A+B)*.5;
- const u=Math.min((W-20)/w,H*.66/h),x=W/2-(A-B)/2*.9*u,y=H*.625-(A+B)/4*u;
+  // jarak kamera ikut tinggi layar, supaya di HP pendek pun court, latar, dan papan tetap terlihat di antara baris atas dan pengatur tarif
+ const t0=Math.min(84,H*.21),t1=Math.min(62,H*.16),lb=(W-20)/w,judul=mode==='title',u=judul?Math.min(lb,H*.66/h):Math.max(lb*.72,Math.min(lb,(H-t0-t1)/(h+12))),x=W/2-(A-B)/2*.9*u,y=judul?H*.625-(A+B)/4*u:t0+12*u+(H-t0-t1-(h+12)*u)/2;
  if(!viewT)viewT=[u,x,y];else viewT=viewT.map((v,i)=>v+([u,x,y][i]-v)*.06);[U,OX,OY]=viewT}
 function poly(pts,f,s,lw=1){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(f){cx.fillStyle=f;cx.fill()}if(s){cx.strokeStyle=s;cx.lineWidth=lw;cx.stroke()}}
 function seg(p,q,c,lw){cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();cx.moveTo(...p);cx.lineTo(...q);cx.stroke()}
