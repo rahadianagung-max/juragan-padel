@@ -31,6 +31,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/bukacab.js`: halaman buka cabang dua langkah (kota, court, fasilitas, karyawan, parkir, lalu modal), fasilitas cabang, dan segel
 - `src/rawat.js`: perhatian owner, cabang yang cuma dititipkan ke manajer merugi; sidak dan ambil alih memulihkannya
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
+- `src/area.js`: satu area berisi 5 sampai 10 lapangan yang berebut pemain; jumlah pesaing, porsi, peringkat, dan gerakan pesaing
 - `src/koper.js`: tawaran uang cucian dari Om Koper saat mau bangkrut: auto sultan, lalu ditangkap KPK (Komisi Pemburu Koper)
 - `src/youth.js`: youth academy (terbuka setelah academy jalan 3 bulan) dan drama keluarganya
 - `src/junior.js`: tim atlet junior, tanding dalam dan luar negeri, hadiah, dan sponsornya

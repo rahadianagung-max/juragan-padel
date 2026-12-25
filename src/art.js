@@ -32,19 +32,22 @@ const FSPOT=[[1,-11],[10,-11],[19,-11],[-11,1],[-11,10],[-11,19]];
 function facil(){UPS.filter(u=>u.fas&&G.up[u.k]).forEach((u,j)=>{const[a,b]=FSPOT[j],h=4.6;box(a,b,8,8,h,'#fff7e6','#e2d6bb',u.col);box(a-.4,b-.4,8.8,8.8,.7,u.col,u.col,u.col,h);
   for(const x of[.8,4.4]){poly([P(a+x,b+8,.3),P(a+x+2.6,b+8,.3),P(a+x+2.6,b+8,3),P(a+x,b+8,3)],'#ffe9a0');poly([P(a+8,b+x,.3),P(a+8,b+x+2.6,.3),P(a+8,b+x+2.6,3),P(a+8,b+x,3)],'#ffd766')}
   const p=P(a+4,b+4,h+2.6);bubble(p[0],p[1],u.n.split(' ')[0]==='Kamar'?'WC sultan':u.n.split(' ')[0]==='Toko'?'Toko raket':u.n,u.col,'#fff',11,5)})}
-const RSPOT=[[-10,-10],[-1,-20],[-20,-1]];
+// tiga pesaing utama tampil besar, sisanya bangunan kecil di belakang
+const RSPOT=[[-10,-10],[-1,-20],[-20,-1]],RKCL=[[8,-20],[-20,8],[17,-20],[-20,17],[26,-20],[-20,26]];
+const utamaR=()=>{const L=G.rival||[],m=L.filter(v=>v.mega);return[...m,...L.filter(v=>!v.mega)]};
 // papan nama lapangan pemain, berdiri di pinggir jalan kanan bawah, di atas pengatur tarif
 function plang(){if(!G.merek||mode==='title')return;const s=W<380?11:14;cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(G.merek).width+18,x=W-w/2-6,y=H-84;for(const d of[-.32,.32])seg([x+w*d,y+10],[x+w*d,y+34],'#1c2c4c',4);bubble(x,y,G.merek,'#e3222b','#fff',s,9);plangS(y-s-15)}
 // daftar pesaing di kiri atas, warnanya sama dengan gedung dan bilah pengunjung
-function daftarRival(){if(mode!=='play')return;(G.rival||[]).forEach((v,i)=>{const t=v.n+' '+v.price+'rb'+(v.promo>0?', promo!':'');cx.font=`700 11px ${DISP}`;bubble(60+cx.measureText(t).width/2+5,72+i*21,t,v.col,'#fff',11,5)})}
-function rivals(){(G.rival||[]).forEach((v,i)=>{const[a,b]=RSPOT[i],h=6;box(a,b,8,8,h,'#f4f4f4','#d5d8e0',v.col);box(a-.4,b-.4,8.8,8.8,.8,v.col,v.col,v.col,h);})}
+function daftarRival(){if(mode!=='play')return;const L=utamaR(),nl=L.length-3;if(nl>0){cx.font=`700 11px ${DISP}`;const t=`+${nl} lapangan lain`;bubble(60+cx.measureText(t).width/2+5,72+63,t,'#fffdf4','#14213d',11,5)}L.slice(0,3).forEach((v,i)=>{const t=v.n+' '+v.price+'rb'+(v.promo>0?', promo!':'');cx.font=`700 11px ${DISP}`;bubble(60+cx.measureText(t).width/2+5,72+i*21,t,v.col,'#fff',11,5)})}
+function rivalK(){utamaR().slice(3,3+RKCL.length).forEach((v,i)=>{const[a,b]=RKCL[i],h=4;box(a,b,7,7,h,'#ececec','#cfd3dc',v.col);box(a-.3,b-.3,7.6,7.6,.7,v.col,v.col,v.col,h)})}
+function rivals(){utamaR().slice(0,3).forEach((v,i)=>{const[a,b]=RSPOT[i],h=6;box(a,b,8,8,h,'#f4f4f4','#d5d8e0',v.col);box(a-.4,b-.4,8.8,8.8,.8,v.col,v.col,v.col,h);})}
 function crowd(){if(!R)return;const e=ROWS()*LB,n=Math.min(12,Math.round(R.crowd||0));for(let k=0;k<n;k++){const f=FOLK[(k*3+R.seed)%FOLK.length],x=1+(k%6)*3.4,y=e-2.2+(k>5?1.7:0),p=P(x,y);person(cx,p[0],p[1],U*3.6,f,TIERS[k%4].c,calm?0:now*3+k,k%2?1:-1)}
  for(const w of R.walk){const q=Math.min(1,w.t),a=w.x+(w.a-w.x)*q,b=w.y+(w.b-w.y)*q,p=P(a,b);for(let j=0;j<2;j++)person(cx,p[0]+j*U*1.6,p[1]+j*U*.6,U*3.7,FOLK[(w.f+j)%FOLK.length],TIERS[(w.f+j)%4].c,now*12+j,w.a>w.x?1:-1)}}
 // layar Trekkr Leaderboard di antara dua baris court
 const PAPAN=()=>[9,21.2];
 function papan(){if(!G.papan)return;const[a,b]=PAPAN();box(a+.4,b,.4,.4,2,'#2a3242','#1a2130');box(a+4.8,b,.4,.4,2,'#2a3242','#1a2130');box(a-.2,b-.1,6,.7,5,'#090d14','#05070b','#ff5900',2);for(let i=0;i<4;i++){const z=5.9-i*1.05,w=[4.6,3.9,3.2,2.6][i];poly([P(a+.4,b+.62,z),P(a+.4+w,b+.62,z),P(a+.4+w,b+.62,z-.55),P(a+.4,b+.62,z-.55)],i?'#7e8aa0':'#d2f802')}
  if(R&&G.kl.length){const p=P(a+2.8,b,8.6);bubble(p[0],p[1],'#1 '+G.kl[0].n,'#090d14','#d2f802',11,5)}}
-const inFac=o=>{const n=UPS.filter(u=>u.fas&&G.up[u.k]).length;return[...FSPOT.slice(0,n),...RSPOT.slice(0,(G.rival||[]).length)].some(([a,b])=>o[0]<a+8.5&&o[0]+7.6>a-.5&&o[1]<b+8.5&&o[1]+7.6>b-.5)};
+const inFac=o=>{const n=UPS.filter(u=>u.fas&&G.up[u.k]).length;return[...FSPOT.slice(0,n),...RSPOT.slice(0,(G.rival||[]).length),...RKCL.slice(0,Math.max(0,(G.rival||[]).length-3))].some(([a,b])=>o[0]<a+8.5&&o[0]+7.6>a-.5&&o[1]<b+8.5&&o[1]+7.6>b-.5)};
 function car(a,b,c,along){const w=along?4:2,d=along?2:4;box(a,b,w,d,1,c,mix(c,'#000000',.25),c);box(a+w*.2,b+d*.2,w*.6,d*.6,.8,'#cfe4f2','#a7c3d6',mix(c,'#ffffff',.25),1)}
 const VAN=()=>{const e=ROWS()*LB;return[24,e+3.4]};
 function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(t).width+pad*2,h=s+pad*1.3;x=Math.max(w/2+3,Math.min(W-w/2-3,x));cx.fillStyle='#14213d';rr(x-w/2-2,y-h/2-2,w+4,h+4,9);cx.fillStyle=bg;rr(x-w/2,y-h/2,w,h,7);cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}
@@ -130,7 +133,7 @@ function scene(dt){now+=dt;if(!W)return;siapkan();cam(G.courts);
  // gerobak
  box(38.5,eb-9,4,6,3,'#e3222b','#b3151d','#ffc91f');box(37.6,eb-9.6,5.6,7.2,.5,'#ffc91f','#e0a800','#fffdf4',5);
  if(night>0){cx.fillStyle=`rgba(12,16,58,${.5*night})`;cx.fillRect(0,0,W,H);if(night>.35&&G.loc==='permukiman')HOUSES.forEach((o,i)=>{if(i%3&&!inFac(o)){const[a,b]=o,q=(x,s)=>poly(s?[P(a+7,b+x,1.4),P(a+7,b+x+1.6,1.4),P(a+7,b+x+1.6,2.9),P(a+7,b+x,2.9)]:[P(a+x,b+7,1.4),P(a+x+1.6,b+7,1.4),P(a+x+1.6,b+7,2.9),P(a+x,b+7,2.9)],'#ffe27a');if(o[0]===-12)q(4.2,1);if(o[1]===-12)q(1.2,0)}})}
- facil();rivals();
+ rivalK();facil();rivals();
  for(let i=0;i<ROWS()*2;i++)i<G.courts?court(i,R?R.courts[i]:{st:'play',players:DEMO,t:0,dur:1,lbl:0},night):plotSale(i);
  papan();crowd();plang();daftarRival();
  if(R&&R.van){const[a,b]=VAN(),p=P(a,b);person(cx,p[0],p[1],U*4.6,{sk:'#a86f43',h:'cap',hc:'#ff7a1a',n:''},'#ff7a1a',now*5);bubble(p[0],p[1]-U*5.6,'Terus! '+'Usir '+R.van+'x','#ff7a1a','#fff',13)}

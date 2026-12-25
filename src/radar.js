@@ -1,7 +1,7 @@
 // ---------- radar investor: court yang ramai dan untung mengundang orang lain buka di sebelah
 // Tekanannya mengikuti sukses, bukan umur usaha: yang masih sepi atau rugi tidak kena. G.panas 0 sampai 100, penuh = ada yang buka.
 // mulai: level mulai aktif, sepi: okupansi yang tidak menarik perhatian, naik: kecepatan, turun: per bulan saat sepi atau rugi, kuat: pesaing menguat per level, q: tambahan mutu saat investor masuk
-const RDR={mulai:3,sepi:.55,naik:90,turun:12,sisa:30,kuat:.14,q:.18,kelas:.06,padat:32,desak:.12,upah:.06};
+const RDR={mulai:3,sepi:.55,naik:90,turun:12,sisa:30,kuat:.07,q:.18,kelas:.06,padat:32,desak:.12,upah:.06};
 // makin tinggi level, makin banyak academy lain yang berebut murid jam sepi
 const porsiKelas=()=>.6-RDR.kelas*tekan();
 // karyawan lama minta naik gaji seiring besarnya usaha
@@ -17,8 +17,8 @@ const TANDAR=[[85,'Spanduk "SEGERA HADIR" sudah dicetak. Yang belum cuma namanya
 function kartuRadar(){const p=Math.round(G.panas||0),t=TANDAR.find(x=>p>=x[0]);if(G.pst||!t)return'';
  return`<div class="kbr"><small>Radar investor</small><h3>Suksesmu kedengaran keluar</h3><p>${t[1]}</p><div class="ub" style="margin:8px 0"><i style="width:${p}%;background:${p>=85?'var(--red)':'var(--yel)'}"></i></div><p class="lw">Kalau penuh, mereka buka di sebelahmu dan banting harga. Pemain yang loyal paling susah direbut.</p></div>`}
 // dipanggil tiap awal bulan sebelum gerakan pesaing; true kalau ada kejadian yang harus dijawab
-function radar(){catatRadar();if(G.pst||(G.panas||0)<100)return false;G.panas=RDR.sisa;const kecil=G.rival.filter(v=>!v.mega),baru=G.rival.length<3,siapa=one(INVES);let v;
- if(baru){const b=one(RIVAL.filter(x=>!G.rival.some(r=>r.n===x.n)&&x.n!==G.merek));v={...b,q:b.q+RDR.q*.5,price:Math.round(fairOf(G)*b.x/5)*5,fas:2,promo:3,hp:rnd(10,14)};G.rival.push(v);G.rivN++;G.rivNext=Math.max(G.rivNext,G.month+4)}
+function radar(){catatRadar();if(G.pst||(G.panas||0)<100)return false;G.panas=RDR.sisa;const kecil=G.rival.filter(v=>!v.mega),baru=G.rival.length<AREA.maks,siapa=one(INVES);let v;
+ if(baru){const b=one(namaA(G.rival));v={...b,q:b.q+RDR.q*.5,price:Math.round(fairOf(G)*b.x/5)*5,fas:2,promo:3,hp:rnd(10,14)};G.rival.push(v);G.rivN++;G.rivNext=Math.max(G.rivNext,G.month+3)}
  else{if(!kecil.length)return false;v=[...kecil].sort((a,b)=>a.q-b.q)[0];v.q=Math.min(1.7,v.q+RDR.q);v.fas=Math.min(6,v.fas+2);v.promo=3;v.hp=Math.max(v.hp,10)}
  pasar();ukur('investor',{level:lvl(),baru:baru?1:0});const c=Math.round(G.courts*7),set=1-loyalG(),h=Math.max(4,Math.round(G.member*.3*set));
  ask(baru?`${v.n} buka di sebelahmu`:`${v.n} disuntik modal`,`${siapa} melihat court-mu penuh, lalu menghitung sendiri: "Sewa dikali jam, dikali 30 hari. Gampang." ${baru?'Mereka buka bulan ini':'Mereka renovasi total'}, tarifnya dibanting tiga bulan. Belum ada yang pernah main padel.`,[

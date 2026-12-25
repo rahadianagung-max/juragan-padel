@@ -4,9 +4,9 @@ const CFG={iklan:0, // 1: tampilkan kartu Bonus iklan di laporan bulanan
  dasar:200,atap:300,izin:75,deposit:3,ops:[25,14]}; // ops: tetap + per court, per bulan
 // sewa: ribu/m2/tahun, tutup: jam, minat: sesi/hari, daya: tarif tertinggi yang wajar (ribu/jam), bising: kecepatan warga marah
 const LOC={
- permukiman:{n:'Permukiman',s:155,tutup:22,minat:9.2,x:1.05,daya:250,bising:1,ops:.58,d:'Sewa dan upah murah, tetangga galak. Tutup jam 10 malam.'},
- ruko:{n:'Kawasan ruko',s:500,tutup:24,minat:9.5,x:1.06,daya:320,bising:.3,d:'Serba tengah. Buka sampai jam 12 malam.'},
- strategis:{n:'Lokasi strategis',s:850,tutup:24,minat:12.5,x:1.25,daya:450,bising:.15,ops:1.15,d:'Ramai dan elite. Sewanya bikin sesak napas.'}};
+ permukiman:{n:'Permukiman',s:155,tutup:22,minat:9.2,pes:4,x:1.05,daya:250,bising:1,ops:.58,d:'Sewa dan upah murah, tetangga galak. Tutup jam 10 malam.'},
+ ruko:{n:'Kawasan ruko',s:500,tutup:24,minat:9.5,pes:5,x:1.06,daya:320,bising:.3,d:'Serba tengah. Buka sampai jam 12 malam.'},
+ strategis:{n:'Lokasi strategis',s:850,tutup:24,minat:12.5,pes:6,x:1.25,daya:450,bising:.15,ops:1.15,d:'Ramai dan elite. Sewanya bikin sesak napas.'}};
 const COURT={ // c: juta per court, p: tarif wajar ribu/jam, rusak: peluang rusak tiap selesai main, mutu: rating alami
  lokal:{n:'Rakitan lokal',c:400,mutu:3.5,p:200,rusak:.045,suka:.85,d:'Dilas Pak Slamet. Kadang bautnya sisa tiga. Paling sering rusak.'},
  tiongkok:{n:'Impor Tiongkok',c:500,mutu:4,p:250,rusak:.014,suka:1,d:'Harga waras. Manualnya hasil terjemahan otomatis.'},
@@ -112,7 +112,17 @@ const RIVAL=[
  {n:'Padel Pegal',x:.98,q:1.05,col:'#a14a12',d:'Main sejam, pijat dua jam. Pemiliknya memang tukang pijat.'},
  {n:'Court-upsi',x:1.1,q:1.08,col:'#475569',d:'Bayar dua jam, mainnya sejam. Sisanya "biaya koordinasi".'},
  {n:'Court-ang Ajar',x:.95,q:1,col:'#b91c1c',d:'Coach-nya terlalu jujur. "Backhand Bapak itu musibah." Muridnya malah bertambah.'},
- {n:'Padel Model',x:1.12,q:1.2,col:'#7e22ce',d:'Cerminnya lebih banyak dari kacanya. Satu rally, dua belas kali ganti pose.'}];
+ {n:'Padel Model',x:1.12,q:1.2,col:'#7e22ce',d:'Cerminnya lebih banyak dari kacanya. Satu rally, dua belas kali ganti pose.'},
+ {n:'Court-ing Garong',x:.9,q:1.04,col:'#9a3412',d:'Suka mengambil jam orang. Belakangan mengambil member juga.'},
+ {n:'Padel Ngambek',x:.95,q:.96,col:'#1d4ed8',d:'Telat lima menit, adminnya diam seharian. Diskonnya bentuk permintaan maaf.'},
+ {n:'Court-ir Paket',x:.86,q:.94,col:'#b45309',d:'Booking hari ini, jamnya sampai dalam tiga hari kerja.'},
+ {n:'Padel Sultan KW',x:1.08,q:1.06,col:'#a16207',d:'Marmernya stiker, lampu kristalnya bunyi plastik. Fotonya tetap bagus.'},
+ {n:'Court-upuk Udang',x:.83,q:.93,col:'#c0392b',d:'Karpetnya bunyi kriuk. Belum ada yang berani menanyakan.'},
+ {n:'Padel Rempong',x:1,q:1.03,col:'#a21caf',d:'Grup WA-nya sembilan. Satu khusus membahas warna grip.'},
+ {n:'Padel Nanggung',x:.88,q:.95,col:'#4d7c0f',d:'Mainnya selalu sampai 40-40, lalu jamnya habis.'},
+ {n:'Court-as Dinding',x:.82,q:.92,col:'#0e7490',d:'Kacanya ternyata wallpaper. Bolanya masih dicari.'},
+ {n:'Padel Akhir Bulan',x:.8,q:.97,col:'#52525b',d:'Ramai tanggal satu, sepi tanggal dua. Bayarnya bisa dicicil tiga kali.'},
+ {n:'Padel-uh Kesah',x:.97,q:1.01,col:'#0d9488',d:'Tempat curhat yang kebetulan ada net-nya. Skornya jarang selesai.'}];
 const TIM=['Smash Bro','Geng Arisan 2','Papa Muda FC','Tim Kaca Mata','Lob Terus','HRD United','Netizen','Bapak Kaos Kutang'];
 // ---------- hasil pembukaan (dinilai akhir bulan 1): f nama, r rating, m member
 const BUKA={pecah:{n:'Pembukaan PECAH',f:12,r:.15,m:10,d:'Satu kota membahas tempatmu. Termasuk mantan yang dulu bilang bisnis ini nggak jelas.'},

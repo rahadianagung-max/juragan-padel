@@ -1,10 +1,10 @@
 // ---------- cabang kota lain: disimulasikan per bulan, pemain memilih kota, modal, manajer, dan kebijakan
-// s: sewa ribu/m2/tahun, x: tarif relatif, daya: batas tarif, minat: peminat, saing: porsi pengunjung awal, look: gaya gedung
+// s: sewa ribu/m2/tahun, x: tarif relatif, daya: batas tarif, minat: peminat, pes: lapangan lain di sana, saing: kekuatan awal di pasar (lihat porsi() di area.js), look: gaya gedung
 const KOTA={
- makassar:{n:'Makassar',s:260,x:.95,daya:270,minat:9.5,saing:.95,look:'ruko',d:'Belum ada pesaing. Belum banyak yang tahu padel juga.',pemain:'Daeng Volley'},
- bandung:{n:'Bandung',s:360,x:1,daya:300,minat:12,saing:.8,look:'permukiman',d:'Adem dan ramai. Setengah pemainnya datang demi outfit.',pemain:'Kang Smash'},
- surabaya:{n:'Surabaya',s:460,x:1.1,daya:340,minat:14,saing:.75,look:'strategis',d:'Penggemarnya militan. Main jam 1 siang dianggap pemanasan.',pemain:'Cak Vibora'},
- bali:{n:'Bali',s:820,x:1.35,daya:520,minat:17,saing:.55,look:'permukiman',d:'Turis banyak, dompet tebal, pesaing juga banyak. Semua minta oat milk.',pemain:'Bli Bandeja'}};
+ makassar:{n:'Makassar',s:260,x:.95,daya:270,minat:9.5,pes:3,saing:.95,look:'ruko',d:'Pesaingnya masih sedikit. Yang tahu padel juga.',pemain:'Daeng Volley'},
+ bandung:{n:'Bandung',s:360,x:1,daya:300,minat:12,pes:6,saing:.8,look:'permukiman',d:'Adem dan ramai. Setengah pemainnya datang demi outfit.',pemain:'Kang Smash'},
+ surabaya:{n:'Surabaya',s:460,x:1.1,daya:340,minat:14,pes:7,saing:.75,look:'strategis',d:'Penggemarnya militan. Main jam 1 siang dianggap pemanasan.',pemain:'Cak Vibora'},
+ bali:{n:'Bali',s:820,x:1.35,daya:520,minat:17,pes:9,saing:.55,look:'permukiman',d:'Turis banyak, dompet tebal, pesaing juga banyak. Semua minta oat milk.',pemain:'Bli Bandeja'}};
 // mutu: kualitas pengelolaan, jujur: peluang kas aman, g: gaji per bulan
 const MGR={
  keponakan:{n:'Keponakan sendiri',g:5,mutu:.78,jujur:.7,d:'Murah dan bisa dipercaya, kata ibunya.'},
