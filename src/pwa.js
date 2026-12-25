@@ -20,3 +20,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pasang]');
 const pasangSW=()=>'serviceWorker'in navigator?navigator.serviceWorker.register('/sw.js').catch(()=>{}):0;
 if(WAJIB)addEventListener('load',pasangSW);
 if(/[?&]pasang=/.test(location.search)&&!location.hash){history.replaceState(null,'',location.pathname);if(!diApp)addEventListener('load',()=>setTimeout(kotakPasang,300))}
+// ---------- layar penuh otomatis di browser Android, supaya baris alamat tidak memakan tinggi layar. iPhone tidak mendukung.
+// Diminta saat pemain mengetuk tombol main. Kalau pemain keluar sendiri (tombol kembali), tidak dipaksa lagi sampai game dibuka ulang.
+const LP={tolak:false,sendiri:false,catat:false},penuhBisa=()=>/Android/.test(PSG.ua)&&!dalamP&&!diApp&&document.fullscreenEnabled&&top===self;
+function layarPenuh(){if(!penuhBisa()||LP.tolak||document.fullscreenElement)return;try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});if(p)p.then(()=>{if(!LP.catat){LP.catat=true;ukur('layar_penuh')}},()=>{})}catch(x){}}
+function keluarPenuh(){if(!document.fullscreenElement)return;LP.sendiri=true;document.exitFullscreen().catch(()=>{LP.sendiri=false})}
+document.addEventListener('click',e=>{if(mode!=='title'&&$('akun').hidden&&e.target.closest&&e.target.closest('#new,#cont,#buka,#lapis,#pause'))layarPenuh()});
+// pindah aplikasi atau buka tautan juga menutup layar penuh; itu bukan penolakan, jadi dibedakan lewat status halaman
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)return;if(LP.sendiri){LP.sendiri=false;return}setTimeout(()=>{if(!document.hidden&&document.hasFocus())LP.tolak=true},700)});
+// papan ketik bisa menutupi isian saat layar penuh: formulir masuk kembali ke tampilan biasa, isian lain digeser ke atas
+document.addEventListener('focusin',e=>{const t=e.target;if(!document.fullscreenElement||!t.matches('input:not([type=checkbox])'))return;if(t.closest('#akun'))keluarPenuh();else setTimeout(()=>t.scrollIntoView({block:'start'}),300)});
