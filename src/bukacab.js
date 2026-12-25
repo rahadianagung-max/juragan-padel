@@ -19,7 +19,7 @@ const parkirC=v=>v.parkir==null?0:PARKIR[v.parkir].v;
 const batasCab=v=>batasIsi((v.rating-2)/.03)/100;
 // setelah dipegang sendiri, perubahan di tempat itu dicatat ke cabangnya
 const catatFasC=v=>Object.assign(v,{up:{...G.up},atap:G.atap?1:0,izin:G.izin?1:0,parkir:G.parkir});
-const siapC=()=>{const b=Object.keys(KOTA).filter(k=>!G.cab.some(v=>v.k===k));if(!C)C={k:b[0],jenis:'tiongkok',n:3,m:'gym'};C.up=C.up||{};for(const[k,d]of[['atap',0],['izin',1],['parkir',1],['pb',C.modal==='bank'?.5:0],['pi',C.modal==='inv'?.5:0]])if(C[k]==null)C[k]=d;return b};
+const siapC=()=>{const b=Object.keys(KOTA).filter(k=>k!==kotaAsal()&&!G.cab.some(v=>v.k===k));if(!C)C={k:b[0],jenis:'tiongkok',n:3,m:'gym'};C.up=C.up||{};for(const[k,d]of[['atap',0],['izin',1],['parkir',1],['pb',C.modal==='bank'?.5:0],['pi',C.modal==='inv'?.5:0]])if(C[k]==null)C[k]=d;return b};
 const calonCab=()=>{siapC();const t=biayaCab(C);return{k:C.k,jenis:C.jenis,n:C.n,m:C.m,up:{...C.up},atap:C.atap,izin:C.izin,parkir:C.parkir,inv:C.pi?1:0,invP:C.pi,bank:t*C.pb,bankP:t*C.pb/48,buka:2,fame:34,member:12,rating:4,saing:KOTA[C.k].saing,keb:'promo',net:0,occ:0,umur:0,naik:0}};
 const kartuC=(key,k,b,e,d,x='')=>`<button data-${key}="${k}" class="${String(C[key])===String(k)?'on':''}" aria-pressed="${String(C[key])===String(k)}"><b>${b}</b><em>${e}</em>${d?`<span>${d}</span>`:''}${x}</button>`;
 // kartu fasilitas dan karyawan; pakai: yang sudah dipilih

@@ -49,4 +49,4 @@
   {l:'Buka pojok kerja dan wifi',c:-7,p:[1,-2,6,9],h:'Penuh dari pagi. Yang main padel malah diminta jangan berisik.'},
   {l:'Larang laptop di court',p:[2,6,-1,-8],h:'Dia pindah ke HP, disimpan di kaus kaki. Gambar rapatnya naik turun.'},
   {l:'Undang bosnya ikut main',p:[1,-5,5,2],h:'Bosnya terbang ke Bali minggu itu juga. Sekarang tidak ada yang kerja.'}]});
-for(const d of DRAMA.slice(awal)){d.when=()=>!!G.pst&&G.loc===d.kota;d.km=d.kl.map(x=>x[1]+'.');NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km;LOGAT[d.kota].k['d_'+d.k+'+']=d.kl[0];LOGAT[d.kota].k['d_'+d.k+'-']=d.kl[1]}}
+for(const d of DRAMA.slice(awal)){d.when=()=>kotaKu()===d.kota;d.km=d.kl.map(x=>x[1]+'.');NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km;LOGAT[d.kota].k['d_'+d.k+'+']=d.kl[0];LOGAT[d.kota].k['d_'+d.k+'-']=d.kl[1]}}
