@@ -42,3 +42,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - Hasil gabungan tetap di folder `game/`; `vercel.json` menampilkannya langsung di `/`. Gambar tetap di `/game/og.png` dan `/game/icon.png`, dan alamat lama `/game` dialihkan ke `/`.
 - Progres pemain tersimpan di browser untuk alamat trekkr.online. Jangan alihkan pemain ke alamat lain, nanti progresnya hilang.
 - Push ke `main` langsung terpasang di Vercel. Branch `claude/*` tidak dipasang, supaya hemat jatah.
+
+## Kuota Vercel
+
+Batasnya 100 pemasangan per 24 jam untuk satu akun, dan setiap push ke `main` memakai satu. Jalankan `python3 kuota.py` sebelum push, dan kumpulkan perubahan jadi satu push.
