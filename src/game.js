@@ -304,7 +304,7 @@ function shop(){if(gerbang())return;if(G.pst)return kantorCab();mode='shop';R=nu
  $('shop').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x.k===b.dataset.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;snd('cash');shop()})}
 // ---------- tampilan
 function hide(){$('app').className='';for(const i of['title','plan','shop','report','modal'])$(i).hidden=true}
-function show(i){hide();$(i).hidden=false;if(i!=='shop')$(i).querySelector('.body')?.scrollTo(0,0)}
+function show(i){hide();$(i).hidden=false;if(i==='shop')cekVersi();if(i!=='shop')$(i).querySelector('.body')?.scrollTo(0,0)}
 function hud(){$('cash').textContent=rp(G.cash);$('cash').style.color=G.cash<0?'#ff8b8b':'';$('ok').textContent=(R&&R.tot?Math.round(R.busy/R.tot*100):0)+'%';$('rate').textContent=Math.round(rataPuas())+'%';panelPuas();panelTarget();panelUtang();$('mb').textContent=Math.round(G.member);$('wchip').hidden=G.loc!=='permukiman'||mode!=='play';const w=$('wg');w.style.width=G.warga+'%';w.style.background=G.warga>65?'#e3222b':G.warga>40?'#ffc91f':'#2fbf78';$('tv').textContent='Rp'+G.price+' rb';$('tl').textContent=labelHarga()}
 let hintT=0;function hint(t,s=0){$('hint').textContent=t;hintT=s}
 const say=t=>{$('say').textContent=t};
