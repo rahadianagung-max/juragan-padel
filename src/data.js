@@ -31,7 +31,7 @@ const FOLK=[
  {n:'Founder Startup',size:[1],tier:[5,4,1,0],lie:.5,up:1,h:'short',hc:'#3a3a3a',sk:'#e3b083',q:['Kita belum profit, tapi growth.','Lapangan ini bisa di-scale nggak?']},
  {n:'Tim HRD',size:[2,4],tier:[6,3,1,0],lie:.1,up:0,h:'hijab',hc:'#1667c7',sk:'#d8a075',q:['Team building wajib, lembur tetap.','Kita ini keluarga.']}];
 const HYPE=[1,1,1.05,1.1,1.15,1.2,1.2,1.1,1,.88,.78,.75,.82,.92];
-const hypeOf=m=>HYPE[(m-1)%HYPE.length];
+const hypeOf=m=>HYPE[Math.max(0,m-1)%HYPE.length];
 const hypeName=h=>h>=1.1?'Booming':h>=.95?'Stabil':h>=.85?'Mulai jenuh':'Perang harga';
 // c: modal, g: biaya/bulan, m: hasil per sesi main, f: hasil tetap/bulan, fas: bisa dibangun sejak awal
 const UPS=[

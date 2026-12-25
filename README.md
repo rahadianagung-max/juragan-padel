@@ -20,6 +20,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
 - `src/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
 - `src/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
+- `src/klub.js`: angle utama (klub olahraga, bukan kos-kosan): nasihat mertua, alasan pemain berhenti, cerita pemain
 - `src/level.js`: level pemain, fitur yang terbuka bertahap, kabar burung, peta level, dan tantangan level 5 (pajak) dan 7 (penantang takhta)
 - `src/drama2.js`: drama hasil riset obrolan pemain di Threads
 - `src/cabang.js`: cabang di kota lain

@@ -208,8 +208,8 @@ const DRAMA=[
   {l:'Cari sponsor dadakan',c:5,p:[-2,-3,4,-4],h:'Sponsornya obat masuk angin. Tiap peserta dapat 12 saset dan satu kipas.'},
   {l:'"Yang penting pengalamannya, Kak"',f:()=>nama(-4),p:[-6,2,-9,-6],h:'Video unboxing-nya ditonton 90 ribu kali. Judulnya "ZONK".'}]},
  // ekor: akibat keputusan bulan sebelumnya
- {k:'kumis',x:1,n:'Pak Agus berkumis',t:'Member baru: Pak Agus',w:['Bapak Kompetitif','Mantan Tenis'],s:['Saya Agus','Kumisnya miring'],b:'Orang yang kamu usir bulan lalu, sekarang berkumis. Kumisnya lepas waktu servis.',km:['Pak Agus diterima lagi. Kumisnya juga.',''],o:[
-  {l:'Pura-pura percaya',p:[-2,7,3,-2],h:'"Selamat datang, Pak Agus." Dia terharu sampai kumisnya jatuh lagi.'},
+ {k:'kumis',x:1,n:'Pak Broto berkumis',t:'Member baru: Pak Broto',w:['Bapak Kompetitif','Mantan Tenis'],s:['Saya Broto','Kumisnya miring'],b:'Orang yang kamu usir bulan lalu, sekarang berkumis. Kumisnya lepas waktu servis.',km:['Pak Broto diterima lagi. Kumisnya juga.',''],o:[
+  {l:'Pura-pura percaya',p:[-2,7,3,-2],h:'"Selamat datang, Pak Broto." Dia terharu sampai kumisnya jatuh lagi.'},
   {l:'Minta maaf dulu, pakai pantun',p:[4,-3,5,3],h:'Pantunnya tidak berima, tapi satu gedung tepuk tangan.'},
   {l:'Usir lagi, kumisnya ditahan',p:[7,-8,1,5],h:'Kumisnya dipajang di kasir. Tidak ada yang mengambil.'}]},
  {k:'spanduk',x:1,n:'spanduk HP hilang',t:'Spanduk di seberang jalan',w:['Selebgram','Geng Arisan'],s:['Sebarkan, Guys','Aku bawa lakban'],b:'"HATI-HATI, HP HILANG DI SINI". Ukurannya lebih besar dari papan namamu.',km:['Akhirnya bertanggung jawab juga.','Saya tahu tempat ini dari spanduk HP hilang.'],o:[
