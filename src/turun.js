@@ -18,7 +18,7 @@ function bulanH(H,m){const g=G,J=JAGA[m];G={...g,...H,pst:null,titip:1};try{G.pr
 const cicilP=g=>bankBln(g)+bank2Bln(g)+mertuaBln(g)+invBln(g)+(g.owe||0);
 const TILEP={keponakan:'Katanya buat beli galon. Galonnya berapa ratus?',gym:'Ditulis sebagai "komisi atas penjualan ke diri sendiri".',pro:'Laporannya 40 slide. Selisihnya ada di slide 39.'};
 function bulanPusat(cicilan){const H=G.pst,m=H.m,x=bulanH(H,m),r=x.r,A=r.akhir;let net=x.net-cicilan;H.curi=0;if(Math.random()>MGR[m].jujur){H.curi=Math.round(rnd(12,30));net-=H.curi}
- G.pinjam.bagi+=x.bagi;H.puasL=Math.round(r.K+JAGA[m].p);H.member=Math.max(H.member*JAGA[m].b,(H.member*r.setia+A.member-H.member)*(1+JAGA[m].p/150));H.fame=lim(Math.max(A.fame,H.fame*(JAGA[m].b+.02)),4,100);H.murid=A.murid;H.anak=A.anak;if(H.prog.some(p=>p.k==='academy'))H.acB=(H.acB==null?kiraBln(H.murid):H.acB)+1;H.loyal=A.loyal;H.turM=A.turM;
+ G.pinjam.bagi+=x.bagi;catatBep(x.net+x.bagi-H.curi);H.puasL=Math.round(r.K+JAGA[m].p);H.member=Math.max(H.member*JAGA[m].b,(H.member*r.setia+A.member-H.member)*(1+JAGA[m].p/150));H.fame=lim(Math.max(A.fame,H.fame*(JAGA[m].b+.02)),4,100);H.murid=A.murid;H.anak=A.anak;if(H.prog.some(p=>p.k==='academy'))H.acB=(H.acB==null?kiraBln(H.murid):H.acB)+1;H.loyal=A.loyal;H.turM=A.turM;
  H.puas={};let s=0;for(const k of GK){H.puas[k]=lim(r.p[k]+JAGA[m].p,3,99);s+=GRUP[k].w[H.loc]*H.puas[k]}H.rating=lim(2+.03*s,1,5);H.occL=x.occ;H.prog=H.prog.filter(p=>tetapP(p.k));H.cd={};for(const k in H.bosan)H.bosan[k]=Math.max(0,H.bosan[k]-2);
  if(H.babak===2)H.kondisi=Math.max(0,H.kondisi-B2.aus[H.jenis]*(.5+x.occ));if(H.spon&&--H.spon.left<=0){H.sponU=H.spon.m;H.spon=null;H.sponM=G.month+1}
  H.net=net;H.bulan=(H.bulan||0)+1;return[`Court pusat (${MGR[m].n})`,net,null]}

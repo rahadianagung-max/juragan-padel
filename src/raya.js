@@ -55,9 +55,9 @@ const kartuCabR=v=>({t:`Utang cabang ${KOTA[v.k].n} lunas!`,w:['Mas Bank','Jurag
 const biayaRaya=(c,v)=>c===1?6+(v?v.n:G.courts)*4:c;
 const namaR=(v,n)=>{if(!v||v===cabKu())nama(n);else v.fame=lim(v.fame+n,0,100)},namaBalik=k=>cabR(k)?'Utang cabang '+KOTA[k.slice(4)].n:NRAYA[k];
 // dipanggil di awal Rencana, atau langsung saat pemain melunasi sendiri. Satu per satu kalau lunasnya bersamaan
-function cekRaya(){const k=antreRaya()[0];if(!k)return false;const v=cabR(k),x=v?kartuCabR(v):RAYA[k],t=totalUtang(),habis=k!=='bagi'&&t.awal&&t.sisa<.05&&antreRaya().length===1;if(v)v.rb=1;else G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('seru');
+function cekRaya(){const k=antreRaya()[0];if(!k)return false;const v=cabR(k),x=v?kartuCabR(v):RAYA[k],t=totalUtang(),habis=k!=='bagi'&&k!=='bep'&&t.awal&&t.sisa<.05&&antreRaya().length===1;if(v)v.rb=1;else G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('seru');
  ask(habis?'Merdeka dari cicilan!':x.t,x.b()+(habis?`\n\nIni pinjaman terakhirmu. ${bagiHasil()?'Yang tersisa hanya bagi hasil investor.':'Mulai bulan ini tidak ada cicilan lagi.'}`:''),
-  x.o.map(([l,c,n,p,h])=>[l,biayaRaya(c,v),n,p,h]).filter(o=>!o[1]||G.cash>=o[1]).map(([l,c,n,p,h])=>[l+(c?` (${rp(c)})`:' (gratis)'),()=>{if(c)money(-c);if(n)namaR(v,n);if(p)semuaPuas(p);konfeti();return h+(n?`\n\nPopularitas${v?' cabang '+KOTA[v.k].n:''} +${n}.`:'')}]),{w:x.w,s:x.s,fx:k==='bagi'?'balik':'lunas'});
+  x.o.map(([l,c,n,p,h])=>[l,biayaRaya(c,v),n,p,h]).filter(o=>!o[1]||G.cash>=o[1]).map(([l,c,n,p,h])=>[l+(c?` (${rp(c)})`:' (gratis)'),()=>{if(c)money(-c);if(n)namaR(v,n);if(p)semuaPuas(p);konfeti();return h+(n?`\n\nPopularitas${v?' cabang '+KOTA[v.k].n:''} +${n}.`:'')}]),{w:x.w,s:x.s,fx:k==='bagi'||k==='bep'?'balik':'lunas'});
  konfeti();if(mode!=='play')save();return true}
 // kabar kecil di laporan akhir bulan; pestanya menunggu di layar Rencana
 const kabarRaya=()=>{const L=antreRaya();return L.length?`<p class="rya">${L.map(namaBalik).join(' dan ')} sudah kembali semua! Siapkan tumpeng, kita rayakan sebelum buka bulan ini.</p>`:''};
