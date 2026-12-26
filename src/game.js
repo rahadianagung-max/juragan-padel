@@ -74,8 +74,8 @@ function butuh(h){const H=R.close-6,s=sesi(),k=jalan('komunitas');const z=kaliPu
 function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));floats=[];for(const x of G.kl)x.d=0;mode='play';paused=beku=false;lapisJeda();const close=Math.min(tutup(),G.early>0?20:24);if(G.early>0)G.early--;
  let m=0,n=0;for(let h=6;h<close;h+=.5){m+=peak(h);n++}
  R={t:0,hour:6,close,mean:m/n,end:CFG.minggu*4,week:0,courts:[...Array(G.courts)].map((_,i)=>({st:'open',players:[],t:.3+i*.35,dur:1})),busy:0,tot:0,crowd:0,walk:[],seed:Math.random()*9|0,rain:0,basah:0,van:0,
-  rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),sayT:2,
-  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;
+  rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),dr2At:1e9,sayT:2,
+  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;if(G.month>2&&Math.random()<.45){R.drAt=rnd(23,29);R.dr2At=rnd(37,44)} // bulan ramai: dua drama
  $('spd').textContent=speed+'x';$('pause').textContent='Jeda';$('when').textContent=`${diMana()}, mgg 1, 06.00`;$('day').firstElementChild.style.transform='scaleX(0)';tray();hud();pasar();
  G.pst?sayL(wakil(G.loc),depan(LOGAT[G.loc].halo)):say(G.month===1?'Pintu dibuka. Orang datang sendiri, tugasmu bikin mereka punya alasan.':`Bulan ${G.month} dimulai. ${one(['Kopi sudah diseduh, kaca sudah dilap.','Mas Udin sudah menyapu, sebagian.','Grup WA sudah ramai dari subuh.'])}`);
  hint(G.month===1?'Pengunjung masuk otomatis. Bulan ini jalankan rencanamu, atur tarif di bawah':'',7);}
@@ -103,7 +103,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return pakRT()}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return tandingJr(R.jrQ.shift());
- if(R.t>R.evAt){R.evAt=1e9;return event()}if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return T.k==='sirnas'?dramaSir(T):dramaTurnamen(T);if(R.t>R.ktAt){R.ktAt=1e9;return intrikKt()}if(R.t>R.drAt){R.drAt=1e9;if(dramaPemain())return}
+ if(R.t>R.evAt){R.evAt=1e9;return event()}if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return T.k==='sirnas'?dramaSir(T):dramaTurnamen(T);if(R.t>R.ktAt){R.ktAt=1e9;return intrikKt()}if(R.t>R.drAt){R.drAt=R.dr2At;R.dr2At=1e9;if(dramaPemain())return}
  if(R.t>=R.end)endRound()}
 function bayar(c,i){const H=R.close-6,k=c.t*H/2/R.end,u=unit(c)*k,kf=k*(c.tag==='turnamen'||c.tag==='sirnas'?2:1),per=fasSesi(G)*kf,pk=parkirPer(G)*k,L=R.log;L.sewa+=u;for(const x of FASU)if(G.up[x.k]&&x.m)catatFas(L,x.k,x.m*kf);L.parkir+=pk;L.n+=k*30;if(c.tag)L.tag[c.tag]=(L.tag[c.tag]||0)+k*30;G.cash+=u+per+pk;const tot=u+per+pk;if(tot>.5){float(i,'+'+rp(tot),'#ffc91f',17);floats[floats.length-1].h=puasG()[c.g||'pemula'];snd('cash')}c.st='open';c.t=rnd(.05,.25);c.players=[];hud()}
 // tiap minggu: rating mendekati mutu, member tumbuh atau kabur, nama memudar

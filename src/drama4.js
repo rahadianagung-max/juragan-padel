@@ -5,7 +5,7 @@ const STAF=[
  {n:'Mbak Kasir',h:'hijab',hc:'#e06a00',sk:'#dba377',baju:'#14213d',alat:'nota'},
  {n:'Coach',h:'short',hc:'#3b2a1c',sk:'#c98d5e',baju:'#14213d'}];
 const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n);
-const TSEEN=5; // berapa drama turnamen terakhir yang tidak boleh terulang
+const TSEEN=7; // berapa drama turnamen terakhir yang tidak boleh terulang
 const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman','menangwo','molor','pialaburung','kram','drumband'];
 {const awal=DRAMA.length,les=()=>!!jalan('academy'),adaS=()=>!!G.spon,tambahMurid=n=>{if(jalan('academy'))G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
  // ----- karyawan

@@ -443,7 +443,10 @@ const VAN=()=>{const e=ROWS()*LB;return[24,e+3.4]};
 function bubble(x,y,t,bg,fg,s=14,pad=7){cx.font=`700 ${s}px ${DISP}`;const w=cx.measureText(t).width+pad*2,h=s+pad*1.3;x=Math.max(w/2+3,Math.min(W-w/2-3,x));cx.fillStyle='#14213d';rr(x-w/2-2,y-h/2-2,w+4,h+4,9);cx.fillStyle=bg;rr(x-w/2,y-h/2,w,h,7);cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}
 function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
 // barang di tangan karyawan: pel punya Mas Udin, nota punya kasir
-function alat(c,k,u,sw){c.save();c.translate(2.9*u,-5*u-sw*u);if(k==='sapu'){c.rotate(.12+sw*.15);c.strokeStyle='#a9713a';c.lineWidth=.45*u;c.beginPath();c.moveTo(0,-3*u);c.lineTo(0,4*u);c.stroke();c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.moveTo(-.5*u,3.4*u);c.lineTo(.5*u,3.4*u);c.lineTo(1.1*u,4.8*u);c.lineTo(-1.1*u,4.8*u);c.closePath();c.fill();c.stroke()}
+function alat(c,k,u,sw){c.save();c.translate(2.9*u,-5*u-sw*u);if(k==='ember'){c.rotate(-.5+sw*.3);c.fillStyle='#1667c7';c.strokeStyle='#14213d';c.lineWidth=.22*u;c.beginPath();c.moveTo(-1.3*u,-.6*u);c.lineTo(1.3*u,-.6*u);c.lineTo(.95*u,1.9*u);c.lineTo(-.95*u,1.9*u);c.closePath();c.fill();c.stroke();c.fillStyle='#8fd0f5';c.beginPath();c.ellipse(0,-.6*u,1.3*u,.42*u,0,0,7);c.fill();c.stroke();c.restore();return}
+ if(k==='toa'){c.rotate(-.15+sw*.15);c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.22*u;c.beginPath();c.moveTo(-.5*u,-1.1*u);c.lineTo(2.2*u,-2.3*u);c.lineTo(2.2*u,.7*u);c.lineTo(-.5*u,-.3*u);c.closePath();c.fill();c.stroke();c.fillStyle='#e3222b';c.fillRect(-1*u,-1.15*u,.6*u,.95*u);c.fillRect(0,-.3*u,.4*u,1.2*u);c.restore();return}
+ if(k==='fogging'){c.rotate(.1+sw*.08);c.fillStyle='#8f97a8';c.strokeStyle='#14213d';c.lineWidth=.22*u;c.beginPath();c.rect(-1.1*u,-.9*u,2*u,1.5*u);c.fill();c.stroke();c.fillStyle='#14213d';c.fillRect(.9*u,-.6*u,2.7*u,.7*u);c.fillStyle='#e3222b';c.fillRect(-.8*u,-.6*u,.7*u,.7*u);c.restore();return}
+ if(k==='sapu'){c.rotate(.12+sw*.15);c.strokeStyle='#a9713a';c.lineWidth=.45*u;c.beginPath();c.moveTo(0,-3*u);c.lineTo(0,4*u);c.stroke();c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.moveTo(-.5*u,3.4*u);c.lineTo(.5*u,3.4*u);c.lineTo(1.1*u,4.8*u);c.lineTo(-1.1*u,4.8*u);c.closePath();c.fill();c.stroke()}
  else if(k==='koper'){c.fillStyle='#2b2f3a';c.strokeStyle='#8a93a6';c.lineWidth=.25*u;c.beginPath();c.rect(-1.7*u,.5*u,3.8*u,2.8*u);c.fill();c.stroke();c.beginPath();c.arc(.2*u,.5*u,.8*u,Math.PI,0);c.stroke();c.fillStyle='#ffc91f';c.fillRect(-.2*u,1.6*u,.8*u,.5*u)}
  else{c.rotate(.15+sw*.2);c.fillStyle='#fff';c.strokeStyle='#14213d';c.lineWidth=.2*u;c.beginPath();c.rect(-.9*u,-2.5*u,1.9*u,2.7*u);c.fill();c.stroke();c.beginPath();for(const y of[-1.9,-1.300,-.7]){c.moveTo(-.5*u,y*u);c.lineTo(.6*u,y*u)}c.stroke()}c.restore()}
 // Orang: s = tinggi badan px
@@ -469,7 +472,7 @@ function person(c,x,y,s,f,shirt,pose=0,face=1){const u=s/10;c.save();c.translate
  c.fillStyle='#14213d';c.beginPath();c.arc(.4*u,-7.7*u,.25*u,0,7);c.arc(1.25*u,-7.7*u,.25*u,0,7);c.fill();
  c.strokeStyle='#14213d';c.lineWidth=.22*u;c.beginPath();c.arc(.8*u,-7.1*u,.45*u,.2,2.9);c.stroke();
  if(f.kaca){c.fillRect(-.3*u,-8.1*u,2.1*u,.8*u)}
- if(f.n==='Bapak Kompetitif'){c.lineWidth=.45*u;c.beginPath();c.moveTo(.2*u,-7.15*u);c.lineTo(1.5*u,-7.15*u);c.stroke()}
+ if(f.kumis||f.n==='Bapak Kompetitif'){c.lineWidth=.45*u;c.beginPath();c.moveTo(.2*u,-7.15*u);c.lineTo(1.5*u,-7.15*u);c.stroke()}
  c.restore()}
 const pics={};function pic(fi,t){const k=fi+'_'+t;if(!pics[k]){const c=document.createElement('canvas');c.width=84;c.height=112;person(c.getContext('2d'),34,107,100,FOLK[fi],TIERS[t].c);pics[k]=c.toDataURL()}return pics[k]}
 const SPOT=[[3,5],[7,5],[3,15],[7,15]];
@@ -843,11 +846,11 @@ for(const d of DRAMA){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
 const isiD=x=>typeof x==='function'?x():x;
 function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x!==e);const d=DRAMA.find(d=>d.k===e.k);if(!d.when||d.when())return d}
  // aturan yang sudah berlaku mencegah dramanya muncul lagi
- const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
+ const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
 // dua drama per turnamen: satu di awal, satu di tengah acara. Daftarnya di drama4.js, dan yang baru muncul tidak langsung terulang
 function dramaTurnamen(T){const S=G.tseen=G.tseen||[],ambil=L=>{L=L.filter(k=>k!==T.d1);return one(L.filter(k=>!S.includes(k)).length?L.filter(k=>!S.includes(k)):L)};
  const a=T.d1?ambil(T_TENGAH):!S.includes('kudahitam')&&Math.random()<(jalan('academy')?.3:.1)?'kudahitam':ambil(T_AWAL);if(!T.d1)T.d1=a;else T.d2=a;
- S.push(a);while(S.length>TSEEN)S.shift();R.drAt=1e9;return dramaPemain(DRAMA.find(d=>d.k===a))}
+ S.push(a);while(S.length>TSEEN)S.shift();R.drAt=R.dr2At=1e9;return dramaPemain(DRAMA.find(d=>d.k===a))}
 function dramaPemain(d=pilihDrama()){if(!d)return false;if(!d.x&&!d.tr)G.dseen.push(d.k);
  ask(isiD(d.t),isiD(d.b),d.o.map(o=>{const c=o.c||0,a=o.a&&ATURAN[o.a];return[isiD(o.l)+((a?` (aturan tetap, ${a.b(G)?rp(a.b(G))+'/bln':'gratis'})`:c?` (${c>0?'+':''}${rp(Math.abs(c))})`:'').replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt')),()=>{const v=isiD(o.p),p=puasG();if(c)money(c);if(o.a){G.atur[o.a]=1;G.kenal[o.a]=1}if(o.e)G.ekor.push({k:o.e,m:G.month+1});if(o.f)o.f();
   GK.forEach((g,i)=>p[g]=lim(p[g]+v[i],3,99));sinkron();G.kenang=G.kenang.filter(x=>x.k!==d.k);G.kenang.push({k:d.k,d:v.map(x=>x*.5),n:2});hud();return isiD(o.h)}]}),d);return true}
@@ -855,9 +858,13 @@ function dramaPemain(d=pilihDrama()){if(!d)return false;if(!d.x&&!d.tr)G.dseen.p
 const hasilPuas=p0=>{const p=puasG(),D=GK.map(g=>Math.round(p[g])-Math.round(p0[g]));return D.some(d=>d)?`<div class="rp hs">${GK.map((g,i)=>`<div>${wajah(p[g],34)}<b class="${D[i]<0?'mn':D[i]>0?'ps':''}">${D[i]>0?'+':''}${D[i]||'0'}</b><small>${GRUP[g].n}</small></div>`).join('')}</div>`:''};
 // ---------- panggung kecil di atas kartu drama
 function kucing(c,x,y,s,t){const u=s/10;c.save();c.translate(x,y);c.fillStyle='#0003';c.beginPath();c.ellipse(0,0,3.4*u,.9*u,0,0,7);c.fill();c.strokeStyle='#ef8a1d';c.lineWidth=1*u;c.lineCap='round';c.beginPath();c.moveTo(-2.4*u,-1*u);c.quadraticCurveTo(-4.8*u,-2*u,-4*u+Math.sin(t*3)*.6*u,-4.4*u);c.stroke();c.fillStyle='#ef8a1d';c.beginPath();c.ellipse(0,-1.9*u,2.6*u,2*u,0,0,7);c.fill();c.beginPath();c.arc(1*u,-4.6*u,1.9*u,0,7);c.moveTo(-.7*u,-5.300*u);c.lineTo(-.5*u,-7.500*u);c.lineTo(.9*u,-6.300*u);c.moveTo(1.300*u,-6.300*u);c.lineTo(2.700*u,-7.400*u);c.lineTo(2.800*u,-5.200*u);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(1.200*u,-4*u,.9*u,.6*u,0,0,7);c.fill();c.fillStyle='#14213d';c.beginPath();c.arc(.4*u,-4.9*u,.28*u,0,7);c.arc(1.900*u,-4.9*u,.28*u,0,7);c.fill();c.restore()}
-function efek(c,k,w,h,t){if(k==='lunas'||k==='balik')pestaR(c,w,h,t,k.toUpperCase());if(k==='hujan'){c.fillStyle='#8fd0f5cc';c.beginPath();c.ellipse(w*.5,h*.9,w*.24,7,0,0,7);c.fill();c.strokeStyle='#2f7fc0';c.lineWidth=2;c.beginPath();for(let i=0;i<34;i++){const x=(i*61.7)%w,y=((i*37+t*170)%(h+20))-12;c.moveTo(x,y);c.lineTo(x-3,y+10)}c.stroke()}
+function efek(c,k,w,h,t){if(k==='lunas'||k==='balik')pestaR(c,w,h,t,k.toUpperCase());if(k==='siram')siramF(c,w,h,t);if(k==='fogging')foggingF(c,w,h,t);if(k==='hujan'){c.fillStyle='#8fd0f5cc';c.beginPath();c.ellipse(w*.5,h*.9,w*.24,7,0,0,7);c.fill();c.strokeStyle='#2f7fc0';c.lineWidth=2;c.beginPath();for(let i=0;i<34;i++){const x=(i*61.7)%w,y=((i*37+t*170)%(h+20))-12;c.moveTo(x,y);c.lineTo(x-3,y+10)}c.stroke()}
  if(k==='silau'){const x=w*.5,y=h*.34,g=c.createRadialGradient(x,y,4,x,y,h*(.8+Math.sin(t*3)*.05));g.addColorStop(0,'#fffef0');g.addColorStop(.3,'#fff3a8dd');g.addColorStop(1,'#fff3a800');c.fillStyle=g;c.fillRect(0,0,w,h)}
  if(k==='asap')for(let i=0;i<7;i++){const f=((t*.35+i/7)%1);c.fillStyle=`rgba(90,96,110,${.5*(1-f)})`;c.beginPath();c.arc(w*.3-26+Math.sin(f*6+i)*7,h*.66-f*h*.55,4+f*12,0,7);c.fill()}}
+// air dari balik pagar: tiga semburan melengkung dan genangan
+function siramF(c,w,h,t){c.fillStyle='#8fd0f5cc';c.beginPath();c.ellipse(w*.3,h*.92,w*.2,6,0,0,7);c.fill();for(let j=0;j<3;j++)for(let i=0;i<15;i++){const f=(t*.9+i/15+j*.021)%1,x=w*.72-f*w*(.36+j*.05),y=h*.52-Math.sin(f*Math.PI*.95)*h*(.2+j*.06)+f*h*.3;c.fillStyle=i%3?'#4aa9e0':'#e8f7ff';c.beginPath();c.arc(x,y,2+f*2.4,0,7);c.fill()}}
+// kabut fogging: tebal dari sisi petugas, makin jauh makin tipis
+function foggingF(c,w,h,t){for(let i=0;i<16;i++){const f=(t*.13+i/16)%1;c.fillStyle=`rgba(255,255,255,${.72*(1-f*.75)})`;c.beginPath();c.arc(w*.42+f*w*.62+Math.sin(i*2.1+t)*6,h*.82-Math.abs(Math.sin(i*1.7))*h*.3,12+f*26,0,7);c.fill()}}
 const FB='600 12px Lexend,system-ui,sans-serif';
 // ukur dua balon; kalau tidak muat sebaris, yang lebih panjang dipecah dulu
 function muatBalon(c,S,w){const L=t=>c.measureText(t).width,B=(t,bagi)=>{let R=[t];if(bagi&&t.includes(' ')){const k=t.split(' ');let m=1e9;for(let i=1;i<k.length;i++){const p=[k.slice(0,i).join(' '),k.slice(i).join(' ')],l=Math.max(L(p[0]),L(p[1]));if(l<m){m=l;R=p}}}return{L:R,w:Math.max(...R.map(L))+16}},muat=(a,b)=>a.w+b.w+18<=w,p=L(S[0])>=L(S[1]);
@@ -1770,7 +1777,7 @@ const STAF=[
  {n:'Mbak Kasir',h:'hijab',hc:'#e06a00',sk:'#dba377',baju:'#14213d',alat:'nota'},
  {n:'Coach',h:'short',hc:'#3b2a1c',sk:'#c98d5e',baju:'#14213d'}];
 const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n);
-const TSEEN=5; // berapa drama turnamen terakhir yang tidak boleh terulang
+const TSEEN=7; // berapa drama turnamen terakhir yang tidak boleh terulang
 const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman','menangwo','molor','pialaburung','kram','drumband'];
 {const awal=DRAMA.length,les=()=>!!jalan('academy'),adaS=()=>!!G.spon,tambahMurid=n=>{if(jalan('academy'))G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
  // ----- karyawan
@@ -1872,6 +1879,146 @@ const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman
   {l:'Boleh main saat jeda saja',p:[3,5,2,3],c:-1,h:'Pergantian court jadi terasa seperti upacara. Mas Udin mengepel sambil langkah tegap.'},
   {l:'Biarkan, suasananya hidup',f:()=>nama(3),p:[1,-9,9,-5],h:'Terdengar sampai tiga RT. Warga keluar rumah karena mengira 17 Agustus.'},
   {l:'Kontrak mereka untuk final',c:-4,p:[4,-2,8,2],h:'Final paling megah sekota. Mayoretnya dapat tepuk tangan lebih panjang dari juaranya.'}]});
+for(const d of DRAMA.slice(awal)){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}}
+</script>
+<script>// drama5.js
+// ---------- drama gelombang ketiga: komunitas, tetangga, dan siluman. Bahannya dari masukan pemilik game dan obrolan padel di Threads
+// tg: urusan tetangga (lebih sering di permukiman), v:2 = gelombang baru, didahulukan pilihDrama. Cerita bersambung lewat e (muncul bulan berikutnya)
+STAF.push(
+ {n:'Bu Tetangga',h:'hijab',hc:'#7a35b5',sk:'#c98d5e',baju:'#e06a00',alat:'ember'},{n:'Bu Tetangga Main',h:'hijab',hc:'#7a35b5',sk:'#c98d5e',baju:'#2fbf78'},
+ {n:'Pak Tetangga',h:'peci',hc:'#14213d',sk:'#b97a4b',baju:'#f3ead2',alat:'toa'},{n:'Petugas Fogging',h:'cap',hc:'#e06a00',sk:'#cf9768',baju:'#e06a00',kaca:1,alat:'fogging'},
+ {n:'Si Siluman',h:'cap',hc:'#2b2f3a',sk:'#c98d5e',baju:'#2b2f3a',kaca:1},{n:'Siluman Berkumis',h:'cap',hc:'#2b2f3a',sk:'#c98d5e',baju:'#e06a00',kaca:1,kumis:1});
+T_AWAL.push('joki','eonikahan');T_TENGAH.push('hilangfoto','kenalampu');
+{const awal=DRAMA.length,dekat=()=>G.loc!=='strategis',anggota=n=>{G.member=Math.max(0,G.member+n)};DRAMA.push(
+ // ----- komunitas
+ {k:'ancampindah',v:2,n:'ancaman komunitas pindah',t:'"Diskon, atau kami pindah"',w:['Founder Startup','Geng Arisan'],s:['Sebelah lebih murah','Kami 40 orang, lho'],b:'Ketua komunitas datang membawa proposal tiga halaman. Isinya satu kalimat: minta diskon 40%, atau semua anggota pindah ke court sebelah.',km:['Komunitas saya betah. Sekarang ributnya soal klasemen, bukan soal harga.','Komunitas saya diancam balik. Kami jadi bingung siapa yang butuh siapa.'],o:[
+  {l:'Kasih diskon 40%',c:-8,p:[1,-3,8,-3],e:'mintajuga',h:'Mereka bersorak. Sepuluh menit kemudian tangkapan layarnya sampai ke lima komunitas lain.'},
+  {l:'Buatkan liga khusus komunitas',c:-4,p:[2,7,4,-2],h:'Mereka sibuk menyusun nama tim. Soal diskon lupa dibahas, soal siapa kaptennya malah ribut.'},
+  {l:'Antar sampai parkiran',f:()=>anggota(-6),p:[0,3,-7,2],e:'balikkanan',h:'Kamu melambaikan tangan. Mereka sempat menunggu dipanggil lagi, kira-kira 20 menit.'}]},
+ {k:'mintajuga',x:1,n:'semua minta diskon',t:'Lima komunitas minta diskon yang sama',w:['Tim HRD','Anak Kos'],s:['Kami juga 40 orang','Kami 3, tapi loyal'],b:'Diskon kemarin bocor ke mana-mana. Yang antre paling belakang komunitas beranggotakan tiga orang, dan satu di antaranya masih ragu.',km:['Main delapan kali gratis satu. Kaki saya yang tidak gratis.','Harga di sini tergantung siapa yang paling pandai mengancam.'],o:[
+  {l:'Samakan semuanya',c:-14,p:[3,-1,9,3],h:'Semua senang. Pemasukanmu ikut diskon 40%.'},
+  {l:'Ganti jadi hadiah main rutin',c:-5,p:[4,4,1,1],h:'Main delapan kali, gratis satu. Sekarang yang mereka ributkan siapa yang paling rajin.'},
+  {l:'"Itu promo khusus kemarin"',p:[-3,-1,-8,-4],h:'Kata "kemarin" kamu cetak tebal. Tetap tidak ada yang percaya.'}]},
+ {k:'balikkanan',x:1,n:'komunitas yang balik lagi',t:'Komunitas yang pindah balik lagi',w:['Founder Startup','Geng Arisan'],s:['Kami rindu, Bang','Sebelah bocor'],b:'Di sebelah memang murah, tapi lampunya mati jam 9 dan tidak ada yang mereka kenal. Proposalnya sekarang satu halaman, judulnya "Mohon Maaf".',km:['Sudah coba sebelah. Murah, tapi sepi rasanya.','Balik ke sini disuruh antre paling belakang. Adil sih, tapi perih.'],o:[
+  {l:'Sambut, masukkan ke program',c:-3,f:()=>anggota(12),p:[2,3,6,0],h:'Mereka langsung punya jadwal tetap. Ketuanya minta proposal yang lama dibakar.'},
+  {l:'Terima, tapi harga normal',f:()=>anggota(7),p:[1,4,-2,3],h:'Mereka bayar penuh tanpa menawar. Sebelah mengirim karangan bunga, untuk dirinya sendiri.'},
+  {l:'Antre dari belakang, plus biaya daftar',c:4,p:[-2,5,-7,1],h:'Mereka antre dengan tertib. Ketuanya membawa kursi lipat dan rasa malu.'}]},
+ {k:'jualtrial',v:2,n:'slot gratis yang dijual',t:'Slot gratismu dijual lagi',w:['Anak SCBD','Mbak Kasir'],s:['Ini biaya admin, Kak','Kan gratis, Kak?'],b:'Kamu kasih satu court gratis buat komunitas. Di grup mereka, sesi yang sama dijual Rp150 ribu per orang, sudah termasuk "senyum pengelola".',km:['Coba gratis, ternyata beneran gratis.','Bayar Rp150 ribu buat sesi gratis. Saya butuh waktu sendiri.'],o:[
+  {l:'Batalkan, coret dari daftar',p:[2,5,-6,2],h:'Mereka protes soal "matinya semangat komunitas". Semangatnya ternyata punya nomor rekening.'},
+  {l:'Resmikan, bagi hasil',c:5,p:[-4,-3,3,-2],h:'Kamu dapat bagian. "Senyum pengelola" sekarang jadi kewajiban tertulis.'},
+  {l:'Buka sendiri, khusus pemula',c:-2,f:()=>anggota(4),p:[8,-1,3,1],h:'Enam belas orang baru datang. Dua hari kemudian mereka tanya jadwal berikutnya, langsung ke kamu.'}]},
+ {k:'batalh1',v:2,n:'batal sehari sebelumnya',t:'Tiga court dibatalkan H-1',w:['Geng Arisan','Mbak Kasir'],s:['Pesertanya cuma 4','Tiga court, Kak...'],b:'Komunitas memesan tiga court untuk 24 orang. Yang daftar empat, dan satu masih "lihat cuaca". Mereka minta uang kembali penuh, plus pengertian.',km:['Dapat slot mendadak karena ada yang batal. Rezeki anak rebahan.','Batal sehari sebelumnya, uangnya hangus. Pengertiannya mana?'],o:[
+  {l:'Kembalikan penuh',c:-7,p:[2,-1,7,1],h:'Mereka terharu, lalu memesan empat court untuk bulan depan. Yang daftar baru dua.'},
+  {l:'Ubah jadi mabar umum',c:-1,p:[6,2,3,0],h:'Slotnya kamu buka di grup sendiri. Jam 9 malam penuh, termasuk oleh ketua komunitas yang membatalkan.'},
+  {l:'Uang muka hangus, sesuai aturan',c:4,p:[-1,4,-8,2],h:'Aturannya dibaca untuk pertama kali. Ternyata selama ini ada di bawah gambar es teh.'}]},
+ {k:'hostmain',v:2,n:'host yang main terus',t:'Host main terus, peserta jadi penonton',w:['Anak SCBD','Anak Kos'],s:['Satu lagi, tanggung','Bayar buat nonton?'],b:'Dua court, enam belas orang, dan host yang belum pernah duduk sejak jam 7. Satu peserta sudah hafal kerutan dahi semua orang yang main.',km:['Giliran mainnya jelas. Duduknya juga ada gilirannya.','Dua jam di sini, saya main 14 menit. Sisanya jadi suporter.'],o:[
+  {l:'Tampilkan giliran di layar kasir',c:-2,p:[5,3,3,3],h:'Nama host muncul paling bawah. Dia menatap layar seperti menatap hasil ujian.'},
+  {l:'Batasi 7 orang per court',p:[6,4,-6,2],h:'Semua kebagian main. Host-nya menghitung ulang untungnya, lalu ikut duduk.'},
+  {l:'Jual kursi penonton VIP',c:3,p:[-6,-4,3,-4],h:'Dapat bantal dan kipas. Ada yang bertanya apakah paket ini boleh dipesan tanpa main sama sekali.'}]},
+ {k:'daftarhitam',v:2,n:'daftar hitam para host',t:'Bocor: daftar pemain bermasalah',w:['Tim HRD','Bapak Kompetitif'],s:['Baris 14, Pak','Kok saya "cerewet"?'],b:'Para host ternyata punya spreadsheet berisi 52 nama, lengkap dengan kolom "alasan". Ada "hilang pas bayar", ada "tidak bisa kalah", ada juga "terlalu wangi".',km:['Aturannya sekarang tertulis. Nama saya tidak.','Saya di baris 27. Alasannya cuma titik tiga.'],o:[
+  {l:'Hapus, ganti aturan tertulis',c:-1,p:[4,-1,2,5],h:'Aturannya lima baris. Yang paling banyak ditanya: definisi "terlalu wangi".'},
+  {l:'Undang semua yang ada di daftar',c:-3,p:[1,3,8,-2],h:'Acaranya bernama "Baris 1 sampai 52". Paling meriah bulan ini, dan juaranya yang terlalu wangi.'},
+  {l:'Baca dulu diam-diam',p:[-3,2,-5,-4],h:'Kamu ada di baris 3. Alasannya: "suka baca spreadsheet orang".'}]},
+ {k:'pickle',v:2,n:'tamu pickleball',t:'Komunitas pickleball mau sewa court',w:['Geng Arisan','Mantan Tenis'],s:['Netnya bisa turun?','Itu raket apa talenan?'],b:'Bolanya bolong-bolong, bunyinya dua kali lebih nyaring, orangnya tiga kali lebih ramah. Pemain padel menonton dari jauh dan merasa terancam.',km:['Main lawan anak pickleball. Kalah, tapi diajak makan.','Bunyinya nyaring sekali. Padahal saya yang biasanya berisik.'],o:[
+  {l:'Kasih jam siang yang kosong',c:7,f:()=>warga(8),p:[2,-5,5,-2],h:'Siangmu terisi. Dua pemain padel ketahuan mengintip sambil mencatat aturan mainnya.'},
+  {l:'Adakan padel lawan pickleball',c:-3,f:()=>nama(4),p:[4,3,9,0],h:'Skornya imbang, karena tidak ada yang tahu cara menghitungnya.'},
+  {l:'Tolak, demi kesetiaan',p:[-1,5,-5,1],h:'Pemain padel terharu. Besoknya dua orang di antaranya main pickleball di tempat lain.'}]},
+ // ----- tetangga
+ {k:'siramair',v:2,tg:1,fx:'siram',when:dekat,n:'siraman tetangga',t:'Tetangga menyiram air ke court',w:['Anak SCBD','Bu Tetangga'],s:['Ini jersey mahal!','Sekalian mandi!'],b:'Jam 9 malam, skor 5-5. Dari balik pagar meluncur air, akurat ke garis servis. Katanya sedang menyiram tanaman. Di arah itu tidak ada tanaman.',km:['Tetangganya sekarang melambai. Dulu dia melempar air.','Datang kering, pulang basah. Bukan karena keringat.'],o:[
+  {l:'Datangi, bawa martabak',c:-2,f:()=>warga(-15),p:[3,-2,3,2],e:'tetanggamain',h:'Satu loyang habis bertiga. Embernya ditaruh, lalu dia bertanya raket pemula harganya berapa.'},
+  {l:'Bulan depan tutup jam 8 malam',f:()=>{G.early=Math.max(G.early,1);warga(-30)},p:[0,-6,-2,-8],h:'Warga tepuk tangan dari balkon. Pemain malam pindah ke jam makan siang, sebagian pindah ke court lain.'},
+  {l:'Lanjut main, anggap court basah',f:()=>warga(15),p:[-5,4,-4,-6],e:'fogging',h:'Bolanya jadi berat, emosinya ikut berat. Bu Tetangga terlihat menelepon seseorang.'},
+  {l:'Sewakan jas hujan',c:2,f:()=>warga(8),p:[-6,-3,7,-7],h:'Laku 11. Selebgram menamainya "rain padel". Minggu depan ada yang booking khusus minta disiram.'}]},
+ {k:'tetanggamain',x:1,n:'tetangga yang ikut main',t:'Yang dulu menyiram, sekarang ikut main',w:['Bapak Kompetitif','Bu Tetangga Main'],s:['Ibu yang dulu nyiram?','VAMOOOS!'],b:'Dulu dia menyiram karena berisik. Sekarang dia main seminggu tiga kali, dan teriakannya terdengar sampai rumahnya sendiri. Suaminya menutup jendela.',km:['Partner saya Bu Tetangga. Smash-nya masih ada dendamnya.','Bu Tetangga disuruh pelan. Besoknya jersey saya basah.'],o:[
+  {l:'Angkat jadi duta warga',c:-2,f:()=>warga(-20),p:[4,1,7,-2],h:'Semua keluhan sekarang lewat dia dulu. Sejak itu tidak ada yang berani mengeluh.'},
+  {l:'Bikin arisan padel satu RT',c:-4,f:()=>{anggota(8);warga(-15)},p:[6,-3,8,0],h:'Delapan ibu mendaftar. Yang menang arisan pilih court, yang kalah cuci jersey.'},
+  {l:'Minta dia pelankan suara',f:()=>warga(10),p:[1,2,-6,3],h:'Dia diam. Lalu pelan-pelan mengisi ember.'}]},
+ {k:'fogging',v:2,tg:1,fx:'fogging',when:dekat,n:'fogging mendadak',t:'Ada fogging di tengah set kedua',w:['Petugas Fogging','Bapak Kompetitif'],s:['Demi kesehatan, Pak','Tadi skornya berapa?'],b:'Court mendadak putih. Kata petugas ada laporan jentik nyamuk, tepat di court 2, tepat di jam ramai. Pelapornya menonton dari balkon sambil makan kuaci.',km:['Evakuasinya rapi. Nyamuknya juga antre.','Saya servis ke arah suara. Kena petugas.'],o:[
+  {l:'Evakuasi, uang kembali',c:-6,p:[5,1,3,5],h:'Semua selamat. Nyamuknya juga, mereka pindah ke lapangan sebelah.'},
+  {l:'Temui pelapornya, cari jalan tengah',c:-3,f:()=>warga(-20),p:[1,-3,3,2],h:'Ternyata dia cuma mau tidur jam 9. Kalian sepakat: teriakannya dikurangi, kuacinya kamu yang tanggung.'},
+  {l:'Lanjut, bola dicari pakai telinga',f:()=>warga(8),p:[-8,3,-3,-9],h:'Dua tim bertanding 20 menit. Setelah kabutnya hilang, ternyata mereka di court yang berbeda.'},
+  {l:'Jual foto "di atas awan"',c:3,p:[-5,-6,8,-5],h:'Hasilnya seperti video klip tahun 90-an. Semua batuk, semua puas.'}]},
+ {k:'karaoke',v:2,tg:1,when:dekat,n:'karaoke balasan tetangga',t:'Tetangga membalas pakai karaoke',w:['Tim HRD','Pak Tetangga'],s:['Nadanya ke mana?','Satu lagu lagi!'],b:'Speaker-nya menghadap court. Tiap ada yang mau servis, dia masuk reff. Sudah 14 lagu, semuanya tentang ditinggal pergi.',km:['Jam 8 semua tenang. Saya bisa dengar bola, bukan mantan.','Kalah 6-2 diiringi lagu patah hati. Lengkap.'],o:[
+  {l:'Sepakati jam tenang bersama',f:()=>warga(-15),p:[2,-4,-3,2],h:'Di atas jam 8 tidak ada teriakan dan tidak ada reff. Dia patuh, kecuali malam Minggu.'},
+  {l:'Undang nyanyi di acara court',c:-3,f:()=>{warga(-20);nama(3)},p:[3,-6,9,-2],h:'Suaranya fals, penontonnya penuh. Sekarang dia minta jadwal tetap dan air hangat.'},
+  {l:'Balas pakai speaker lebih besar',c:-4,f:()=>{warga(18);nama(2)},p:[-5,-4,4,-9],h:'Perang dua speaker sampai jam 10. Pemenangnya tukang jual penutup telinga.'}]},
+ {k:'gerbang',v:2,tg:1,when:()=>dekat()&&!G.parkir,n:'gerbang tetangga tertutup mobil',t:'Mobil pemain menutup gerbang tetangga',w:['Founder Startup','Pak Tetangga'],s:['Satu game lagi, Pak','Saya mau kerja!'],b:'SUV hitam parkir melintang di depan gerbang orang. Pemiliknya di court 3, "tanggung, satu game lagi". Itu 50 menit yang lalu.',km:['Parkirnya rapi. Tetangganya bahkan senyum.','Dipanggil lewat speaker pas match point. Satu gedung tahu pelat mobil saya.'],o:[
+  {l:'Panggil lewat pengeras suara',f:()=>warga(-5),p:[2,-5,-2,3],h:'"Pemilik SUV hitam, istri Anda juga menunggu." Dia lari. Istrinya memang tidak tahu dia main.'},
+  {l:'Sewa penjaga parkir',c:-4,f:()=>warga(-10),p:[2,2,2,6],h:'Mobil jadi rapi. Gerbang tetangga sekarang lebih lancar dari pintumu.'},
+  {l:'Antar tetangga pakai mobilmu',c:-1,f:()=>warga(-16),p:[0,1,3,-2],h:'Dia sampai kantor tepat waktu, dan sempat curhat soal bunyi bola sepanjang jalan.'}]},
+ // ----- pemain
+ {k:'ngambek',v:2,n:'pemain yang tidak diajak',t:'Keluar grup, masuk lagi, keluar lagi',w:['Anak Kos','Anak SCBD'],s:['Aku nggak diajak, ya','Eh, kirain sibuk'],b:'Dia melihat story tiga temannya main tanpa dia. Alasannya "slotnya pas berempat". Padahal di foto ada lima orang, dan yang satu cuma memegang minuman.',km:['Dulu tidak pernah diajak. Sekarang saya yang bilang "slot penuh".','Teman saya main tanpa saya. Saya tahu dari story, bukan dari teman saya.'],o:[
+  {l:()=>jalan('academy')?'Ajak ikut kelas academy':'Ajak ke sesi pemula',c:-2,p:[9,-1,4,1],h:'Enam minggu kemudian temannya yang minta diajak. Dia membalas, "Slotnya pas berempat."'},
+  {l:()=>G.papan?'Carikan lawan selevel di Trekkr':'Carikan lawan selevel',p:()=>G.papan?[7,3,-2,1]:[4,1,-3,0],h:()=>G.papan?'Ketemu tiga orang dengan peringkat mirip. Nama grup barunya "Yang Kemarin Nggak Diajak".':'Levelnya kamu tebak-tebak. Lumayan, dari empat orang yang cocok tiga.'},
+  {l:'Suruh temannya mengajak dia',p:[3,-6,5,0],h:'Dia diajak. Semua main sambil tersenyum sopan, dan tidak ada yang berani smash.'},
+  {l:'Itu bukan urusan pengelola',p:[-9,4,-5,1],h:'Dia pamit di grup dengan puisi empat bait. Yang memberi jempol 30 orang.'}]},
+ {k:'duamuka',v:2,n:'pemain jago pilih-pilih partner',t:'Mabar pilih yang jago, lomba pilih pemula',w:['Mantan Tenis','Geng Arisan'],s:['Kamu beginner, kan?','Kok tahu namaku?'],b:'Di mabar dia menolak main dengan yang di bawah levelnya. Begitu pendaftaran turnamen dibuka, dia mendadak ramah ke semua pemula. Kalau levelnya dirata-rata, mereka lolos kelas Beginner.',km:['Levelnya dicek. Yang ramah mendadak jadi ramah permanen.','Diajak lomba sama yang jago. Saya kira karena kepribadian.'],o:[
+  {l:()=>G.papan?'Cek level keduanya di Trekkr':'Kelasnya ikut pemain terkuat',p:()=>G.papan?[6,4,-3,3]:[4,-3,-2,2],h:()=>G.papan?'Peringkatnya kelihatan, kelasnya naik satu. Ramahnya ke pemula selesai hari itu juga.':'Dia protes, katanya level itu cuma perasaan orang. Ternyata perasaan orang kompak.'},
+  {l:'Mabar juga wajib bareng pemula',p:[8,-6,3,0],h:'Kalau mau lomba bareng, mabarnya juga bareng. Dia mengangguk sambil melirik pintu keluar.'},
+  {l:'Biarkan, itu namanya strategi',p:[-7,5,-3,-1],h:'Mereka juara. Pasangannya menyentuh bola dua kali, sekali di antaranya waktu salaman.'}]},
+ {k:'lemes',v:2,n:'dikira sengaja mengalah',t:'"JANGAN LEMES, YANG SERIUS!"',w:['Selebgram','Anak SCBD'],s:['Jangan ngalah dong!','Ini sudah maksimal'],b:'Dia merasa lawannya sengaja pelan karena dia perempuan. Lawannya bersumpah itu pukulan terbaiknya. Satu court hening, tidak tahu mana yang lebih menyakitkan.',km:['Akhirnya ada yang smash saya beneran. Terima kasih.','Dikira mengalah. Padahal itu puncak karier saya.'],o:[
+  {l:()=>G.papan?'Tunjukkan peringkat keduanya':'Main ulang, skor dihitung',p:()=>G.papan?[2,6,-2,3]:[1,4,-3,1],h:()=>G.papan?'Peringkatnya dua tingkat di atas lawannya. Permintaan maaf datang dari arah yang tidak disangka.':'Dia menang 6-1. Lawannya lega, akhirnya terbukti jujur.'},
+  {l:'Kasih lawan yang lebih kencang',p:[-3,5,5,-1],h:'Smash pertama lewat di samping telinganya. "NAH, GITU!" Satu gedung ikut tepuk tangan.'},
+  {l:'Kelas khusus: pukulan bertenaga',c:-3,p:[6,3,2,2],h:'Yang mendaftar lawannya. Dia duduk paling depan dan mencatat.'}]},
+ {k:'smashsaja',v:2,n:'minta di-smash',t:'"Smash aja, Mas. Saya mau belajar"',w:['Geng Arisan','Bapak Kompetitif'],s:['Yang kencang, ya!','Nggak tega, Bu'],b:'Di undangannya tertulis "sesi kencang". Tapi semua orang mendadak main seperti mengoper bayi. Dia sudah minta di-smash sebelas kali.',km:['Kemarin saya balikin smash. Suami saya belum tahu.','Minta smash, dikasih senyum. Saya bayar buat bola, bukan basa-basi.'],o:[
+  {l:'Buka kelas "Balikin Smash"',c:-3,p:[6,3,6,0],h:'Penuh. Di minggu ketiga dia yang smash, dan yang minta ampun Bapak Kompetitif.'},
+  {l:'Sewa mesin pelempar bola',c:-6,p:[5,8,2,3],h:'Mesinnya tidak punya rasa sungkan. Dari 40 bola, yang balik 31.'},
+  {l:'Mas Udin yang smash',p:[3,-4,7,-2],h:'Mas Udin smash pakai gagang sapu. Bolanya masuk, etikanya dipertanyakan.'}]},
+ {k:'tos',v:2,n:'kalah tidak mau tos',t:'Kalah, lalu menolak tos',w:['Bapak Kompetitif','Anak Kos'],s:['Saya buru-buru','Tanganku masih di sini'],b:'Skor akhir 6-4. Tangan lawannya sudah 40 detik menggantung di atas net. Dia pura-pura mengikat tali sepatu. Sepatunya pakai perekat.',km:['Kalah di sini dapat bel. Saya jadi ketagihan kalah.','Tangan saya ditolak. Sampai rumah masih terasa dingin.'],o:[
+  {l:'Pasang bel "good game"',c:-1,p:[4,1,5,1],h:'Yang kalah boleh pencet bel. Sekarang ada yang sengaja kalah demi belnya.'},
+  {l:'Tanding ulang minggu depan',p:[0,7,-1,-2],h:'Dia menang tanding ulang. Tos-nya terdengar sampai kasir.'},
+  {l:'Wajib foto berdua sebelum pulang',p:[2,-4,6,2],h:'Senyumnya setengah. Fotonya dipakai lawannya jadi foto profil.'}]},
+ {k:'debatlevel',v:2,n:'debat level pemain',t:'Tiga jam debat level, belum main',w:['Founder Startup','Bapak Kompetitif'],s:['Saya upper beginner','Itu lower bronze!'],b:'Sejauh ini mereka baru sepakat satu hal: upper beginner dan lower bronze itu beda tipis, dan bedanya tergantung siapa yang sedang bicara.',km:['Level saya ada angkanya. Debat keluarga selesai.','Datang mau main, malah ikut seminar level.'],o:[
+  {l:()=>G.papan?'Buka peringkat Trekkr, selesai':'Kamu yang menentukan levelnya',p:()=>G.papan?[3,7,-3,3]:[2,-6,3,1],h:()=>G.papan?'Angkanya keluar dalam empat detik. Dua-duanya di bawah yang mereka akui.':'Kamu bilang dua-duanya sama. Untuk pertama kalinya mereka kompak, melawan kamu.'},
+  {l:'Suruh main satu set dulu',p:[-3,8,-4,-1],h:'Skornya 7-6. Debatnya lanjut, kali ini soal tie-break.'},
+  {l:'Sewakan ruang rapat',c:3,p:[-3,-5,4,-6],h:'Rapatnya menghasilkan notulen, tiga subkomite, dan nol pertandingan.'}]},
+ {k:'pinjamraket',v:2,n:'raket pinjaman',t:'"Raket siapa nih? Pinjam, ya"',w:['Anak Kos','Founder Startup'],s:['Cuma dua game','Itu raket saya!'],b:'Host datang tanpa raket. Tiap jeda dia ambil raket yang tergantung, dipakai dua game, lalu digantung di tempat lain. Sekarang tujuh orang memegang raket yang bukan miliknya.',km:['Raket saya ada nomornya. Rasanya seperti punya anak sekolah.','Pulang bawa raket orang. Lebih bagus dari punya saya, jadi saya diam.'],o:[
+  {l:'Sediakan rak bernomor',c:-2,p:[3,3,1,5],h:'Tertib. Nomor 13 kosong terus, tidak ada yang mau.'},
+  {l:'Tagih sewa raket ke host',c:2,p:[-1,4,-5,2],h:'Dia membayar. Sejam kemudian raket sewaannya dipinjam orang.'},
+  {l:'Biarkan, nanti juga ketemu',p:[-4,-6,4,-5],h:'Ketemu hari Kamis. Di kota lain.'}]},
+ {k:'patungan',v:2,n:'patungan yang belum dibayar',t:'Main enam kali, transfer nol',w:['Anak Kos','Bapak Kompetitif'],s:['Transfer ke mana ya?','Sudah saya pin, Dik'],b:'Nomor rekeningnya disematkan di grup, ditulis di papan, bahkan dijadikan nama grup. Dia tetap bertanya, "Transfer ke mana ya, Kak?"',km:['Bayar dulu baru main. Persahabatan kami selamat.','Nama saya disebut di speaker karena Rp75 ribu. Se-gedung.'],o:[
+  {l:'Bayar dulu, baru boleh main',p:[1,5,-4,4],h:'Dia transfer dalam 40 detik. Berita acaranya: "maaf, baru buka HP".'},
+  {l:'Kamu talangi, dia bantu acara',c:-1,p:[4,-1,6,-1],h:'Dia jadi panitia paling rajin. Spanduknya dia pasang sendiri, terbalik.'},
+  {l:'Umumkan lewat speaker',c:1,p:[-6,2,3,-3],h:'Lunas. Tiga orang lain yang tidak disebut namanya ikut transfer karena takut.'}]},
+ {k:'dengkul',v:2,n:'dengkul kena raket sendiri',t:'Kena pukul raket. Raketnya sendiri',w:['Founder Startup','Mbak Kasir'],s:['Saya mau lapor','Pelakunya Bapak'],b:'Dia mengayun sekuat tenaga. Bolanya lewat, dengkulnya tidak. Sekarang dia minta formulir kecelakaan, dan bingung mengisi kolom "pihak yang bersalah".',km:['Dengkul saya dikasih es, teh, dan simpati. Pelakunya saya maafkan.','Insiden dengkul saya jadi papan pengumuman.'],o:[
+  {l:'Es batu dan teh manis',c:-1,p:[3,0,4,3],h:'Esnya untuk dengkul, tehnya untuk diminum. Dia sempat tertukar.'},
+  {l:'Ajari ayunan yang benar',p:[7,2,-2,-1],h:'Ayunannya sekarang rapi. Dengkulnya tetap mundur sendiri tiap melihat raket.'},
+  {l:'Pasang papan "hari tanpa cedera"',p:[-4,1,7,-5],h:'Angkanya kembali ke nol. Penonton berdiri memberi tepuk tangan, dia membalas dengan satu kaki.'}]},
+ {k:'jamempat',v:2,n:'booking jam 4 subuh',t:'Booking jam 4 subuh',w:['Founder Startup','Mas Udin'],s:['Biar produktif, Bang','Saya belum tidur'],b:'Empat orang memesan jam 4 sampai jam 6, supaya "menang sebelum dunia bangun". Dunia yang dimaksud adalah Mas Udin.',km:['Main jam 4, sampai kantor jam 7, tidur di rapat jam 9.','Minta jam 4 ditolak. Ternyata itu bentuk kasih sayang.'],o:[
+  {l:'Buka, Mas Udin dibayar lembur',c:-2,f:()=>warga(6),p:[1,4,0,7],h:'Mereka main serius. Mas Udin jadi wasit sambil merem, dan keputusannya tidak pernah salah.'},
+  {l:'Kasih kunci, buka sendiri',c:3,f:()=>warga(12),p:[-3,3,1,3],h:'Jam 4.10 alarmnya berbunyi. Satu RT bangun lebih dulu dari mereka.'},
+  {l:'Tolak, paling pagi jam 6',f:()=>warga(-5),p:[2,-2,0,-4],h:'Mereka setuju, lalu menunggu di depan gerbang dari jam 4.'}]},
+ {k:'blinddate',v:2,n:'acara blind date',t:'Padel blind date, cowoknya tidak ada',w:['Selebgram','Mbak Kasir'],s:['Pesertanya 12 cewek','Mas Udin sudah mandi'],b:'Tiket perempuan habis dalam sehari, sampai ada daftar tunggu. Tiket laki-laki laku satu, dan itu pun salah beli.',km:['Tidak dapat jodoh, dapat partner main. Lebih awet.','Blind date-nya beneran. Lawan bicara saya tidak kelihatan.'],o:[
+  {l:'Diskon tiket cowok',c:-3,p:[3,-1,8,1],h:'Datang 12 orang. Sebelas langsung bertanya, "Ini skornya dihitung, kan?"'},
+  {l:'Ubah jadi ladies night',c:2,p:[5,-4,6,-3],h:'Lebih ramai dari rencana awal. Tidak ada yang mencari jodoh, semua mencari sesi berikutnya.'},
+  {l:'Kerahkan pegawai pria',p:[-2,-2,7,-5],h:'Mas Udin dapat tiga nomor telepon. Semuanya menanyakan jadwal court.'}]},
+ {k:'bintanglima',v:2,n:'ulasan bintang lima',t:'Bintang 5 semua, penulisnya sama',w:['Mbak Kasir','Tim HRD'],s:['Saya cuma bantu, Bos','Budi, Budi2, BudiAsli'],b:'Ulasan jujur tenggelam oleh 31 bintang lima dengan kalimat yang sama: "Tempat bagus parkir luas hati senang." Penulisnya Budi, Budi2, dan BudiAsli.',km:['Ulasan saya dibalas pemiliknya langsung. Bintangnya saya naikkan satu.','Datang karena ulasan "parkir luas". Saya parkir di kelurahan.'],o:[
+  {l:'Hapus, lalu minta maaf',f:()=>nama(-3),p:[2,4,-2,5],h:'Rating turun, kepercayaan naik. BudiAsli pamit dengan berat hati.'},
+  {l:'Balas ulasan jelek satu per satu',c:-2,p:[4,2,3,3],h:'Seorang pengulas kaget sampai menaikkan bintangnya, dari satu jadi dua. Itu kemajuan.'},
+  {l:'Biarkan, angkanya cantik',f:()=>nama(4),p:[-4,-5,2,-6],h:'Pengunjung baru berdatangan. Semuanya mencari parkiran luas yang tidak ada itu.'}]},
+ // ----- turnamen
+ {k:'joki',tr:1,n:'joki turnamen',t:'Peserta nomor 7 ternyata joki',w:['Si Siluman','Anak Kos'],s:['Saya sepupunya','Sepupu dari mana?'],b:'Yang daftar pegawai bank, yang main pria bertopi yang servisnya berbunyi. Dia bahkan punya daftar tarif: semifinal Rp500 ribu, juara bagi dua, menangis haru tambah Rp100 ribu.',km:['Jokinya ketahuan. Akhirnya kalah lawan orang yang benar.','Saya kalah lawan orang yang namanya bukan dia.'],o:[
+  {l:()=>G.papan?'Cocokkan dengan akun Trekkr':'Cocokkan KTP di meja panitia',c:-1,p:()=>G.papan?[5,7,-2,4]:[3,5,-2,-2],h:()=>G.papan?'Riwayat match-nya kosong, padahal pukulannya penuh. Dia pamit lewat pintu belakang.':'Foto di KTP-nya berkumis dan 20 kilo lebih berat. Katanya "itu sebelum padel".'},
+  {l:'Coret timnya saat itu juga',p:[2,8,-5,1],h:'Lawannya bersorak. Pegawai bank yang asli akhirnya datang, membawa popcorn.'},
+  {l:'Rekrut jadi pelatih tamu',c:-3,p:[7,-3,4,2],h:'Murid pertamanya orang yang dia jokiin. Tarif menangis harunya dihapus.'},
+  {l:'Biarkan, mainnya indah',p:[-6,-9,5,-3],e:'silumanbalik',h:'Dia lolos di tiga kelas sekaligus, dengan tiga nama. Di final dia nyaris melawan dirinya sendiri.'}]},
+ {k:'hilangfoto',tr:1,n:'juara yang hilang saat foto',t:'Menang telak, hilang pas sesi foto',w:['Si Siluman','Selebgram'],s:['Saya ke toilet dulu','Toiletnya di sana, Mas'],b:'Begitu fotografer datang, dia lenyap. Di foto juara grup cuma ada partnernya dan satu topi yang masih berputar. Alasannya, "kurang nyaman tampil di sosmed".',km:['Semua juara difoto. Yang malu ternyata ada alasannya.','Lawan saya menghilang sebelum difoto. Saya kalah dari angin.'],o:[
+  {l:'Foto dulu, hadiah kemudian',p:[3,7,-3,2],h:'Dia berfoto sambil menutup muka pakai raket. Kolom komentar mengenalinya dari betis.'},
+  {l:'Pasang siluetnya di poster',c:-1,f:()=>nama(3),p:[2,-3,8,0],h:'"DICARI: JUARA KITA." Tiga panitia turnamen lain menelepon. Mereka punya siluet yang sama.'},
+  {l:()=>G.papan?'Cek riwayat match-nya di Trekkr':'Tanya panitia turnamen lain',c:-1,p:()=>G.papan?[6,7,-4,4]:[4,4,-4,2],h:()=>G.papan?'Levelnya dua kelas di atas. Dia turun podium lewat belakang, topinya ditinggal.':'Ternyata dia juara Beginner di empat kota. Kariernya panjang untuk ukuran pemula.'},
+  {l:'Kirim hadiahnya lewat ojek',p:[-4,-8,2,1],e:'silumanbalik',h:'Alamat penerimanya: "depan minimarket, yang pakai topi".'}]},
+ {k:'silumanbalik',x:1,n:'siluman daftar lagi',t:'Siluman daftar lagi, sekarang berkumis',w:['Siluman Berkumis','Mbak Kasir'],s:['Saya orang baru','Topinya sama, Mas'],b:'Nama baru, klub baru, topi yang sama. Di kolom pengalaman dia menulis "belum pernah main, tapi sering lihat".',km:['Silumannya sekarang resmi. Kalah pun ada tiketnya.','Dia datang lagi pakai kumis. Kumisnya lepas pas smash.'],o:[
+  {l:()=>G.papan?'Cocokkan dengan peringkat Trekkr':'Foto semua pendaftar',c:-2,p:()=>G.papan?[5,8,-2,3]:[4,5,-3,1],h:()=>G.papan?'Gaya mainnya cocok dengan pemain papan atas. Kumisnya menyerah lebih dulu.':'Di foto ketiga kumisnya miring. Di foto keempat kumisnya pindah ke dahi.'},
+  {l:'Jadikan pemain pameran',c:-4,f:()=>nama(6),p:[3,4,7,0],h:'Di poster tertulis "Si Siluman". Penontonnya penuh. Akhirnya dia mau difoto, asal dari belakang.'},
+  {l:'Kumisnya bagus, loloskan',p:[-6,-7,4,-2],h:'Dia menang lagi. Kumisnya dapat penghargaan pendatang baru terbaik.'}]},
+ {k:'eonikahan',tr:1,n:'panitia dari EO nikahan',t:'Panitianya biasa mengurus nikahan',w:['Selebgram','Mantan Tenis'],s:['Kedua mempelai, silakan','Kami finalis, Kak'],b:'Dekorasinya cantik. Ada buku tamu, prasmanan, dan pagar ayu. Yang tidak ada cuma bola. Wasitnya diminta masuk pelan-pelan diiringi gending.',km:['Turnamennya rapi. Prasmanannya juga tidak dihapus, terima kasih.','Match point saya dihentikan karena waktunya sungkeman.'],o:[
+  {l:'Dampingi pakai panitia sendiri',c:-5,p:[4,6,1,4],h:'Jadwalnya jalan. Pagar ayunya dialihkan jadi pemungut bola, dan bekerja sangat anggun.'},
+  {l:'Kasih bagan dari turnamenpadel.com',c:-2,p:[2,5,-2,3],h:'Bagannya rapi, urutannya jelas. Kolom "mempelai pria" tetap mereka isi.'},
+  {l:'Nikmati saja, sekalian terima amplop',c:4,p:[0,-8,8,-2],h:'Tamu memberi amplop ke finalis. Isinya lebih besar dari hadiah juara.'}]},
+ {k:'kenalampu',tr:1,n:'bola kena lampu',t:'Bola kena lampu, protesnya 25 menit',w:['Bapak Kompetitif','Mantan Tenis'],s:['Kena lampu itu out!','Mantul dulu, Pak!'],b:'Smash masuk, memantul, naik tinggi, lalu kena lampu. Satu tim bilang poin, satu tim bilang out. Lampunya berkedip, entah membela siapa.',km:['Aturannya dibacakan. Ternyata selama ini kami semua salah.','Poinnya diulang karena lampu. Lampunya tidak minta maaf.'],o:[
+  {l:'Bacakan aturannya keras-keras',p:[1,6,-4,2],h:'Pasalnya ketemu di halaman 31. Yang kalah debat minta halaman 32 ikut dibacakan.'},
+  {l:'Ulang poinnya',p:[3,-5,3,-1],h:'Smash yang sama, pantulan yang sama, lampu yang sama.'},
+  {l:'Sewa wasit berlisensi',c:-5,p:[3,8,1,4],h:'Wasitnya memutuskan dalam tiga detik. Protesnya pindah ke tarif wasit.'}]});
 for(const d of DRAMA.slice(awal)){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}}
 </script>
 <script>// eksib.js
@@ -3302,7 +3449,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-klas]'))bukaKla
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat membuka Kantor, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='32a1f6d3490b',VB={t:Date.now(),ada:false};
+const VERSI='bbd7d5a38d46',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('shop').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
@@ -3419,8 +3566,8 @@ function butuh(h){const H=R.close-6,s=sesi(),k=jalan('komunitas');const z=kaliPu
 function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));floats=[];for(const x of G.kl)x.d=0;mode='play';paused=beku=false;lapisJeda();const close=Math.min(tutup(),G.early>0?20:24);if(G.early>0)G.early--;
  let m=0,n=0;for(let h=6;h<close;h+=.5){m+=peak(h);n++}
  R={t:0,hour:6,close,mean:m/n,end:CFG.minggu*4,week:0,courts:[...Array(G.courts)].map((_,i)=>({st:'open',players:[],t:.3+i*.35,dur:1})),busy:0,tot:0,crowd:0,walk:[],seed:Math.random()*9|0,rain:0,basah:0,van:0,
-  rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),sayT:2,
-  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;
+  rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),dr2At:1e9,sayT:2,
+  log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;if(G.month>2&&Math.random()<.45){R.drAt=rnd(23,29);R.dr2At=rnd(37,44)} // bulan ramai: dua drama
  $('spd').textContent=speed+'x';$('pause').textContent='Jeda';$('when').textContent=`${diMana()}, mgg 1, 06.00`;$('day').firstElementChild.style.transform='scaleX(0)';tray();hud();pasar();
  G.pst?sayL(wakil(G.loc),depan(LOGAT[G.loc].halo)):say(G.month===1?'Pintu dibuka. Orang datang sendiri, tugasmu bikin mereka punya alasan.':`Bulan ${G.month} dimulai. ${one(['Kopi sudah diseduh, kaca sudah dilap.','Mas Udin sudah menyapu, sebagian.','Grup WA sudah ramai dari subuh.'])}`);
  hint(G.month===1?'Pengunjung masuk otomatis. Bulan ini jalankan rencanamu, atur tarif di bawah':'',7);}
@@ -3448,7 +3595,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return pakRT()}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return tandingJr(R.jrQ.shift());
- if(R.t>R.evAt){R.evAt=1e9;return event()}if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return T.k==='sirnas'?dramaSir(T):dramaTurnamen(T);if(R.t>R.ktAt){R.ktAt=1e9;return intrikKt()}if(R.t>R.drAt){R.drAt=1e9;if(dramaPemain())return}
+ if(R.t>R.evAt){R.evAt=1e9;return event()}if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return T.k==='sirnas'?dramaSir(T):dramaTurnamen(T);if(R.t>R.ktAt){R.ktAt=1e9;return intrikKt()}if(R.t>R.drAt){R.drAt=R.dr2At;R.dr2At=1e9;if(dramaPemain())return}
  if(R.t>=R.end)endRound()}
 function bayar(c,i){const H=R.close-6,k=c.t*H/2/R.end,u=unit(c)*k,kf=k*(c.tag==='turnamen'||c.tag==='sirnas'?2:1),per=fasSesi(G)*kf,pk=parkirPer(G)*k,L=R.log;L.sewa+=u;for(const x of FASU)if(G.up[x.k]&&x.m)catatFas(L,x.k,x.m*kf);L.parkir+=pk;L.n+=k*30;if(c.tag)L.tag[c.tag]=(L.tag[c.tag]||0)+k*30;G.cash+=u+per+pk;const tot=u+per+pk;if(tot>.5){float(i,'+'+rp(tot),'#ffc91f',17);floats[floats.length-1].h=puasG()[c.g||'pemula'];snd('cash')}c.st='open';c.t=rnd(.05,.25);c.players=[];hud()}
 // tiap minggu: rating mendekati mutu, member tumbuh atau kabur, nama memudar
