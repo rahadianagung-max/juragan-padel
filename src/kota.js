@@ -96,7 +96,7 @@ function dramaKota(v){const id=i=>v.k[0]+v.k[1]+i,ms=MEDAN[v.k].thn[blnIni()],at
 // ---------- misi kota: sekali seumur cabang atau pusat, hadiahnya uang dan kota itu jadi lebih ramah selamanya
 function cekMisi(v){const m=misiK(v);if(v.tkl||v.buka)return;if(m.n)m.n(v);if(m.v(v)>=1){v.tkl=1;v.mk=1}}
 function rayaMisi(){const v=[G.asM,...G.cab].find(v=>v&&v.mk);if(!v)return false;v.mk=0;const K=KOTA[v.k],m=misiK(v),n=[G.asM,...G.cab].filter(x=>x&&x.tkl).length;ukur('misi_kota',{kota:v.k,pusat:v.pusat?1:0});snd('seru');
- ask(`${K.n} takluk!`,`Misi selesai: ${m.s}. ${m.b}`,[[`Terima hadiah ${rp(m.h)}`,()=>{money(m.h);diPst(8);return`Pengunjung di ${K.n} naik 8% selamanya. ${n<5?`Sudah ${n} dari 5 kota takluk.`:'Lima kota sudah takluk. Yang belum takluk tinggal grup WA-nya.'}`}]]);return true}
+ ask(`${K.n} takluk!`,`Misi selesai: ${m.s}. ${m.b}`,[[`Terima hadiah ${rp(m.h)}`,()=>{G.cash+=m.h;hud();diPst(8);return`Pengunjung di ${K.n} naik 8% selamanya. ${n<5?`Sudah ${n} dari 5 kota takluk.`:'Lima kota sudah takluk. Yang belum takluk tinggal grup WA-nya.'}`}]]);return true}
 const diPst=x=>{if(G.pst)G.pst.fame=lim(G.pst.fame+x,0,100);nama(x)};
 const barMisi=v=>{const m=misiK(v);return v.buka?'':v.tkl?`<span class="rwb"><span><b>Kota takluk</b>, pengunjung +8%</span></span>`:`<span class="rwb"><span><b>Misi: ${m.s}</b>, ${m.x(v)}</span><i><i style="width:${lim(m.v(v)*100,3,100)}%;background:var(--blue)"></i></i></span>`};
 // ---------- kartu kota
