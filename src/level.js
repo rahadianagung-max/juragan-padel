@@ -1,9 +1,9 @@
 // ---------- level: fitur terbuka bertahap, dan tiap level membawa tantangan baru
 // Level naik di laporan akhir bulan (G.pk + 1). Level 0 = bulan pembukaan. Syaratnya ada di JALUR, nama dan badge-nya di PANGKAT (pamer.js).
 // Level 2 sampai 5 punya dua jalan: laba (juta) atau lama bertahan (bulan), mana yang lebih dulu. Level 6 dan 7 lewat cabang.
-// Dua-duanya harus disertai ujian loyalitas (u, persen): menunggu saja, tanpa program, tidak menaikkan level.
-// un: jalur bertahan juga menuntut untung sekian bulan beruntun (G.untB), supaya level 2 tidak datang sendiri
-const JALUR=[0,{l:150,b:8,un:2,u:40},{l:600,b:10,u:45},{l:1500,b:16,u:55},{l:3000,b:24,u:65}];
+// Jalur bertahan juga menuntut 2 bulan untung beruntun (un). Dua-duanya harus disertai ujian loyalitas (u, persen): menunggu saja, tanpa program, tidak menaikkan level.
+// un: jalur bertahan juga menuntut untung sekian bulan beruntun (G.untB), supaya level tidak datang sendiri
+const JALUR=[0,{l:150,b:8,un:2,u:40},{l:600,b:10,un:2,u:45},{l:1500,b:16,un:2,u:55},{l:3000,b:24,un:2,u:65}];
 let tanpaUji=0;
 const lulusUji=i=>tanpaUji||Math.round(loyalG()*100)>=JALUR[i].u;
 const kurangUn=i=>Math.max(0,(JALUR[i].un||0)-(G.untB||0));
@@ -38,9 +38,9 @@ function jalurLevel(){const n=lvl(),j=JALUR[n],bar=(a,b,v)=>`<div class="jl"><sp
  if(n>6)return'';if(!j)return n?bar('Cabang buka',`${G.cab.filter(v=>!v.buka).length}/${n===5?1:4}`,G.cab.filter(v=>!v.buka).length/(n===5?1:4)):'';
  return bar('Total laba',`${rp(G.life)} / ${rp(j.l)}`,G.life/j.l)+bar('atau lama bertahan',`${Math.max(0,G.month-1)} / ${j.b} bulan`,(G.month-1)/j.b)+(j.un?bar('sambil untung beruntun',`${Math.min(j.un,G.untB||0)} / ${j.un} bulan`,(G.untB||0)/j.un):'')+bar('dan ujian loyalitas',`${Math.round(loyalG()*100)}% / ${j.u}%`,loyalG()*100/j.u)}
 // kabar burung: muncul dua bulan sebelum naik level, supaya pemain sempat bersiap
-function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel();if(!s||s>2)return'';const x=ISI[n],j=JALUR[n];
+function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel(),x=ISI[n],j=JALUR[n],rugi=j&&j.b-(G.month-1)<=2&&kurangUn(n)&&!(G.netL>0);if(!s||s>2&&!rugi)return'';
  if(j&&!lulusUji(n))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} tertahan ujian loyalitas</h3><p>Loyalitas pemainmu ${Math.round(loyalG()*100)}%, butuh ${j.u}%. Menyewakan jam saja tidak dihitung, pemain harus punya alasan balik.</p><p class="lw">Cara menaikkannya: ${saranKunci(G.siap||[])}</p></div>`;
- if(j&&kurangUn(n)&&!(G.netL>0))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat saran bulan ini di laporan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
+ if(rugi)return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat saran bulan ini di laporan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
  return`<div class="kbr antar"><small>Kabar burung</small><h3>${s>1?'Sekitar 2 bulan lagi':j&&(j.b>G.month||kurangUn(n))?'Kalau labanya terjaga, akhir bulan ini':'Akhir bulan ini'}: level ${n+1}</h3><p><b>Akan terbuka:</b> ${x.b.join(', ')}.</p><p class="lw">Tantangannya: ${x.t.join(' ')}</p><p><b>Siap-siap:</b> ${x.s}</p></div>`}
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');

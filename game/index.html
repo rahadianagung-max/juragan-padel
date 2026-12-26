@@ -2868,9 +2868,9 @@ for(const k of YJ){const d=DRAMA.find(d=>d.k===k);d.when=()=>!G.pst&&tim().lengt
 const PANGKAT=[
  {n:'Pejuang Cicilan',d:'Tutup bulan pertama',l:['#e6c492','#c69458','#8d6130'],m:['#d9ae74','#b98548'],bg:['#8a5a2c','#5f3a17'],q:['Punya lapangan padel. Punya cicilannya juga.','Owner, founder, sekaligus tukang pel.','Belum kaya, tapi sudah bisa bilang "court saya".']},
  {n:'Pengusaha Muda',d:'Total laba Rp150 jt, atau bertahan 8 bulan dan untung 2 bulan beruntun',l:['#ffffff','#dfe7f2','#8fa3bf'],m:['#3d8df0','#1257ab'],bg:['#1667c7','#0b3f80'],q:['Dulu booking. Sekarang yang punya.','Baru mulai, sudah ditanya kapan buka franchise.','Muda, punya court, jarang tidur.']},
- {n:'Bos Lapangan',d:'Total laba Rp600 jt, atau bertahan 10 bulan',l:['#ffd2a1','#cf8040','#7d4115'],m:['#12a45d','#07603a'],bg:['#0b8a4d','#064d2b'],q:['Main gratis di lapangan sendiri.','Pemain antre. Saya cukup mengangguk.','Grup WA-nya saya yang bikin, saya juga yang mute.']},
- {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Tetangga mulai ikut-ikutan bikin court.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
- {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
+ {n:'Bos Lapangan',d:'Total laba Rp600 jt, atau bertahan 10 bulan dan untung 2 bulan beruntun',l:['#ffd2a1','#cf8040','#7d4115'],m:['#12a45d','#07603a'],bg:['#0b8a4d','#064d2b'],q:['Main gratis di lapangan sendiri.','Pemain antre. Saya cukup mengangguk.','Grup WA-nya saya yang bikin, saya juga yang mute.']},
+ {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan dan untung 2 bulan beruntun',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Tetangga mulai ikut-ikutan bikin court.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
+ {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan dan untung 2 bulan beruntun',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
 const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:(G.pk<1&&!lulusLv(1)?0:[4,3,2,1].find(lulusLv)||0); // level 2 tidak bisa dilompati dengan menunggu
@@ -3237,9 +3237,9 @@ function kartuAcL(b){if(!jalan('academy')||!R||!giliranAc())return'';const n=Mat
 // ---------- level: fitur terbuka bertahap, dan tiap level membawa tantangan baru
 // Level naik di laporan akhir bulan (G.pk + 1). Level 0 = bulan pembukaan. Syaratnya ada di JALUR, nama dan badge-nya di PANGKAT (pamer.js).
 // Level 2 sampai 5 punya dua jalan: laba (juta) atau lama bertahan (bulan), mana yang lebih dulu. Level 6 dan 7 lewat cabang.
-// Dua-duanya harus disertai ujian loyalitas (u, persen): menunggu saja, tanpa program, tidak menaikkan level.
-// un: jalur bertahan juga menuntut untung sekian bulan beruntun (G.untB), supaya level 2 tidak datang sendiri
-const JALUR=[0,{l:150,b:8,un:2,u:40},{l:600,b:10,u:45},{l:1500,b:16,u:55},{l:3000,b:24,u:65}];
+// Jalur bertahan juga menuntut 2 bulan untung beruntun (un). Dua-duanya harus disertai ujian loyalitas (u, persen): menunggu saja, tanpa program, tidak menaikkan level.
+// un: jalur bertahan juga menuntut untung sekian bulan beruntun (G.untB), supaya level tidak datang sendiri
+const JALUR=[0,{l:150,b:8,un:2,u:40},{l:600,b:10,un:2,u:45},{l:1500,b:16,un:2,u:55},{l:3000,b:24,un:2,u:65}];
 let tanpaUji=0;
 const lulusUji=i=>tanpaUji||Math.round(loyalG()*100)>=JALUR[i].u;
 const kurangUn=i=>Math.max(0,(JALUR[i].un||0)-(G.untB||0));
@@ -3274,9 +3274,9 @@ function jalurLevel(){const n=lvl(),j=JALUR[n],bar=(a,b,v)=>`<div class="jl"><sp
  if(n>6)return'';if(!j)return n?bar('Cabang buka',`${G.cab.filter(v=>!v.buka).length}/${n===5?1:4}`,G.cab.filter(v=>!v.buka).length/(n===5?1:4)):'';
  return bar('Total laba',`${rp(G.life)} / ${rp(j.l)}`,G.life/j.l)+bar('atau lama bertahan',`${Math.max(0,G.month-1)} / ${j.b} bulan`,(G.month-1)/j.b)+(j.un?bar('sambil untung beruntun',`${Math.min(j.un,G.untB||0)} / ${j.un} bulan`,(G.untB||0)/j.un):'')+bar('dan ujian loyalitas',`${Math.round(loyalG()*100)}% / ${j.u}%`,loyalG()*100/j.u)}
 // kabar burung: muncul dua bulan sebelum naik level, supaya pemain sempat bersiap
-function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel();if(!s||s>2)return'';const x=ISI[n],j=JALUR[n];
+function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel(),x=ISI[n],j=JALUR[n],rugi=j&&j.b-(G.month-1)<=2&&kurangUn(n)&&!(G.netL>0);if(!s||s>2&&!rugi)return'';
  if(j&&!lulusUji(n))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} tertahan ujian loyalitas</h3><p>Loyalitas pemainmu ${Math.round(loyalG()*100)}%, butuh ${j.u}%. Menyewakan jam saja tidak dihitung, pemain harus punya alasan balik.</p><p class="lw">Cara menaikkannya: ${saranKunci(G.siap||[])}</p></div>`;
- if(j&&kurangUn(n)&&!(G.netL>0))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat saran bulan ini di laporan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
+ if(rugi)return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat saran bulan ini di laporan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
  return`<div class="kbr antar"><small>Kabar burung</small><h3>${s>1?'Sekitar 2 bulan lagi':j&&(j.b>G.month||kurangUn(n))?'Kalau labanya terjaga, akhir bulan ini':'Akhir bulan ini'}: level ${n+1}</h3><p><b>Akan terbuka:</b> ${x.b.join(', ')}.</p><p class="lw">Tantangannya: ${x.t.join(' ')}</p><p><b>Siap-siap:</b> ${x.s}</p></div>`}
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');
@@ -3473,7 +3473,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-klas]'))bukaKla
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat membuka Kantor, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='7097151b5a7e',VB={t:Date.now(),ada:false};
+const VERSI='de7fbacaad21',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('shop').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
