@@ -53,6 +53,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/versi.js`: pemberitahuan versi baru di Kantor Juragan (`gabung.js` menulis `game/versi.txt`)
 - `src/klasemen.js`: Klasemen Juragan (rekor laba antar pemain, otomatis setelah masuk, bisa disembunyikan; server: `26_` dan `27_juragan_klasemen*.sql` di trekkrgit)
 - `src/akun.js`: bulan pertama boleh tanpa login, mulai bulan kedua wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
+- `src/pindah.js`: pemain dari dalam Instagram, Threads, dan sejenisnya dipindah ke Chrome atau Safari supaya bisa masuk dengan Google. Progres tamu dibawa di bagian `#` alamat (tidak dikirim ke server) dan disaring saat diterima. Harus tetap jadi skrip pertama di `src/index.html`
 - `src/game.js`: alur utama
 
 ## Catatan

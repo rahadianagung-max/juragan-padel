@@ -83,7 +83,7 @@ function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?p
  <div id="akV" hidden><label class="ak-l" for="akO">Kode dari email</label><input class="ak-i ak-o" id="akO" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><button class="btn" id="akY">Masuk</button><p class="note">Belum ada? Cek folder spam atau promosi. Kalau kamu mengetuk link di email, kembali saja ke halaman ini.</p></div>
  <p class="note">Dengan masuk, kamu menyetujui <a href="https://trekkr.online/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a> Trekkr.</p><button class="ak-x" id="akX">Nanti saja</button>`);
  const M=(t,ok)=>{const m=$('akM');if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok)}};M(psn);$('akX').onclick=()=>{ukur('tunda_login',{bulan:G.month,tempat:tamu?'akhir_bulan':'judul'});tandaL(0);tutupA()};
- A.settings().then(s=>{const g=$('akG');if(!g||!s.google)return;if(A.inApp()){g.innerHTML='<p class="note">Mau masuk dengan Google? Buka halaman ini di Chrome atau Safari. Di sini, pakai email saja.</p>';return}
+ A.settings().then(s=>{const g=$('akG');if(!g||!s.google)return;if(dalamApp())return panelB(g,M);
   g.innerHTML='<button class="btn" id="akB">Lanjutkan dengan Google</button><p class="ak-a">atau pakai email</p>';
   $('akB').onclick=()=>{try{$('akC').checked?localStorage.setItem('trekkr_auth_consent','1'):localStorage.removeItem('trekkr_auth_consent')}catch(e){}location.href=A.SUPA_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+'/')}});
  $('akK').onclick=async()=>{const e=$('akE').value.trim(),b=$('akK');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return M('Emailnya belum lengkap.');b.disabled=true;b.textContent='Mengirim…';M('');
@@ -116,8 +116,9 @@ const muatTA=()=>TA()?Promise.resolve():new Promise((ok,no)=>{const s=document.c
 function luringA(){const i=infoA(),d=store.get();if(i.uid&&d){AKUN.uid=i.uid;AKUN.st='masuk';muatG(d);segarJudul();awanP()}
  else{AKUN.st=i.uid||G.month>1?'putus':'keluar';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()}}
 async function mulaiAkun(){if(!WAJIB)return segarJudul();AKUN.st='cek';segarJudul();
+ const tiba=await terimaB();if(tiba){segarJudul();tandaL(1)}
  let h,t;try{await muatTA();h=TA().consumeHash();t=await kunciA()}catch(e){return luringA()}
  if(t){TA().flushConsent();if(h&&h.ok)ukur('masuk',{cara:h.type?'link':'google'});return sudahMasuk(t,!!(h&&h.ok))}
- AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.')}
+ AKUN.st='keluar';segarJudul();if(h&&h.error)kotakMasuk('Masuk belum berhasil. Coba sekali lagi.');else if(tiba){kotakMasuk();awan(`${merek()} sudah ikut pindah`)}}
 document.addEventListener('visibilitychange',()=>{if(!WAJIB)return;if(document.hidden)kirimA(true);else intipMasuk()});
 addEventListener('online',()=>{if(!WAJIB)return;if(infoA().kotor)kirimA();else if(!$('awan').classList.contains('ktk'))awan('')});
