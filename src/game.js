@@ -21,6 +21,8 @@ const save=()=>{store.set(G);catatSimpan()};
 let ac;function snd(k){if(!G.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const S={pok:[[520,.05]],in:[[420,.06],[620,.07]],cash:[[880,.07],[1175,.07],[1568,.13]],bad:[[220,.14],[160,.2]],seru:[[660,.07],[880,.07],[1100,.07],[1320,.16]],pel:[[300,.05]],qm:[[440,.08],[660,.08],[990,.08],[1480,.2]]}[k];let t=ac.currentTime;for(const[f,d]of S){const o=ac.createOscillator(),g=ac.createGain();o.type=k==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(k==='pok'?.05:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
 // ---------- angka inti
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+// uang pinjaman masuk kas, bukan pendapatan: tidak ikut dihitung sebagai laba
+function talang(j,cicil){G.cash+=j;G.owe=cicil;G.oweLeft=0;hud()}
 function money(j){G.cash+=j;if(R&&R.log)R.log.ev+=j;hud()}
 function rate(d){semuaPuas(d*30);hud()}
 function warga(d){G.warga=lim(G.warga+d,0,100);hud()}

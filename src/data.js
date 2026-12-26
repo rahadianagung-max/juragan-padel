@@ -66,7 +66,7 @@ const EVENTS=[ // when: syarat muncul; tiap pilihan mengembalikan kalimat hasil
  {k:'refund',t:'Kalah, minta refund',b:'Seorang bapak kalah 0-6 dan yakin penyebabnya adalah angin. Ini lapangan berkaca.',
   o:[['Refund setengah',()=>{money(-5);rate(.06);return'Bintang lima: "Anginnya masih salah, tapi adminnya ramah."'}],['Kasih kaca buat ngaca',()=>{rate(-.08);return'Dia nulis ulasan 14 paragraf. Ada daftar pustakanya.'}]]},
  {k:'investor',t:'Pinjaman dari grup WA',b:'"Bro, padel itu nggak akan pernah jenuh. Aku pinjemin 50 juta, kamu balikin 70 kapan-kapan."',
-  o:[['Ambil duitnya',()=>{money(50);G.owe=(G.owe||0)+14;return'Kas +Rp50 jt. Lima bulan ke depan dipotong Rp14 jt per bulan.'}],['Tolak halus',()=>'Dia akhirnya buka kedai mochi. Tutup hari Kamis.']],when:()=>!G.owe},
+  o:[['Ambil duitnya',()=>{talang(50,14);return'Kas +Rp50 jt. Lima bulan ke depan dipotong Rp14 jt per bulan.'}],['Tolak halus',()=>'Dia akhirnya buka kedai mochi. Tutup hari Kamis.']],when:()=>!G.owe},
  {k:'pejabat',t:'Rombongan pejabat mau main',b:'Ajudan: "Bapak mau main sore ini. Gratis ya, nanti Bapak foto di sini. Kuitansinya tetap dibuat, ditulis dua kali lipat."',
   o:[['Bayar sesuai tarif, kuitansi asli',()=>{money(9);rate(.05);return'Mereka bayar. Ajudannya kaget sendiri.'}],['Kasih gratis, tanpa kuitansi',()=>{money(-9);warga(-15);return'Fotonya dipajang. Warga mendadak sungkan protes.'}]]},
  {k:'tujuhbelas',t:'Proposal dari karang taruna',b:'Isinya: lomba balap karung, konsumsi, dan pos "dan lain-lain" sebesar 80 persen.',
