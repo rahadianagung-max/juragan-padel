@@ -46,20 +46,35 @@ function bentrok(r){AKUN.pilih=true;if(mode==='play')jeda(true);const d=store.ge
  const k=kotakA(`<h2>Ada dua progres</h2><p>Akunmu sudah punya progres lain. Pilih satu untuk dilanjutkan. Yang satunya terhapus.</p><button class="btn ch" id="akS">Dari akun: ${n(r.merek,r.month)}<br><small>disimpan ${tg}</small></button><button class="btn ch alt" id="akL">Dari HP ini: ${n(d.merek,d.month)}</button><p class="ak-m" id="akM" role="status"></p>`);
  const jalan=f=>async()=>{k.querySelectorAll('button').forEach(b=>b.disabled=true);try{await f()}catch(e){k.querySelectorAll('button').forEach(b=>b.disabled=false);$('akM').textContent='Gagal terhubung. Coba lagi.'}};
  $('akS').onclick=jalan(async()=>{const s=await rpcJ('jp_load');lsT(KEY,s.data);ubahA({rev:s.rev,kotor:0});location.reload()});
- $('akL').onclick=jalan(async()=>{const s=await rpcJ('jp_save',{p_data:store.get(),p_rev:null,p_dev:perangkat(),p_force:true});ubahA({rev:s.rev,kotor:0});AKUN.pilih=false;tutupA();segarJudul();awan('Progres tersimpan di akunmu')})}
+ $('akL').onclick=jalan(async()=>{const s=await rpcJ('jp_save',{p_data:store.get(),p_rev:null,p_dev:perangkat(),p_force:true});ubahA({rev:s.rev,kotor:0});AKUN.pilih=false;tutupA();segarJudul();awan('Progres tersimpan di akunmu');pastikanNama()})}
+
+// ---- nama juragan: wajib, diketik sendiri setelah login pertama, melekat di akun (trekkrgit: supabase/migrations/29_juragan_nama.sql)
+const JUR={bentuk:'Pakai huruf dan angka, 3 sampai 20 karakter.',tolak:'Nama itu tidak bisa dipakai. Coba yang lain.'};
+// lanjut() dipanggil setelah nama ada. Server tidak terjangkau: main dulu, ditanya lagi di kunjungan berikutnya
+async function pastikanNama(lanjut){const L=lanjut||(()=>{});if(!WAJIB||infoA().jur)return L();
+ let r=null;try{r=await rpcJ('jp_juragan',{})}catch(e){if(e.ganti)return}
+ if(r&&r.nama)ubahA({jur:r.nama});if(!r||r.nama||!r.ok)return L();if(!AKUN.pilih)kotakNama(L)}
+function kotakNama(lanjut,ganti){const isi=typeof ganti==='string'?ganti:'';ganti=ganti!=null;if(mode==='play')jeda(true);
+ kotakA(`<h2>${ganti?'Ganti nama juragan':'Siapa namamu, Juragan?'}</h2><p>Nama ini tampil di samping nama lapanganmu di Klasemen Juragan. Boleh julukan, tidak perlu nama lengkap.</p>
+ <label class="ak-l" for="jnN">Nama juragan</label><input class="ak-i" id="jnN" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Budi Smash" value="${amanH(isi)}">
+ <p class="ak-m" id="jnM" role="alert"></p><button class="btn" id="jnS">${ganti?'Simpan':'Simpan dan lanjut'}</button>${ganti?'':'<p class="note">Bisa diganti kapan saja dari Klasemen Juragan. Emailmu tidak pernah tampil.</p>'}<button class="ak-x" id="akX">${ganti?'Batal':'Keluar dari akun'}</button>`);
+ const M=t=>{$('jnM').textContent=t},b=$('jnS'),kirim=async()=>{const v=$('jnN').value.trim();if(b.disabled)return;if(v.length<3)return M(JUR.bentuk);b.disabled=true;M('');
+  try{const r=await rpcJ('jp_juragan',{p_nama:v});if(!$('jnS'))return;if(!r.ok){b.disabled=false;return M(JUR[r.alasan]||JUR.tolak)}ubahA({jur:r.nama});ukur('nama_juragan',{aksi:ganti?'ganti':'isi'});snd('seru');tutupA();lanjut()}
+  catch(e){if(e.ganti||!$('jnS'))return;b.disabled=false;M(e.keluar?'Kamu keluar dari akun. Muat ulang halaman, lalu masuk lagi.':'Belum tersambung. Cek internet, lalu coba lagi.')}};
+ b.onclick=kirim;$('jnN').onkeydown=e=>{if(e.key==='Enter')kirim()};$('akX').onclick=()=>ganti?lanjut():kotakKeluar(()=>kotakNama(lanjut))}
 
 // ---- masuk dan keluar
 function kotakA(h){const a=$('akun');a.innerHTML=`<div class="box" role="dialog" aria-modal="true">${h}</div>`;a.hidden=false;return a}
 function tutupA(){clearInterval(AKUN.intip);$('akun').hidden=true;$('akun').innerHTML=''}
 // sekali per kunjungan: orang ini bermain dengan akun, lewat cara apa pun masuknya. Pasangan juragan_mulai untuk menghitung yang bertahan sampai login.
 function catatMain(){if(AKUN.cm||AKUN.st!=='masuk'||!(G.month>0))return;AKUN.cm=1;ukur('main_login',{bulan:G.month})}
-async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(j.sub!==AKUN.uid){if(mode==='report'&&!AKUN.uid)save();return location.reload()}tutupA();AKUN.st='masuk';$('awan').hidden=true;return kirimA()}
+async function sudahMasuk(t,langsung){const j=isiToken(t);if(mode!=='title'){if(j.sub!==AKUN.uid){if(mode==='report'&&!AKUN.uid)save();return location.reload()}tutupA();AKUN.st='masuk';$('awan').hidden=true;await kirimA();return pastikanNama()}
  AKUN.uid=j.sub||'';AKUN.em=j.email||'';AKUN.st='cek';segarJudul();tutupA();
  try{await cocokkan();AKUN.st='masuk'}catch(e){if(e.ganti)return;if(!e.keluar&&infoA().uid===AKUN.uid&&store.get())return luringA();AKUN.st=e.keluar?'keluar':'putus';AKUN.psn=e.keluar?'':'Progresmu belum bisa diambil. Cek internet, lalu coba lagi.'}
- hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st!=='masuk')return;catatMain();const lj=tandaL();tandaL(0);if(AKUN.pilih)return;if(lj&&G.month>1)$('cont').click();else if(langsung&&!G.month)buildPage()}
+ hud();pasar();$('when').textContent=diMana();segarJudul();if(AKUN.st!=='masuk')return;catatMain();const lj=tandaL();tandaL(0);if(AKUN.pilih)return;return pastikanNama(()=>{if(mode!=='title')return;if(lj&&G.month>1)$('cont').click();else if(langsung&&!G.month)buildPage()})}
 function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?psn:'';if(!TA())return muatTA().then(()=>kotakMasuk(psn),()=>awan('Login Trekkr belum bisa dibuka. Cek internet, lalu ketuk di sini',()=>kotakMasuk(psn)));
  const tamu=!AKUN.uid&&G.month>1,A=TA(),em=(()=>{try{return localStorage.getItem('trekkr_auth_email')||''}catch(e){return''}})();
- kotakA(`<h2>${tamu?'Simpan progresmu':'Masuk dulu, Juragan'}</h2><p>${tamu?`Sayang kalau ${amanH(merek())} hilang. Masuk sekali, lalu lanjut ke bulan ${G.month}. Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password.`:'Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.'}</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p><p class="note">Nama lapangan dan labamu tampil di Klasemen Juragan, tanpa nama dan emailmu. Bisa disembunyikan kapan saja.</p>
+ kotakA(`<h2>${tamu?'Simpan progresmu':'Masuk dulu, Juragan'}</h2><p>${tamu?`Sayang kalau ${amanH(merek())} hilang. Masuk sekali, lalu lanjut ke bulan ${G.month}. Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password.`:'Pakai akun Trekkr. Belum punya? Otomatis dibuatkan, gratis dan tanpa password. Progresmu tersimpan dan bisa dilanjutkan di HP lain.'}</p><p><b>Untuk 18 tahun ke atas, atau dengan izin orang tua.</b></p><p class="note">Setelah ini kamu memilih nama juragan. Nama itu, nama lapangan, dan labamu tampil di Klasemen Juragan, tanpa emailmu. Bisa disembunyikan kapan saja.</p>
  <div id="akG"></div><label class="ak-l" for="akE">Email</label><input class="ak-i" id="akE" type="email" inputmode="email" autocomplete="email" placeholder="email@contoh.com" value="${amanH(em)}">
  <label class="ak-c"><input type="checkbox" id="akC"><span>Saya mau menerima kabar dari Trekkr, TurnamenPadel, dan Trekkr Academy lewat email. Bisa berhenti kapan saja.</span></label>
  <button class="btn alt" id="akK">Kirim kode ke email</button><p class="ak-m" id="akM" role="status"></p>
@@ -78,8 +93,8 @@ function kotakMasuk(psn){if(mode==='play')jeda(true);psn=typeof psn==='string'?p
  $('akY').onclick=cek;$('akO').onkeydown=e=>{if(e.key==='Enter')cek()};$('akE').onkeydown=e=>{if(e.key==='Enter')$('akK').click()}}
 // masuk lewat link email di tab lain: sesi Trekkr dibagi ke semua *.trekkr.online
 async function intipMasuk(){if(AKUN.st!=='keluar'&&$('akun').hidden||AKUN.pilih||!TA()||!$('akV')||$('akY').disabled)return;const t=await kunciA().catch(()=>'');if(t&&$('akV')&&!$('akY').disabled&&isiToken(t).sub){clearInterval(AKUN.intip);ukur('masuk',{cara:'link'});sudahMasuk(t,true)}}
-function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di akun ${amanH(AKUN.em)}. Di HP ini kamu juga keluar dari Trekkr dan Trekkr Academy.</p><button class="btn" id="akY">Keluar</button><button class="btn alt" id="akX">Batal</button>`);
- $('akX').onclick=tutupA;$('akY').onclick=async()=>{$('akY').disabled=true;await kirimA();if(!TA()){tutupA();return awan('Sedang offline. Coba keluar lagi saat tersambung')}const i=infoA(),d=store.get();if(i.kotor&&d)lsT(KEY+':'+AKUN.uid,{d,rev:i.rev});lsT(KEY,null);lsT(KA,null);TA().clear();location.reload()}}
+function kotakKeluar(batal){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di akun ${amanH(AKUN.em)}. Di HP ini kamu juga keluar dari Trekkr dan Trekkr Academy.</p><button class="btn" id="akY">Keluar</button><button class="btn alt" id="akX">Batal</button>`);
+ $('akX').onclick=()=>typeof batal==='function'?batal():tutupA();$('akY').onclick=async()=>{$('akY').disabled=true;await kirimA();if(!TA()){tutupA();return awan('Sedang offline. Coba keluar lagi saat tersambung')}const i=infoA(),d=store.get();if(i.kotor&&d)lsT(KEY+':'+AKUN.uid,{d,rev:i.rev});lsT(KEY,null);lsT(KA,null);TA().clear();location.reload()}}
 
 // ---- layar judul
 let sure=false;
