@@ -84,9 +84,9 @@ function kotakKeluar(){kotakA(`<h2>Keluar dari akun?</h2><p>Progresmu aman di ak
 // ---- layar judul
 let sure=false;
 const tamuBoleh=()=>AKUN.st==='keluar'&&G.month<2;
-function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?tamuBoleh()?'tamu':AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'&&s!=='tamu'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.disabled=s==='cek';
+function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?tamuBoleh()?'tamu':AKUN.st:'masuk',n=$('new');sure=false;$('cont').hidden=s!=='masuk'&&s!=='tamu'||!ada;n.classList.toggle('alt',!$('cont').hidden);n.classList.remove('ykn');n.disabled=s==='cek';
  n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?'Masuk untuk lanjut':s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Siapa takut!';
- const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>Akun: ${amanH(AKUN.em||'Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):s==='tamu'?'<span>Sudah punya akun?</span><button id="akunM">Masuk</button>':'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar;if($('akunM'))$('akunM').onclick=bukaMasuk}
+ const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>${amanH(AKUN.em||'Akun Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):s==='tamu'?'<span>Punya akun?</span><button id="akunM">Masuk</button>':'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar;if($('akunM'))$('akunM').onclick=bukaMasuk}
 const bukaMasuk=()=>kunciA().catch(()=>'').then(t=>t?sudahMasuk(t,true):kotakMasuk());
 // tanda di tab ini: sehabis masuk (dan halaman dimuat ulang) langsung lanjut ke Kantor Juragan
 const tandaL=v=>{try{if(v===undefined)return sessionStorage.getItem('juragan-padel-lanjut');v?sessionStorage.setItem('juragan-padel-lanjut','1'):sessionStorage.removeItem('juragan-padel-lanjut')}catch(e){}};

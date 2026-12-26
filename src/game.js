@@ -318,7 +318,7 @@ function keHome(){const d=store.get();if(d)muatG(d);R=null;D=null;LIHAT=null;vie
 $('home').onclick=()=>{if(mode!=='play'||!$('modal').hidden)return;ask('Kembali ke halaman depan?',`Bulan ${G.month} belum selesai, jadi nanti diulang dari awal bulan.${G.month>1?` Progres sampai akhir bulan ${G.month-1} aman.`:' Lapangan yang sudah kamu bangun aman.'}`,[['Lanjut main',()=>{$('modal').hidden=true;paused=false;last=0}],['Ya, ke halaman depan',keHome]])};
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))keHome()});
 $('cont').onclick=()=>G.month===1&&!G.buka?rencana():shop();
-$('new').onclick=()=>{if(tahanAkun())return;if(!$('cont').hidden&&!sure){sure=true;$('new').textContent='Yakin? Ketuk lagi untuk hapus progres';return}const s=G.dseen;G=fresh(G.runs);G.dseen=s;D=null;buildPage()};
+$('new').onclick=()=>{if(tahanAkun())return;if(!$('cont').hidden&&!sure){sure=true;$('new').textContent='Yakin? Ketuk lagi untuk hapus progres';$('new').classList.add('ykn');return}const s=G.dseen;G=fresh(G.runs);G.dseen=s;D=null;buildPage()};
 mulaiAkun();
 let last=0,hudT=0;function loop(t){const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
  if(mode==='play'&&R&&!paused){if(!beku)for(let i=0;i<speed&&mode==='play'&&!paused;i++)step(dt);if(hintT>0&&(hintT-=dt)<=0)hint('');
