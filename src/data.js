@@ -90,13 +90,13 @@ const PROG={
  influ:{n:'Undang influencer',s:'Influencer',c:25,w:1,cd:2,col:'#d9487d',d:'Bisa viral, bisa juga dia malah posting restoran sebelah. Makin sering diundang, makin basi.',e:'Untung-untungan, nama naik'},
  promo:{n:'Promo jam sepi',s:'Promo siang',c:3,w:2,cd:.5,col:'#c98a00',d:'Diskon 25% sebelum jam 15.00. Pekerja kantoran mendadak punya "meeting di luar".',e:'Mengisi pagi dan siang'},
  regular:{n:'Liga Mingguan Trekkr',s:'Liga Trekkr',c:10,cb:18,w:4,cd:0,m:15,col:'#090d14',d:'Malam liga tiap minggu, lawannya selevel, klasemennya berubah terus. Yang kalah pasti balik minggu depan, demi harga diri.',e:'Pemain tahu kemampuannya naik atau tidak. Malam ramai tiap minggu',
-  p:['Liga ini pakai Trekkr League','Makanya lawannya selevel: mainnya per divisi tiap minggu, dan ELO bergerak setiap match. Mau bikin di lapanganmu? Cek ke sini.','https://liga.trekkr.online/?ref=juragan-padel','Cek Trekkr League']},
+  p:['Liga ini pakai Trekkr League','Makanya lawannya selevel: mainnya per divisi tiap minggu, dan ELO bergerak setiap match. Punya lapangan beneran? Bisa dipasang juga.']},
  papan:{n:'Pasang Trekkr Leaderboard',s:'Leaderboard',c:15,w:0,cd:0,col:'#ff5900',d:'Layar peringkat di tengah lapangan. Semua bilang "cuma main santai", lalu pulangnya foto layar.',e:'Pemain balik terus demi mengejar peringkat',
-  p:['Leaderboard ini pakai Trekkr','Makanya nggak ada yang bisa ngaku-ngaku: ranking ELO ter-update otomatis tiap match tercatat. Penasaran levelmu? Cek ke sini.','https://trekkr.online/rankings?ref=juragan-padel','Cek ranking Trekkr']},
+  p:['Leaderboard ini pakai Trekkr','Makanya nggak ada yang bisa ngaku-ngaku: ranking ELO ter-update otomatis tiap match tercatat. Punya klub beneran? Bisa dipasang juga.']},
  academy:{n:'Padel academy',s:'Academy',c:30,w:0,cd:0,g:12,col:'#1667c7',d:'Kelas rutin pagi dan siang. Murid bayar bulanan, lalu pelan-pelan jadi member. Gaji coach Rp12 jt/bulan.',e:'Mengisi pagi dan siang yang sepi, mencetak member',
-  p:['Academy ini pakai Trekkr Academy','Makanya muridnya betah. Mau latihan padel sungguhan, bukan cuma lewat game? Cek ke sini.','https://academy.trekkr.online/?ref=juragan-padel','Cek Trekkr Academy']},
+  p:['Academy ini pakai Trekkr Academy','Makanya muridnya betah. Punya lapangan beneran? Coach, modul, dan sistemnya disiapkan Trekkr Academy.']},
  turnamen:{n:'Buat turnamen',s:'Turnamen',c:45,cb:70,w:2,cd:4,m:50,col:'#e3222b',d:'Seminggu promosi, seminggu tanding. Court dipakai penuh tanpa sewa, tapi nama dan sponsor datang.',e:'Ajang pembuktian. Nama melonjak, yang kalah balik latihan',
-  p:['Turnamen ini pakai turnamenpadel.com','Makanya lebih pro dan lancar. Mau bikin turnamen beneran? Ya pakai ini juga.','https://turnamenpadel.com/?ref=juragan-padel','Cek turnamenpadel.com']}};
+  p:['Turnamen ini pakai turnamenpadel.com','Makanya lebih pro dan lancar. Mau bikin turnamen beneran? Ya pakai ini juga.']}};
 // nama pesaing: plesetan yang enak diucap, tanpa singkatan, selalu ada kata Padel atau Court. x: tarif, q: kekuatan
 const RIVAL=[
  {n:'Court-ang Modal',x:.8,q:.93,col:'#e3222b',d:'Net-nya pinjam tetangga. Kalau tetangga mau jemur baju, main berhenti dulu.'},

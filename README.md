@@ -21,6 +21,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
 - `src/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
 - `src/klub.js`: angle utama (klub olahraga, bukan kos-kosan): nasihat mertua, cerita pemain
+- `src/promo.js`: alamat semua tombol promo (Trekkr, academy, turnamen) dan pencatatan kliknya
 - `src/raya.js`: perayaan saat uang bank, mertua, atau investor sudah kembali
 - `src/pergi.js`: laporan pemain berhenti, penyebabnya diambil dari kejadian bulan itu
 - `src/level.js`: level pemain, fitur yang terbuka bertahap, kabar burung, peta level, dan tantangan level 5 (pajak) dan 7 (penantang takhta)
