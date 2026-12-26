@@ -3,13 +3,13 @@
 // l: warna logam [terang, tengah, gelap], m: warna muka, bg: latar, d: syarat, q: kalimat pamer
 const PANGKAT=[
  {n:'Pejuang Cicilan',d:'Tutup bulan pertama',l:['#e6c492','#c69458','#8d6130'],m:['#d9ae74','#b98548'],bg:['#8a5a2c','#5f3a17'],q:['Punya lapangan padel. Punya cicilannya juga.','Owner, founder, sekaligus tukang pel.','Belum kaya, tapi sudah bisa bilang "court saya".']},
- {n:'Pengusaha Muda',d:'Total laba Rp150 jt, atau bertahan 5 bulan',l:['#ffffff','#dfe7f2','#8fa3bf'],m:['#3d8df0','#1257ab'],bg:['#1667c7','#0b3f80'],q:['Dulu booking. Sekarang yang punya.','Baru mulai, sudah ditanya kapan buka franchise.','Muda, punya court, jarang tidur.']},
+ {n:'Pengusaha Muda',d:'Total laba Rp150 jt, atau bertahan 8 bulan dan untung 2 bulan beruntun',l:['#ffffff','#dfe7f2','#8fa3bf'],m:['#3d8df0','#1257ab'],bg:['#1667c7','#0b3f80'],q:['Dulu booking. Sekarang yang punya.','Baru mulai, sudah ditanya kapan buka franchise.','Muda, punya court, jarang tidur.']},
  {n:'Bos Lapangan',d:'Total laba Rp600 jt, atau bertahan 10 bulan',l:['#ffd2a1','#cf8040','#7d4115'],m:['#12a45d','#07603a'],bg:['#0b8a4d','#064d2b'],q:['Main gratis di lapangan sendiri.','Pemain antre. Saya cukup mengangguk.','Grup WA-nya saya yang bikin, saya juga yang mute.']},
  {n:'Juragan Padel',d:'Total laba Rp1,5 M, atau bertahan 16 bulan',l:['#ffffff','#c5cfdb','#76839a'],m:['#f04048','#9c1017'],bg:['#cf1b24','#7d0b12'],q:['Tetangga mulai ikut-ikutan bikin court.','Tagihan datang terus. Smash tetap nyangkut net.','Kartu nama saya bentuknya raket.']},
  {n:'Sultan Padel',d:'Total laba Rp3 M, atau bertahan 24 bulan',l:['#fff6c2','#ffc91f','#a86c00'],m:['#7a35b5','#3f1268'],bg:['#6a24a5','#33105a'],q:['Sultan itu mental. Saldonya boleh menyusul.','Bank menelepon. Saya yang sibuk.','"Cuma lapangan kecil kok," kata saya, sengaja keras.']},
  {n:'Juragan Antarkota',d:'Buka cabang di kota lain',l:['#fff6c2','#ffc91f','#a86c00'],m:['#1f9bd1','#0a3d73'],bg:['#12337a','#081538'],q:['Meeting di mana? Kota yang mana dulu.','Kumpul keluarga sekarang pakai jadwal penerbangan.','Cabang saya lebih banyak dari teman saya.']},
  {n:'Raja Padel Nasional',d:'Cabang di 4 kota',l:['#fffbe0','#ffd23a','#a86c00'],m:['#e3222b','#7d0b12'],bg:['#ffc91f','#f08a00'],q:['Banyak kota, satu raja. Bandeja masih nyangkut.','Saya tidak ikut tren padel. Trennya yang ikut saya.','Kalau main kalah, lapangannya saya beli.']}];
-const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:[4,3,2,1].find(i=>(G.life>=JALUR[i].l||G.month-1>=JALUR[i].b)&&lulusUji(i))||0;
+const pangkatKini=()=>G.pst?diPusat(pangkatKini):G.raja?6:G.cab.some(v=>!v.buka)?5:(G.pk<1&&!lulusLv(1)?0:[4,3,2,1].find(lulusLv)||0); // level 2 tidak bisa dilompati dengan menunggu
 // pangkat yang sudah diraih tidak turun lagi
 const pangkat=()=>Math.max(G.pk,pangkatKini());
 const RANK=()=>sultanK()?'Sultan Dadakan':PANGKAT[pangkat()].n;
