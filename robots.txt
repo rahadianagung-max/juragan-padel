@@ -1,0 +1,5 @@
+# Juragan Padel (juragan.trekkr.online)
+User-agent: *
+Allow: /
+
+Sitemap: https://juragan.trekkr.online/sitemap.xml
