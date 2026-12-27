@@ -18,11 +18,26 @@ function aturBulan(t='program'){if(gerbang())return;TAB=t;keepT.f=null;siapAwal(
 // kembali ke Atur strategi di tab yang terakhir dibuka
 function shop(){if(gerbang())return;siapAwal();rencana()}
 
+// ---------- saran pengganti kalau obat langsungnya sudah dijalankan. Yang sudah disarankan istirahat enam bulan (G.rkP: langkah -> bulan terakhir disarankan).
+// Urutannya: kunci yang belum menyala, youth academy, aturan main, fasilitas, laga, baru promosi. Isi court dibatasi kepuasan, sedangkan promosi cepat ramai lalu pergi
+const segarL=l=>umurL(l)>6,bisaP=k=>terbuka(k)&&!tolak(k,[]),umurL=l=>G.month-((G.rkP||{})[l]||-9);
+// nilai suka satu hal: paling tinggi kalau disukai kelompok yang banyak orangnya dan sedang kesal
+const nilaiS=k=>{const p=puasG();return GK.reduce((s,g,i)=>s+GRUP[g].w[G.loc]*RASA[k][i]*(100-p[g]),0)},urutS=L=>L.filter(k=>nilaiS(k)>0).sort((a,b)=>nilaiS(b)-nilaiS(a));
+const kasL=n=>G.cash>=n*biayaTetap();
+// aturan yang ada pembencinya (jam pemula, DJ) hanya disarankan kalau disukai kelompok yang paling kesal, dan tidak kalau baru disuruh dimatikan
+function aturL(){if(!terbuka('atur')||rataPuas()>74)return[];const p=puasG(),i=GK.indexOf([...GK].sort((a,b)=>p[a]-p[b])[0]);return urutS(['handuk','pemula','dj'].filter(k=>!G.atur[k]&&RASA[k][i]>=5&&segarL('a:'+k)&&(!ATURAN[k].b(G)||kasL(1.5)))).map(k=>'n:'+k)}
+function fasiL(){if(G.pst)return[];return urutS(UPS.filter(u=>RASA[u.k]&&u.k!=='prime'&&!G.up[u.k]&&(!u.lv||terbuka('mewah'))&&G.cash-u.c>=(u.c>50?2:1)*biayaTetap()).map(u=>u.k)).map(k=>'f:'+k)}
+// member yang masih kurang untuk turnamen, 0 kalau bukan itu halangannya
+const kurangM=()=>terbuka('turnamen')&&!aktifK('turnamen')?Math.max(0,Math.ceil(PROG.turnamen.m-G.member)):0;
+function promosi(siang){const K=siang?['promo','komunitas']:kurangM()?['komunitas','influ']:G.fame<45?['eksib','influ']:['komunitas','eksib'];return K.filter(k=>bisaP(k)&&(R.net>=0||hargaBuka(k)<=10)&&!(G.siapL||[]).includes(k)&&hargaBuka(k)<G.cash*.25).map(k=>'p:'+k)}
+function saranLain(siang){const k=KK.find(k=>!aktifK(k)&&bisaP(k)),lg=!G.pst&&G.month>2&&kasL(R.net<0?3:1.5)&&G.rival.some(v=>!v.tutup)?['l:sebelah']:[];if(k)return'p:'+k;
+ const L=[...bisaP('youth')?['p:youth']:[],...aturL(),...fasiL(),...lg,...promosi(siang)];return L.find(segarL)||L.filter(l=>umurL(l)>1).sort((a,b)=>umurL(b)-umurL(a))[0]||(R.net<0&&!kasL(3)?'d:kas':'')}
+
 // ---------- satu sebab utama dan satu langkah keluar. Langkahnya bukan yang paling untung menurut hitungan, tapi yang menjawab sebabnya
 // hasil: {j judul, t sebab, l langkah}. l: 'p:program', 'b:program' (lepas), 'h:tarif', 'a:aturan', 't:tab'
 function sebabBulan(b){const L=R.log,n=R.net,rugi=n<0,masuk=R.ti||1,o=Math.round(R.occ*100),be=Math.round(R.be*100),sepi=R.occ<R.be,kb=G.pst?0:Math.round(L.kabur||0),K=rataPuas(),tahan=K<62&&R.occ*100>batasIsi()-24,W=['pagi','siang','sore','malam'],mn=b.indexOf(Math.min(...b)),jam=Math.round(b[mn]*100),wajar=Math.round(fair()/10)*10,isi=`Court terisi ${o}%, impasnya ${be}%.`,
-  bisa=k=>terbuka(k)&&!tolak(k,[]),prog=k=>bisa(k)?'p:'+k:'',atur=()=>{const p=puasG(),g=[...GK].sort((x,y)=>p[x]-p[y])[0],x=faktor(g).filter(x=>x.d<0&&x.k!=='manja'&&!KUNCI[x.k])[0];return!x?'':x.k==='tarif'&&G.price>wajar?'h:'+wajar:ATURAN[x.k]&&G.atur[x.k]?'a:'+x.k:['court','parkir','antre','usang','wc','tunggu'].includes(x.k)?'t:bangun':''},
-  jamSepi=()=>mn<2?prog('academy')||prog('promo'):mn===3?prog('regular')||prog('komunitas'):prog('komunitas'),unci=()=>prog(KK.find(k=>terbuka(k)&&!aktifK(k)&&bisa(k))||'komunitas'),S=[],T=(p,t,l,k)=>S.push({p,t,l,k});
+  bisa=k=>terbuka(k)&&!tolak(k,[]),prog=k=>bisa(k)?'p:'+k:'',atur=()=>{const p=puasG(),g=[...GK].sort((x,y)=>p[x]-p[y])[0],x=faktor(g).filter(x=>x.d<0&&x.k!=='manja'&&!KUNCI[x.k])[0];return!x?'':x.k==='tarif'&&G.price>wajar?'h:'+wajar:ATURAN[x.k]&&G.atur[x.k]&&segarL('n:'+x.k)?'a:'+x.k:['court','parkir','antre','usang','wc','tunggu'].includes(x.k)?'t:bangun':''},
+  jamSepi=()=>mn<2?prog('academy')||promosi(1).find(segarL)||'':mn===3?prog('regular')||prog('papan'):prog('youth'),unci=()=>saranLain(mn<2),S=[],T=(p,t,l,k)=>S.push({p,t,l,k});
  const A=kb>0?alasanPergi()[0]:null;
  if(A&&kb>=Math.max(3,G.member*.07)){const k=A.k;if(KUNCI[k])T(sepi?95:60,`${kb} pemain berhenti. Kebanyakan bilang ${kecilK(PERGI[k].n)}. ${isi}`,prog(k)||unci(),'kunci');else if(k==='harga')T(sepi?92:55,`${kb} pemain berhenti, kebanyakan pindah ke yang lebih murah. ${isi}`,G.price>wajar*1.08?'h:'+wajar:unci(),'tarif')}
  if(tahan)T(sepi?90:58,`Pemain baru puas ${Math.round(K)}%, jadi court tertahan di sekitar ${Math.round(batasIsi())}%. ${biangK()}.`,atur()||unci(),'puas');
@@ -30,14 +45,14 @@ function sebabBulan(b){const L=R.log,n=R.net,rugi=n<0,masuk=R.ti||1,o=Math.round
  if(sepi)T(88,`${isi} Paling sepi ${W[mn]}, cuma ${jam}%.`,jamSepi()||unci(),'isi');
  const cab=R.cab.filter(x=>x[1]<0).sort((x,y)=>x[1]-y[1])[0],ut=R.utang.reduce((s,x)=>s+x[1],0);
  if(cab&&rugi)T(-cab[1]>-n*.6?93:40,`${cab[0]} rugi ${rp(-cab[1])}, dan pusat ikut menombok.`,'t:bangun','cab');
- if(rugi){const kc=(G.siapL||[]).find(k=>KUNCI[k]),isiM=()=>(mn<2?prog('promo')||prog('academy'):prog('komunitas')||prog('influ'))||'t:bangun',P=(G.siapL||[]).filter(k=>PROG[k].w&&!KUNCI[k]).sort((x,y)=>hargaBuka(y)-hargaBuka(x))[0],M=[[L.prog,'biaya program',P&&prog(P)?'b:'+P:G.price<wajar*.96?'h:'+wajar:isiM()],[L.rusak,'perbaikan court',G.up.udin||G.pst?'':'t:bangun'],[-Math.min(0,L.ev+(L.pra||0)),'kejadian bulan ini',''],[ut,'cicilan dan bagi hasil',jamSepi()||unci()||'t:klub'],[L.jrC,'atlet junior','t:tanding']].sort((x,y)=>y[0]-x[0])[0];
+ if(rugi){const kc=(G.siapL||[]).find(k=>KUNCI[k]),isiM=()=>jamSepi()||unci()||'t:bangun',P=(G.siapL||[]).filter(k=>PROG[k].w&&!KUNCI[k]).sort((x,y)=>hargaBuka(y)-hargaBuka(x))[0],M=[[L.prog,'biaya program',P&&prog(P)?'b:'+P:G.price<wajar*.96?'h:'+wajar:isiM()],[L.rusak,'perbaikan court',G.up.udin||G.pst?'':'t:bangun'],[-Math.min(0,L.ev+(L.pra||0)),'kejadian bulan ini',''],[ut,'cicilan dan bagi hasil',jamSepi()||unci()||'t:klub'],[L.jrC,'atlet junior','t:tanding']].sort((x,y)=>y[0]-x[0])[0];
   if(M[0]>0)T(sepi?30:87,`Court terisi ${o}%, sudah di atas impas ${be}%. Tapi ${M[1]} makan ${rp(M[0])}, ${Math.round(M[0]/masuk*100)}% dari uang masuk.${M[0]===L.prog&&P&&!bisa(P)&&G.cd[P]?` ${namaP(P)} jeda dulu bulan depan, jadi biayanya turun sendiri.`:M[0]===L.prog&&!P&&kc?` Programnya yang bikin pemain balik, jadi tutup biayanya dengan ${G.price<wajar*.96?'tarif yang pas':`mengisi ${W[mn]}, baru ${jam}%`}.`:''}`,M[2]||(M[0]===L.prog?'':unci()),M[1]==='biaya program'?'prog':M[1]==='perbaikan court'?'rusak':M[1][0]==='c'?'cicil':'lain')}
  else{if(!G.pst&&G.courts<CFG.maxCourt&&syaratCourt().every(x=>x[1]))T(70,`Court terisi ${o}%, bulan lalu untung, dan kasmu cukup. Saatnya tambah court.`,'t:bangun','court');
   if(!sepi)T(b[mn]<.45?35:20,b[mn]<.45?`${kapital(W[mn])} masih ${jam}%, padahal court sudah di atas impas ${be}%.`:`Court terisi ${o}%, di atas impas ${be}%. Tinggal menjaga pemain tetap betah.`,b[mn]<.45?jamSepi()||unci():unci(),'isi')}
  const x=S.sort((x,y)=>y.p-x.p)[0]||{t:isi,l:''};return{j:rugi?'Kenapa tekor?':x.p>=88?'Untung, tapi hati-hati':x.p===70?'Waktunya ekspansi':'Biar untungnya naik',...x,S}}
 const kecilK=t=>t[0].toLowerCase()+t.slice(1);
 const ajakP=k=>(/^(Pasang|Undang)/.test(namaP(k))?'':'Pasang ')+namaP(k);
-const teksSol=l=>{const[a,x]=(l||'').split(':'),b=G.month;return a==='p'?`${ajakP(x)} bulan ${b}`:a==='b'?`Lepas ${namaP(x)} dari bulan ${b}`:a==='h'?`Ubah tarif jadi Rp${x} rb`:a==='a'?`Matikan ${ATURAN[x].n}`:a==='t'?{bangun:'Lihat di tab Bangun',klub:'Lihat pinjaman di tab Klub',tanding:'Lihat di tab Tanding'}[x]:''};
+const teksSol=l=>{const[a,x]=(l||'').split(':'),b=G.month;return a==='p'?`${ajakP(x)} bulan ${b}`:a==='b'?`Lepas ${namaP(x)} dari bulan ${b}`:a==='h'?`Ubah tarif jadi Rp${x} rb`:a==='a'?`Matikan ${ATURAN[x].n}`:a==='n'?`Nyalakan ${ATURAN[x].n}`:a==='f'?`Bangun ${UPS.find(u=>u.k===x).n}`:a==='l'?'Tantang lapangan sebelah':a==='d'?'Tahan belanja dulu':a==='t'?{bangun:'Lihat di tab Bangun',klub:'Lihat pinjaman di tab Klub',tanding:'Lihat di tab Tanding'}[x]:''};
 
 // ---------- Hasil bulan
 function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.log,n=R.net,h=one(HEAD[n<0?'rugi':n<20*G.courts?'biasa':n<60*G.courts?'bagus':'gila']),row=barisKas,b=L.blok.map(x=>x[1]?x[0]/x[1]:0),K=Math.round(rataPuas()),dK=R.puasA==null?0:K-R.puasA,dN=R.nomL?R.nomL-R.nomA:0,out=n-R.ti-R.cab.reduce((s,x)=>s+x[1],0);
@@ -52,7 +67,7 @@ function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.
  ${lb?lipat('papan','Trekkr Leaderboard',`Putra, putri, fixmix${G.pst?'':'. Pilih yang mau diadu'}`,'Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${G.pst?'':'<button class="btn" data-pa="papan">Pilih pemain untuk diadu</button>'}${tautP('papan','laporan')}</div>`):''}</div>
  <h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
  <div class="foot"><button class="btn" id="toRek">Lihat rekomendasi</button></div>`;
- const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
+ const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);G.rkP=Object.fromEntries([...Object.entries(G.rkP||{}).filter(x=>G.month-x[1]<6),...rek.map(x=>[x.l,G.month])]);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
  if(naik)rayaLevel(lv0)}
 
 // ---------- awal bulan: kejadian yang harus dijawab muncul satu per satu, lalu layarnya
