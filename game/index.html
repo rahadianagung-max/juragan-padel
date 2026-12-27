@@ -186,7 +186,7 @@ body.pita{--pita:26px}body.pita.ktk{--pita:42px}body.pita #awan{border-bottom:2p
 #tiker{height:26px;overflow:hidden;background:#fffdf4;color:var(--ink);border-bottom:2px solid var(--ink);font:600 13px/24px var(--body);white-space:nowrap;flex:none}#tiker>div{display:inline-flex;animation:tkr 30s linear infinite}#tiker span{display:inline-flex;align-items:center;gap:6px;padding-right:20px}#tiker .ulang{gap:0;padding:0}#tiker i{width:11px;height:11px;border-radius:3px;flex:none}#tiker b{font-weight:700}#tiker em{font:700 11px/16px var(--disp);background:var(--red);color:#fff;border-radius:5px;padding:0 5px}@keyframes tkr{to{transform:translateX(-50%)}}.home #tiker,.lihat #tiker,.home #pasar,.home #say,.home #queue{display:none}.jeda #tiker>div{animation-play-state:paused}@media(prefers-reduced-motion:reduce){#tiker{overflow-x:auto}#tiker>div{animation:none}}
 /* tombol kecil di bawah */
 #ktl{display:flex;gap:5px}#ktl button{position:relative;min-width:40px;height:32px;padding:0 7px;border-radius:9px;background:#14213dd9;color:#fff;font:600 12px/1 var(--disp)}#ktl button::after{content:'';position:absolute;inset:-6px -2px}#ktl #spd{background:var(--yel);color:var(--ink);font-weight:700;font-size:13px}
-#ktl{position:absolute;right:8px;bottom:14px;z-index:3}#ktl #mute{display:none;position:absolute;right:0;bottom:44px}.jeda #ktl #mute{display:block}
+#ktl{position:absolute;right:8px;bottom:14px;z-index:3}#ktl #mute{display:none;position:absolute;right:0;bottom:44px;white-space:nowrap;width:max-content}.jeda #ktl #mute{display:block}
 .home #ktl,.lihat #ktl{display:none}#hint{left:8px;right:8px;top:8px;max-width:calc(100% - 22px);z-index:1}#hint:not(:empty)~#puas,#hint:not(:empty)~#wchip{visibility:hidden}
 #tgt{left:126px;right:8px;top:8px;max-width:none;margin:0;min-height:0;height:32px;padding:0 10px;border-radius:10px;background:#14213dc4;font-size:13px}#tgt span{height:29px;align-items:center;white-space:nowrap}#tgt span>:last-child{flex:none}#tgt span>:first-child{overflow:hidden;text-overflow:ellipsis}#tgt>i{position:absolute;left:0;right:0;bottom:0;height:4px;margin:0;border-radius:0 0 10px 10px}#puas{top:8px;width:auto;height:32px;padding:0 6px;display:flex;align-items:center;gap:3px;border-radius:10px;background:#14213dc4}#puas>*{width:23px!important;height:23px!important}#puas::after,#tgt::after{content:'';position:absolute;inset:-7px 0}#wchip{bottom:auto;top:46px;padding:4px 9px;display:flex;align-items:center;gap:7px;font-size:12px;border-radius:9px}#wchip[hidden]{display:none}#wchip .meter{width:44px;margin:0}
 @media(max-width:379px){#tarif button{width:38px}#tarif span{width:88px}#ktl{gap:4px}#ktl button{min-width:38px;padding:0 5px}}
@@ -1885,13 +1885,13 @@ function pilihKabar(){G.kabM=G.month;G.upah=0;if(G.month>12&&(G.month-1)%12===0&
 const GANGGU=[
  {n:'Ngaret!',k:1,a:'Waktunya habis dari tadi. Katanya "satu poin lagi", dan ini poin ketujuh.',y:'Rombongan ngaret bubar. Foto bersamanya dilanjutkan di parkiran.',x:'Yang ngaret pulang sendiri, setelah pemain berikutnya keburu pergi.'},
  {n:'Nggak datang!',k:1,w:()=>!G.atur.dp,a:'Yang booking tidak muncul. Alasannya ban bocor, padahal biasanya naik ojol.',y:'Court dilempar ke daftar tunggu. Dalam 9 detik sudah ada yang mau.',x:'Court kosong menunggu orang yang ternyata lagi di mal.'},
- {n:'Ada kucing!',k:2,a:'Seekor kucing tidur tepat di garis servis. Tidak ada yang berani.',y:'Kucingnya pindah ke kursi wasit. Keputusannya lebih adil.',x:'Kucingnya bangun sendiri. Pemainnya sudah pulang.'},
+ {n:'Ada kucing!',k:2,b:'meong',a:'Seekor kucing tidur tepat di garis servis. Tidak ada yang berani.',y:'Kucingnya pindah ke kursi wasit. Keputusannya lebih adil.',x:'Kucingnya bangun sendiri. Pemainnya sudah pulang.'},
  {n:'Dobel booking!',k:3,a:'Dua rombongan, satu court, dan dua-duanya pegang screenshot.',y:'Ditengahi. Mereka main bareng, sekarang satu grup WA.',x:'Dua rombongan sama-sama pulang, dan sama-sama kasih bintang dua.'},
- {n:'Lampu mati!',k:2,w:()=>R.hour>=17,a:'Lampu court padam. Bolanya masih terdengar, orangnya tidak kelihatan.',y:'Lampu nyala lagi. Ternyata ada yang numpang cas HP.',x:'Mereka main pakai senter HP, lalu menyerah.'},
+ {n:'Lampu mati!',k:2,b:'padam',w:()=>R.hour>=17,a:'Lampu court padam. Bolanya masih terdengar, orangnya tidak kelihatan.',y:'Lampu nyala lagi. Ternyata ada yang numpang cas HP.',x:'Mereka main pakai senter HP, lalu menyerah.'},
  {n:'Ribut skor!',k:2,a:'"Tadi 30-15!" "15-30!" Permainan berhenti, debatnya tidak.',y:'Skor diulang dari 0-0. Dua-duanya merasa dirugikan, berarti adil.',x:'Debatnya habis bersamaan dengan jam sewanya.'}];
 // makin ramai dan makin lama usahamu, makin sering terjadi
 const peluangG=g=>.065+Math.min(.05,g.month*.006),lamaG=g=>g.up.resep?3.6:7;
-function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd('bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
+function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd(g.b||'bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
 function ketukG(c,i){snd('pel');if(--c.tap>0)return;c.st='open';c.t=.15;R.log.beres++;semuaPuas(.3);say(c.gg.y);float(i,'Beres!','#b9f6ca',18)}
 // tulisan di atas court juga bisa diketuk, tidak hanya court-nya
 function kenaBalon(x,y){let k=-1,d=1e9;R.courts.forEach((c,i)=>{if(c.st!=='gg'&&c.st!=='fix')return;const[a,b]=lot(i),p=P(a+5,b+10,5.4),j=Math.abs(y-p[1])*2.5+Math.abs(x-Math.max(60,Math.min(W-60,p[0])));if(Math.abs(y-p[1])<19&&j<95&&j<d){d=j;k=i}});return k}
@@ -3429,7 +3429,7 @@ const kartuCabR=v=>({t:`Utang cabang ${KOTA[v.k].n} lunas!`,w:['Mas Bank','Jurag
 const biayaRaya=(c,v)=>c===1?6+(v?v.n:G.courts)*4:c;
 const namaR=(v,n)=>{if(!v||v===cabKu())nama(n);else v.fame=lim(v.fame+n,0,100)},namaBalik=k=>cabR(k)?'Utang cabang '+KOTA[k.slice(4)].n:NRAYA[k];
 // dipanggil di awal bulan, atau langsung saat pemain melunasi sendiri. Satu per satu kalau lunasnya bersamaan
-function cekRaya(){const k=antreRaya()[0];if(!k)return false;const v=cabR(k),x=v?kartuCabR(v):RAYA[k],t=totalUtang(),habis=k!=='bagi'&&k!=='bep'&&t.awal&&t.sisa<.05&&antreRaya().length===1;if(v)v.rb=1;else G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('seru');
+function cekRaya(){const k=antreRaya()[0];if(!k)return false;const v=cabR(k),x=v?kartuCabR(v):RAYA[k],t=totalUtang(),habis=k!=='bagi'&&k!=='bep'&&t.awal&&t.sisa<.05&&antreRaya().length===1;if(v)v.rb=1;else G.ray[k]=1;if(mode==='plan')gambarRencana();ukur('modal_kembali',{sumber:k,bulan:G.month});snd('raya');
  ask(habis?'Merdeka dari cicilan!':x.t,x.b()+(habis?`\n\nIni pinjaman terakhirmu. ${bagiHasil()?'Yang tersisa hanya bagi hasil investor.':'Mulai bulan ini tidak ada cicilan lagi.'}`:''),
   x.o.map(([l,c,n,p,h])=>[l,biayaRaya(c,v),n,p,h]).filter(o=>!o[1]||G.cash>=o[1]).map(([l,c,n,p,h])=>[l+(c?` (${rp(c)})`:' (gratis)'),()=>{if(c)money(-c);if(n)namaR(v,n);if(p)semuaPuas(p);konfeti();return h+(n?`\n\nPopularitas${v?' cabang '+KOTA[v.k].n:''} +${n}.`:'')}]),{w:x.w,s:x.s,fx:k==='bagi'||k==='bep'?'balik':'lunas'});
  konfeti();if(mode!=='play')save();return true}
@@ -3555,7 +3555,7 @@ function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisa
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');
  m.innerHTML=`<div class="nl"><img data-lc="${n-1}" alt=""><small>Naik ke level ${n}</small><h2>${PANGKAT[n-1].n}</h2></div><div class="nlb"><h3>Terbuka sekarang</h3><ul>${B.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="nlb tt"><h3>Tantangan baru</h3><ul>${T.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L[L.length-1].s}</p></div><button class="btn" id="bt">Siap</button><button class="btn yel" data-pamer>Pamerkan badge</button>`;
- $('modal').hidden=false;m.scrollTop=0;snd('seru');pasangPamer(m);$('bt').onclick=()=>{$('modal').hidden=true}}
+ $('modal').hidden=false;m.scrollTop=0;snd('raya');pasangPamer(m);$('bt').onclick=()=>{$('modal').hidden=true}}
 // ---------- peta level: semua yang sudah dan akan datang
 function bukaPeta(){const m=$('mbox'),n=lvl();m.innerHTML=`<h2>Peta level</h2><p>Tiap level membuka mainan baru, dan mengundang masalah baru.</p>${PANGKAT.map((p,i)=>`<div class="pt ${i<n?'ya':i===n?'ini':''}"><img alt="" data-pl="${i}"><div><small>Level ${i+1}${i===n-1?', kamu di sini':i===n?', berikutnya':''}</small><b>${p.n}</b><p>${p.d}.</p><p>${JALUR[i]?`<strong>Ujian:</strong> loyalitas pemain ${JALUR[i].u}%.</p><p>`:''}<strong>Terbuka:</strong> ${ISI[i].b.join(', ')}.</p><p class="lw"><strong>Tantangan:</strong> ${ISI[i].t.join(' ')}</p></div></div>`).join('')}<button class="btn" id="bt" style="margin-top:14px">Kembali</button>`;
  $('modal').hidden=false;m.scrollTop=0;m.querySelectorAll('[data-pl]').forEach(e=>e.src=lencana(+e.dataset.pl,150,+e.dataset.pl>=n));$('bt').onclick=()=>{$('modal').hidden=true;if(mode==='play'){paused=false;last=0}}}
@@ -3620,7 +3620,7 @@ function simpanJalan(kirim){if(mode!=='play'||!R||!R.bb)return;jamJ=0;if(!dasarJ
 const simpanTenang=kirim=>{if($('modal').hidden)simpanJalan(kirim)};
 const detakJ=dt=>{if((jamJ+=dt)>2)simpanTenang()};
 // kejadian acak di tengah bulan: disimpan tepat sebelumnya, lalu diundi dengan bibit yang ikut tersimpan. Muat ulang memunculkan kejadian yang sama
-function undi(f){simpanJalan();const asli=Math.random;let a=(R.bb+R.un++*7919)>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=asli}}
+function undi(f){simpanJalan();const asli=Math.random;let a=(R.bb+R.un++*7919)>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=asli;if(!$('modal').hidden&&performance.now()-SU.akhir>150)snd('drama')}}
 function lanjutJalan(){const j=JALAN;JALAN=null;if(gerbang()){JALAN=j;return}
  try{if(!j.R.bb||!j.R.courts.length||!j.R.log)throw 0;muatG(j.G);R=j.R}catch(e){muatG(store.get());JALAN=null;R=null;return G.month===1&&!G.buka?rencana():shop()}
  dasarJ='';hide();floats=[];viewT=null;trayKey='';mode='play';paused=false;beku=true;last=0;lapisJeda();$('spd').textContent=speed+'x';tray();hud();pasar();hint('Lanjut dari titik terakhir',5);ukur('lanjut_bulan',{bulan:G.month})}
@@ -4031,7 +4031,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur bulan dibuka, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='81676d3d2190',VB={t:Date.now(),ada:false};
+const VERSI='60d5a6826634',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
@@ -4239,6 +4239,90 @@ function pasangAtur(L){const P=$('plan'),q=(s,f)=>P.querySelectorAll(s).forEach(
  if($('tcb'))$('tcb').onclick=()=>{const v=cabKu(),c=courtCab(v);if(G.cash<c)return;G.cash-=c;v.n=++G.courts;v.fame=G.fame=Math.min(100,G.fame+5);lagi('seru')};if($('fsc')&&G.pst)$('fsc').onclick=()=>{$('mbox').scrollTop=0;fasCab(G.cab.indexOf(cabKu()))};q('[data-jg]',d=>{G.pst.m=jgM=d.jg;lagi()});
  $('buka').onclick=()=>{const M1=G.month===1,rv=abaiRv();HSL=null;LEPAS='';BKA={};TAB='program';G.buka=1;startRound();R.puasA=Math.round(rataPuas());R.log.pra=G.pra||0;G.pra=0;for(const k of L)mulai(k);bayarS();bukaJr();mulaiKt();G.siapL=L.filter(k=>!tetapP(k));G.siap=[];if(M1)say(L.length?'Pita digunting. Rombongan pertama langsung cari spot foto.':'Pita digunting. Tepuk tangan dari Mas Udin, sendirian.');else if(rv)say(rv);tray();hud();pasar();simpanJalan()}}
 </script>
+<script>// suara.js
+// ---------- suara: efek dan suasana kota. Semuanya dibuat dari kode (Web Audio), tanpa berkas audio, jadi tetap ada saat tanpa sinyal
+// suM: 2 efek + suasana, 1 efek saja, 0 senyap. Disimpan per HP. Pengacaknya sendiri (suR) supaya tidak menggeser undian kejadian di jalan.js
+const KSU='juragan-padel-suara',NSU=['Senyap','Efek saja','Suara'],SU={c:null,ketuk:0,akhir:0,jejak:{},diam:0,L:{}};
+let suM=2,suB=(Date.now()|0)||7;
+const suR=(a=0,b=1)=>{suB^=suB<<13;suB^=suB>>>17;suB^=suB<<5;return a+(suB>>>0)/4294967296*(b-a)};
+const bolehSu=()=>suM>0&&G.sound!==false;
+function mulaiSu(){let v=null;try{v=localStorage.getItem(KSU)}catch(e){}suM=v===null?G.sound===false?0:2:Math.max(0,Math.min(2,+v||0));G.sound=suM>0;tulisSu()}
+function tulisSu(){$('mute').textContent=NSU[suM];$('mute').setAttribute('aria-label','Suara: '+['mati','efek saja','efek dan suasana'][suM]+'. Ketuk untuk mengganti')}
+function gantiSu(){suM=(suM+2)%3;G.sound=suM>0;try{localStorage.setItem(KSU,suM)}catch(e){}tulisSu();if(suM)bukaSu();detakSu()}
+
+// ---- mesin: efek dan suasana punya jalur sendiri, lalu lewat peredam supaya tidak pecah
+function rakitSu(c,ke=c.destination){SU.c=c;const k=c.createDynamicsCompressor();k.threshold.value=-16;k.ratio.value=6;k.connect(ke);const g=v=>{const x=c.createGain();x.gain.value=v;x.connect(k);return x};SU.ef=g(2.5);SU.lt=g(0);
+ const f=22050,buat=(d,isi)=>{const b=c.createBuffer(1,f*d,f),x=b.getChannelData(0);isi(x);return b};
+ SU.putih=buat(3,x=>{for(let i=0;i<x.length;i++)x[i]=suR(-1,1)});
+ SU.coklat=buat(4,x=>{const L=x.length,n=f*.4|0,y=new Float32Array(L+n);let a=0;for(let i=0;i<L+n;i++){a=(a+suR(-1,1)*.06)*.985;y[i]=a*3}for(let i=0;i<L;i++)x[i]=i<n?y[i]*Math.sqrt(i/n)+y[L+i]*Math.sqrt(1-i/n):y[i]}); // ujungnya disambung halus
+ const lapis=(b,...S)=>{const s=c.createBufferSource(),v=c.createGain();s.buffer=b;s.loop=true;let n=s;for(const[t,fr,q]of S){const y=c.createBiquadFilter();y.type=t;y.frequency.value=fr;y.Q.value=q||.7;n.connect(y);n=y}v.gain.value=0;n.connect(v);v.connect(SU.lt);s.start(0,suR(0,2));return v.gain};
+ SU.L={ram1:lapis(SU.putih,['bandpass',430,1.4],['lowpass',900]),ram2:lapis(SU.putih,['bandpass',860,2],['lowpass',1500]),jalan:lapis(SU.coklat,['bandpass',420,.6],['highpass',220],['lowpass',1100]),laut:lapis(SU.putih,['lowpass',620],['highpass',120]),hujan:lapis(SU.putih,['highpass',1300],['lowpass',7000]),kereta:lapis(SU.coklat,['bandpass',520,.8],['highpass',250])}}
+// browser baru mengizinkan suara setelah layar diketuk
+function bukaSu(){if(!SU.ketuk||!bolehSu())return null;if(!SU.c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}rakitSu(new A())}
+ if(SU.c.state!=='running'){const p=SU.c.resume();if(p&&p.catch)p.catch(()=>{})}return SU.c}
+
+// ---- alat: nada dan desis, keduanya lembut di awal dan akhir. o: tp jenis, ke frekuensi akhir, a lama naik, p kiri-kanan, di jalur
+function keluarSu(o){const d=o.di||SU.ef;if(!o.p||!SU.c.createStereoPanner)return d;const n=SU.c.createStereoPanner();n.pan.value=o.p;n.connect(d);return n}
+function kurvaSu(v,t,d,a){const g=SU.c.createGain(),x=g.gain;x.setValueAtTime(1e-4,t);x.linearRampToValueAtTime(Math.max(2e-4,v),t+Math.min(a,d*.5));x.exponentialRampToValueAtTime(1e-4,t+d);return g}
+function nadaSu(f,t,d,v,o={}){const s=SU.c.createOscillator(),g=kurvaSu(v,t,d,o.a||.005);s.type=o.tp||'sine';s.frequency.setValueAtTime(f,t);if(o.ke)s.frequency.exponentialRampToValueAtTime(o.ke,t+d);let n=s;if(o.lp){n=SU.c.createBiquadFilter();n.type='lowpass';n.frequency.value=o.lp;s.connect(n)}n.connect(g);g.connect(keluarSu(o));s.start(t);s.stop(t+d+.03);return s}
+function desSu(t,d,v,o={}){const s=SU.c.createBufferSource(),y=SU.c.createBiquadFilter(),g=kurvaSu(v,t,d,o.a||.003);s.buffer=SU.putih;s.loop=true;y.type=o.tp||'bandpass';y.frequency.setValueAtTime(o.f||1000,t);if(o.ke)y.frequency.exponentialRampToValueAtTime(o.ke,t+d);y.Q.value=o.q||.9;s.connect(y);y.connect(g);g.connect(keluarSu(o));s.start(t,suR(0,2.5));s.stop(t+d+.03)}
+const tepukSu=(t,n,d,v,o={})=>{for(let i=0;i<n;i++){const x=suR();desSu(t+x*d,.05,v*suR(.4,1)*(1-x*.6),{f:suR(900,1900),q:1.1,p:suR(-.7,.7),...o})}};
+const loncengSu=(f,t,d,v,o)=>{nadaSu(f,t,d,v*.8,o);nadaSu(f*2.76,t,d*.45,v*.25,o);nadaSu(f*5.4,t,d*.2,v*.15,o)};
+
+// ---- efek. Angka pertama: jarak minimal (ms) supaya tidak bertumpuk saat dipercepat 3x
+const BUNYI={
+ ketuk:[40,t=>{nadaSu(620,t,.05,.09,{ke:380});desSu(t,.02,.05,{f:2600})}],
+ pok:[50,t=>{nadaSu(760,t,.06,.12,{ke:470});desSu(t,.02,.06,{f:3000})}],
+ // raket kena bola, kadang disusul pantulan kaca
+ bola:[110,(t,p)=>{const v=suR(.45,1);desSu(t,.04,.17*v,{f:suR(1100,1700),p});nadaSu(suR(400,480),t,.07,.2*v,{ke:210,p});if(suR()<.35){const x=t+suR(.14,.24);nadaSu(suR(1250,1500),x,.05,.03*v,{ke:900,p});desSu(x,.03,.06*v,{f:2600,p})}}],
+ in:[700,(t,p)=>{for(let i=0;i<3;i++)desSu(t+i*.11,.05,.07,{f:850,p})}],
+ cash:[420,(t,p)=>{desSu(t,.03,.04,{tp:'highpass',f:5200,p});nadaSu(1865,t+.02,.09,.05,{tp:'triangle',p});nadaSu(2489,t+.08,.26,.06,{tp:'triangle',p});nadaSu(4978,t+.08,.12,.012,{p})}],
+ bad:[350,t=>{[[294,.17],[277,.17],[233,.4]].forEach(([f,d],i)=>nadaSu(f,t+i*.17,d,.13,{tp:'sawtooth',lp:900,a:.02,ke:i>1?f*.86:f*.985}))}],
+ seru:[500,t=>{[523,659,784,1047].forEach((f,i)=>{nadaSu(f,t+i*.085,i>2?.42:.14,.1,{tp:'triangle'});nadaSu(f/2,t+i*.085,i>2?.3:.1,.035,{tp:'square',lp:1400})});tepukSu(t+.3,16,.8,.09)}],
+ raya:[900,t=>{[523,659,784,1047,784,1047].forEach((f,i)=>nadaSu(f,t+[0,.12,.24,.36,.54,.66][i],i>4?.7:.16,.11,{tp:'triangle'}));[262,330,392].forEach(f=>nadaSu(f,t+.66,.7,.045,{tp:'square',lp:1300}));tepukSu(t+.5,46,2.1,.1);nadaSu(900,t+.7,.5,.025,{ke:2100,p:-.4});nadaSu(1000,t+1.1,.45,.02,{ke:2300,p:.5})}],
+ pel:[60,t=>{desSu(t,.12,.12,{f:1100,ke:2600,q:2});nadaSu(820,t,.1,.06,{ke:1500,tp:'triangle'})}],
+ qm:[700,t=>[784,659,523,784].forEach((f,i)=>loncengSu(f,t+i*.2,.6,.09))],
+ peluit:[900,t=>{for(const[x,d]of[[0,.12],[.18,.42]]){const s=nadaSu(2250,t+x,d,.06,{a:.015}),l=SU.c.createOscillator(),g=SU.c.createGain();l.frequency.value=30;g.gain.value=130;l.connect(g);g.connect(s.frequency);l.start(t+x);l.stop(t+x+d);desSu(t+x,d,.03,{f:2400,q:3,a:.015})}}],
+ drama:[900,t=>{[[98,.2,0],[98,.2,.24],[73.4,1,.48]].forEach(([f,d,x])=>{nadaSu(f*2,t+x,d,.17,{tp:'sawtooth',lp:1500,a:.012});nadaSu(f*1.189*4,t+x,d,.05,{tp:'triangle'});desSu(t+x,.12,.14,{tp:'lowpass',f:420})})}],
+ meong:[900,t=>{const c=SU.c,s=c.createOscillator(),y=c.createBiquadFilter(),g=kurvaSu(.22,t,.55,.09);s.type='sawtooth';s.frequency.setValueAtTime(430,t);s.frequency.linearRampToValueAtTime(690,t+.17);s.frequency.linearRampToValueAtTime(390,t+.55);y.type='bandpass';y.Q.value=3.5;y.frequency.setValueAtTime(700,t);y.frequency.linearRampToValueAtTime(1900,t+.2);y.frequency.linearRampToValueAtTime(750,t+.55);s.connect(y);y.connect(g);g.connect(SU.ef);s.start(t);s.stop(t+.58)}],
+ padam:[500,t=>{desSu(t,.03,.16,{f:1800});nadaSu(420,t+.03,.55,.1,{ke:45,tp:'sawtooth',lp:900})}],
+ rusak:[400,t=>{desSu(t,.16,.24,{tp:'lowpass',f:700});for(let i=0;i<4;i++)nadaSu(suR(1500,3300),t+.05+i*.06,.12,.06,{tp:'triangle',p:suR(-.4,.4)})}],
+ klakson:[600,t=>{for(const x of[0,.17])for(const f of[415,523])nadaSu(f,t+x,.12,.045,{tp:'square',lp:1700,a:.01})}],
+ guntur:[2500,t=>{desSu(t,2.2,.3,{tp:'lowpass',f:480,ke:110,a:.12});desSu(t+.25,1.2,.2,{tp:'lowpass',f:700,ke:160,a:.05,p:.4})}],
+ laba:[900,t=>{[0,.07,.13,.2,.3].forEach((x,i)=>nadaSu([1319,1568,1760,2093,2637][i],t+x,i>3?.5:.1,.07,{tp:'triangle'}));desSu(t+.3,.08,.07,{tp:'highpass',f:5000});tepukSu(t+.4,10,.6,.06)}],
+ rugi:[900,t=>{[[349,.2],[330,.2],[311,.2],[262,.75]].forEach(([f,d],i)=>nadaSu(f,t+i*.21,d,.13,{tp:'sawtooth',lp:850,a:.02,ke:i>2?f*.8:f*.98}))}]};
+// p: letak kiri-kanan, -1 sampai 1
+function snd(k,p=0){if(!bolehSu()||!BUNYI[k])return;try{const w=performance.now();if(w-(SU.jejak[k]||-1e4)<BUNYI[k][0])return;const c=bukaSu();if(!c||c.state!=='running'&&w-SU.ketuk>500)return;SU.jejak[k]=SU.akhir=w;SU.diam=0;BUNYI[k][1](c.currentTime+.006,p)}catch(e){}}
+const sisiSu=i=>{const[a,b]=lot(i);return Math.max(-.7,Math.min(.7,(P(a+5,b+10)[0]/W-.5)*1.5))};
+
+// ---- suasana: dipanggil 4 kali per detik, mengikuti kota, jam, hujan, dan ramainya court
+const TT=(v,t,d,x)=>nadaSu(v,t,d,x,{di:SU.lt,p:suR(-.7,.7)});
+const KHSU={ // sesekali, h: jam
+ bali(t){const N=[277,311,415,440,554];let x=t;for(let i=0;i<5;i++){loncengSu(N[suR(0,5)|0]*2,x,1,.05,{di:SU.lt,p:.4});x+=suR(0,1)<.4?.16:.32}},
+ bandung(t){const N=[523,587,659,784,880],p=-.4;for(let i=0;i<4;i++){const f=N[suR(0,5)|0];for(let j=0;j<7;j++)nadaSu(f,t+i*.42+j*.05,.07,.035,{tp:'triangle',di:SU.lt,p})}},
+ surabaya(t){const p=suR(-.6,.6);[0,.17,.34,.7,.87].forEach(x=>loncengSu(1700,t+x,.3,.035,{di:SU.lt,p}))}, // tukang bakso
+ jakarta(t,h){const p=suR(-.6,.6);if(h>17)[0,.14,.28,.56,.7,.84].forEach(x=>{nadaSu(950,t+x,.05,.07,{tp:'triangle',ke:800,di:SU.lt,p});desSu(t+x,.02,.05,{f:1900,di:SU.lt,p})});else for(const x of[0,.2])for(const f of[392,494])nadaSu(f,t+x,.13,.022,{tp:'square',lp:1100,a:.01,di:SU.lt,p})}, // nasi goreng tek-tek, siang klakson
+ makassar(t,h){if(h>18)for(const f of[110,138])nadaSu(f,t,1.6,.06,{tp:'sawtooth',lp:420,a:.25,di:SU.lt,p:-.5});else for(let i=0;i<3;i++)nadaSu(suR(1250,1500),t+i*.27,.22,.03,{ke:850,tp:'triangle',a:.03,di:SU.lt,p:-.5})}}; // kapal, siang camar
+function warnaSu(h,k,hujan){const t=SU.c.currentTime+.02;if(hujan)return;
+ if(h<9.5&&suR()<.45){const f=suR(2600,3600),n=2+suR(0,3)|0,p=suR(-.8,.8);for(let i=0;i<n;i++)nadaSu(f*suR(.95,1.1),t+i*.11,.08,.025,{ke:f*suR(1.15,1.4),di:SU.lt,p,a:.02})}
+ if(h>18.5&&suR()<.5){const f=suR(4100,4600),p=suR(-.8,.8);for(let i=0;i<4;i++)nadaSu(f,t+i*.05,.035,.014,{di:SU.lt,p,a:.01})}
+ if(suR()<(k==='jakarta'||k==='surabaya'?.05:.025)){const s=suR()<.5?-1:1;desSu(t,2.4,.1,{tp:'lowpass',f:420,ke:240,a:1,di:SU.lt,p:s*.4})}
+ if(suR()<.03)KHSU[k]&&KHSU[k](t,h)}
+function aturSu(h,k,isi,hujan,rame){const c=SU.c,t=c.currentTime,L=SU.L,s=(g,v,x=.25)=>g.setTargetAtTime(v,t,x),r=hujan?.35:1,pantai=k==='bali'||k==='makassar';
+ s(L.ram1,(.01+.04*isi+.022*rame)*r*suR(.35,1.7),.07);s(L.ram2,(.004+.024*isi+.014*rame)*r*suR(.15,1.9),.06);
+ s(L.jalan,(k==='jakarta'||k==='surabaya'?.075:.04)*(h>21||h<7?.5:1));s(L.laut,pantai?.04+.035*Math.sin(t*.9):k==='surabaya'?.02:0,.4);s(L.hujan,hujan?.026:0,.5)}
+function detakSu(){const c=SU.c;if(!c)return;const w=performance.now(),nyala=suM===2&&bolehSu()&&mode==='play'&&!!R&&!beku&&!document.hidden;
+ if(c.state!=='running'){if(nyala)bukaSu();return}
+ SU.lt.gain.setTargetAtTime(nyala?$('modal').hidden&&!paused?1:.35:0,c.currentTime,nyala?.35:.12);
+ if(nyala){SU.diam=0;const k=kotaL(),n=R.courts.length||1,hj=R.rain>0;aturSu(R.hour,k,R.courts.filter(x=>x.st==='play').length/n,hj,Math.min(1,R.crowd/11));
+  const s=typeof REL==='object'&&REL[k]&&!calm?(now*7)%130-34:-99;SU.L.kereta.setTargetAtTime(s>-12&&s<52?.13:0,c.currentTime,.5);if(!paused)warnaSu(R.hour,k,hj)}
+ else if(++SU.diam>16&&w-SU.akhir>3500)c.suspend().catch(()=>{})} // hemat baterai saat tidak ada yang berbunyi
+setInterval(()=>{try{detakSu()}catch(e){}},250);
+for(const e of['pointerdown','pointerup','touchend','keydown'])document.addEventListener(e,()=>{SU.ketuk=performance.now();if(SU.c&&SU.c.state!=='running'||e!=='pointerdown'&&!SU.c)bukaSu()},{capture:true,passive:true});
+// tombol yang belum punya bunyi sendiri dapat ketukan halus
+document.addEventListener('click',e=>{SU.ketuk=performance.now();if(performance.now()-SU.akhir>90&&e.target.closest&&e.target.closest('button,a,summary,label'))snd('ketuk')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SU.c)SU.c.suspend().catch(()=>{})});
+</script>
 <script>// game.js
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),one=a=>a[Math.random()*a.length|0];
 const num=(n,d=1)=>n.toLocaleString('id-ID',{maximumFractionDigits:d});
@@ -4259,8 +4343,6 @@ const isianNama=v=>`<div class="nm"><input id="nm" maxlength="${NMAX}" value="${
 function pasangNama(f){const e=$('nm');e.oninput=()=>f(bersih(e.value));e.onkeydown=v=>{if(v.key==='Enter')e.blur()};$('nmx').onclick=()=>{e.value=usul(e.value);f(e.value)}}
 function gantiNama(){const m=$('mbox');let v=G.merek;m.innerHTML=`<h2>Ganti nama lapangan</h2><p>Spanduk lama bisa dijadikan alas ngepel.</p>${isianNama(v)}<button class="btn" id="nmo" style="margin-top:14px">Simpan</button>`;$('modal').hidden=false;pasangNama(x=>v=x);$('nmo').onclick=()=>{G.merek=v.trim()||G.merek;$('modal').hidden=true;shop()}}
 const save=()=>{if(mode==='play'&&R)return simpanJalan(1);dasarJ='';store.set(G);catatSimpan()};
-// ---------- suara
-let ac;function snd(k){if(!G.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const S={pok:[[520,.05]],in:[[420,.06],[620,.07]],cash:[[880,.07],[1175,.07],[1568,.13]],bad:[[220,.14],[160,.2]],seru:[[660,.07],[880,.07],[1100,.07],[1320,.16]],pel:[[300,.05]],qm:[[440,.08],[660,.08],[990,.08],[1480,.2]]}[k];let t=ac.currentTime;for(const[f,d]of S){const o=ac.createOscillator(),g=ac.createGain();o.type=k==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(k==='pok'?.05:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
 // ---------- angka inti
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
 // uang pinjaman masuk kas, bukan pendapatan: tidak ikut dihitung sebagai laba
@@ -4301,7 +4383,7 @@ function impas(g,price){const h=(g.jam8===1?20:g.jam8===2?21:LOC[g.loc].tutup)-6
 // ---------- kerusakan court
 const kaliRusak=g=>RUSAKX[g.jenis]*(g.up.udin?.5:1)*rusakM(g),hargaRusak=c=>Math.max(1,Math.round(c.rs[1]*kaliRusak(G)));
 const biayaRusak=(g,o)=>o*g.courts*21*peluangRusak(g)*RUSAK.reduce((s,x)=>s+x[1],0)/RUSAK.length*kaliRusak(g); // perkiraan sebulan
-function rusakin(c,n){c.st='fix';c.players=[];c.rs=n?RUSAK.find(x=>x[0]===n):one(RUSAK);c.t=G.up.udin?1:7;snd('bad');if(G.up.udin)return;const h=hargaRusak(c);say(`${c.rs[0]}. Perbaikan ${rp(h)}, kalau dibiarkan jadi ${rp(h*1.5)}.`);if(!G.kenal.rusak){G.kenal.rusak=1;hint('Court rusak! Ketuk court-nya sebelum biaya perbaikan naik',5)}}
+function rusakin(c,n){c.st='fix';c.players=[];c.rs=n?RUSAK.find(x=>x[0]===n):one(RUSAK);c.t=G.up.udin?1:7;snd('rusak');if(G.up.udin)return;const h=hargaRusak(c);say(`${c.rs[0]}. Perbaikan ${rp(h)}, kalau dibiarkan jadi ${rp(h*1.5)}.`);if(!G.kenal.rusak){G.kenal.rusak=1;hint('Court rusak! Ketuk court-nya sebelum biaya perbaikan naik',5)}}
 function perbaiki(c,i,x=1){const h=hargaRusak(c)*x;G.cash-=h;R.log.rusak+=h;R.log.nRusak++;c.st='open';c.t=.25;float(i,'-'+rp(h),'#ff9b8f',18);hud()}
 const isPrime=h=>h>=17&&h<21;
 // ---------- persaingan: tiap tempat punya daya tarik, pengunjung terbagi sesuai porsinya
@@ -4318,36 +4400,36 @@ function startRound(){hide();G.progB=Object.fromEntries(G.prog.map(p=>[p.k,1]));
  dasarJ='';R={t:0,bb:1+(Math.random()*2e9|0),un:0,hour:6,close,mean:m/n,end:CFG.minggu*4,week:0,courts:[...Array(G.courts)].map((_,i)=>({st:'open',players:[],t:.3+i*.35,dur:1})),busy:0,tot:0,crowd:0,walk:[],seed:Math.random()*9|0,rain:0,basah:0,van:0,
   rainAt:G.atap?1e9:(kabarK(G)||{}).air?rnd(3,8):Math.random()<.5?rnd(8,42):1e9,vanAt:G.liar==='usir'&&Math.random()<.6?rnd(6,36):1e9,evAt:G.month>1?rnd(7,20):rnd(14,24),drAt:G.month>1?rnd(27,43):rnd(34,43),dr2At:1e9,sayT:2,
   log:{fasK:{},rusak:0,nRusak:0,sewa:0,fas:0,parkir:0,ev:0,prog:0,masuk:0,tiket:0,spon:0,ortu:0,kelasY:0,kt:0,jrP:0,jrS:0,jrC:0,kelas:0,n:0,tolak:0,blok:[[0,0],[0,0],[0,0],[0,0]],hasil:[],nGg:0,beres:0,macet:0,telat:[],setia:1,kabur:0,tag:{},naik:0,pasang:0}};R.lb=R.lt=0;if(G.month>2&&Math.random()<.45){R.drAt=rnd(23,29);R.dr2At=rnd(37,44)} // bulan ramai: dua drama
- $('spd').textContent=speed+'x';$('pause').textContent='Jeda';$('when').textContent=`${diMana()}, mgg 1, 06.00`;$('day').firstElementChild.style.transform='scaleX(0)';tray();hud();pasar();
+ snd('peluit');$('spd').textContent=speed+'x';$('pause').textContent='Jeda';$('when').textContent=`${diMana()}, mgg 1, 06.00`;$('day').firstElementChild.style.transform='scaleX(0)';tray();hud();pasar();
  G.pst?sayL(wakil(G.loc),depan(LOGAT[G.loc].halo)):say(G.month===1?'Pintu dibuka. Orang datang sendiri, tugasmu bikin mereka punya alasan.':`Bulan ${G.month} dimulai. ${one(['Kopi sudah diseduh, kaca sudah dilap.','Mas Udin sudah menyapu, sebagian.','Grup WA sudah ramai dari subuh.'])}`);
  hint(G.month===1?'Pengunjung masuk otomatis. Bulan ini jalankan rencanamu, atur tarif di bawah':'',7);}
 const TAGF={youth:[5,5,5,5],sirnas:[3,0,5,6],eksib:[4,3,4,0],academy:[5,5,2,5],regular:[0,3,6,1],turnamen:[3,0,6,5],komunitas:[2,1,7,4]};
 function isi(c,i,h){const pay={};let tag='';const T=acara(),X=i===0&&h>=16&&jalan('eksib');
  if(T&&T.left<=1)tag=T.k;else if(X)tag='eksib';else if(jamAnak(h)&&jalan('youth')&&(i===1||Math.random()<porsiAnak()))tag='youth';else if(h<16&&jalan('academy')&&Math.random()<Math.min(.8,isiKelas()/G.courts*1.3))tag='academy';else if(h>=18&&jalan('regular')&&Math.random()<.6)tag='regular';else if(jalan('komunitas')&&Math.random()<.45)tag='komunitas';
  c.g={academy:'pemula',youth:'pemula',regular:'kompetitif',turnamen:'kompetitif',sirnas:'kompetitif',komunitas:'sosial'}[tag]||pilihGrup();c.tag=tag;c.st='play';c.t=0;c.dur=rnd(1.9,3);c.h=h;const f=TAGF[tag];c.players=[0,1,2,3].map(k=>({f:f?f[k]:tokoh(c.g),show:tag==='academy'||tag==='youth'?k%2*(tag==='youth'):Math.random()*4|0}));
- const[a,b]=lot(i),e=ROWS()*LB;R.walk.push({t:0,x:i%2?24:10,y:e+3,a:a+5,b:b+20,f:Math.random()*FOLK.length|0});snd('in')}
+ const[a,b]=lot(i),e=ROWS()*LB;R.walk.push({t:0,x:i%2?24:10,y:e+3,a:a+5,b:b+20,f:Math.random()*FOLK.length|0});snd('in',sisiSu(i))}
 function unit(c){const h=c.h;let u=G.price*.06;if(c.tag==='turnamen'||c.tag==='sirnas'||c.tag==='eksib')u=0;else if(c.tag==='academy')u*=.55;else if(c.tag==='youth')u*=.5;else if(c.tag==='komunitas')u*=.7;else if(h<15&&jalan('promo'))u*=.75;if(G.up.prime&&isPrime(h)&&c.tag!=='turnamen')u*=1.25;if(G.atur.pemula&&h>=11&&h<15)u*=.85;return c.tag==='turnamen'?0:u*tarifS(h)}
 function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);R.hour=6+H*((R.t%W)/W);const h=R.hour,D=butuh(h),T=acara(),full=T&&T.left<=1;
  if(wk>R.week){R.week=wk;mingguan();simpanJalan(1)}
  for(const p of[...G.prog])if(!tetapP(p.k)&&(p.left-=dt/W)<=0){G.prog=G.prog.filter(x=>x!==p);G.cd[p.k]=PROG[p.k].cd;undi(()=>selesai(p));if(paused)return}
  for(const k in G.cd)if((G.cd[k]-=dt/W)<=0)delete G.cd[k];
- if(R.t>R.rainAt){R.rainAt=(kabarK(G)||{}).air?R.t+rnd(8,13):1e9;R.rain=2.6;R.basah=4;G.pst?sayL(wakil(G.loc),LOGAT[G.loc].hujan):say('Hujan. Yang main bubar, yang nonton pura-pura mau main.')}if(R.rain>0)R.rain-=dt;if(R.basah>0)R.basah-=dt;
+ if(R.t>R.rainAt){R.rainAt=(kabarK(G)||{}).air?R.t+rnd(8,13):1e9;R.rain=2.6;R.basah=4;snd('guntur');G.pst?sayL(wakil(G.loc),LOGAT[G.loc].hujan):say('Hujan. Yang main bubar, yang nonton pura-pura mau main.')}if(R.rain>0)R.rain-=dt;if(R.basah>0)R.basah-=dt;
  const tutupHujan=R.basah>0&&!G.atap,f=full?1:isiF(D),b=R.log.blok[h<11?0:h<15?1:h<19?2:3];let noise=0;
  R.courts.forEach((c,i)=>{const siap=c.st!=='seal';R.tot+=dt;b[1]+=dt;
-  if(c.st==='play'){if(tutupHujan){bayar(c,i);return}c.t+=dt;R.busy+=dt;b[0]+=dt;noise++;if(Math.random()<dt*.5)snd('pok');if(c.t>=c.dur){bayar(c,i);if(Math.random()<peluangRusak(G))rusakin(c);else if(Math.random()<peluangG(G))ganggu(c);else if(Math.random()<f)isi(c,i,h)}}
+  if(c.st==='play'){if(tutupHujan){bayar(c,i);return}c.t+=dt;R.busy+=dt;b[0]+=dt;noise++;if(Math.random()<dt*.9)snd('bola',sisiSu(i));if(c.t>=c.dur){bayar(c,i);if(Math.random()<peluangRusak(G))rusakin(c);else if(Math.random()<peluangG(G))ganggu(c);else if(Math.random()<f)isi(c,i,h)}}
   else if(c.st==='open'){if((c.t-=dt)<=0){c.t=rnd(.5,1.1);if(!tutupHujan&&(i===0&&h>=16&&jalan('eksib')||i===1&&jamAnak(h)&&jalan('youth')||Math.random()<f))isi(c,i,h)}}
   else if(c.st==='fix'){if((c.t-=dt)<=0){if(G.up.udin)perbaiki(c,i);else{R.log.telat.push(c.rs[0]);perbaiki(c,i,1.5);rate(-.05);say('Kelamaan rusak, terpaksa panggil tukang darurat. Lebih mahal, dan dia minta kopi.')}}}
   else if(c.st==='gg')jalanG(c,dt);
   else if((c.t-=dt)<=0)c.st='open'});
  const lebih=full?0:Math.max(0,D-G.courts);R.log.tolak+=lebih*dt*H/2/R.end;R.crowd+=((full?11:jalan('eksib')?7:jalan('komunitas')?5:1)+Math.min(8,D*1.2+lebih*4)-1-R.crowd)*Math.min(1,dt*1.5);R.lb+=lebih*dt;R.lt+=dt;
  for(const w of R.walk)w.t+=dt*1.5;R.walk=R.walk.filter(w=>w.t<1);
- if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
+ if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;snd('klakson');hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return undi(pakRT)}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return undi(()=>tandingJr(R.jrQ.shift()));
  if(R.t>R.evAt)return undi(()=>{R.evAt=1e9;return event()});if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return undi(()=>T.k==='sirnas'?dramaSir(T):dramaTurnamen(T));if(R.t>R.ktAt)return undi(()=>{R.ktAt=1e9;return intrikKt()});if(R.t>R.drAt&&undi(()=>{R.drAt=R.dr2At;R.dr2At=1e9;return dramaPemain()}))return
  if(R.t>=R.end)endRound()}
-function bayar(c,i){const H=R.close-6,k=c.t*H/2/R.end,u=unit(c)*k,kf=k*(c.tag==='turnamen'||c.tag==='sirnas'?2:1),per=fasSesi(G)*kf,pk=parkirPer(G)*k,L=R.log;L.sewa+=u;for(const x of FASU)if(G.up[x.k]&&x.m)catatFas(L,x.k,x.m*kf);L.parkir+=pk;L.n+=k*30;if(c.tag)L.tag[c.tag]=(L.tag[c.tag]||0)+k*30;G.cash+=u+per+pk;const tot=u+per+pk;if(tot>.5){float(i,'+'+rp(tot),'#ffc91f',17);floats[floats.length-1].h=puasG()[c.g||'pemula'];snd('cash')}c.st='open';c.t=rnd(.05,.25);c.players=[];hud()}
+function bayar(c,i){const H=R.close-6,k=c.t*H/2/R.end,u=unit(c)*k,kf=k*(c.tag==='turnamen'||c.tag==='sirnas'?2:1),per=fasSesi(G)*kf,pk=parkirPer(G)*k,L=R.log;L.sewa+=u;for(const x of FASU)if(G.up[x.k]&&x.m)catatFas(L,x.k,x.m*kf);L.parkir+=pk;L.n+=k*30;if(c.tag)L.tag[c.tag]=(L.tag[c.tag]||0)+k*30;G.cash+=u+per+pk;const tot=u+per+pk;if(tot>.5){float(i,'+'+rp(tot),'#ffc91f',17);floats[floats.length-1].h=puasG()[c.g||'pemula'];snd('cash',sisiSu(i))}c.st='open';c.t=rnd(.05,.25);c.players=[];hud()}
 // tiap minggu: rating mendekati mutu, member tumbuh atau kabur, nama memudar
 function mingguan(){puasMinggu(R.lt?lim(R.lb/R.lt/G.courts*1.5,0,1):0);R.lb=R.lt=0;G.fame=Math.max(4,G.fame*pudar()*famaM());if(G.gaung>0)G.gaung--;
  const kunj=sesi().lewat*Math.min(1,R.busy/R.tot+.3),naik=kunj*.22*(G.rating/4)**2,kabur=G.member*kaburan()+desakan();R.log.setia*=1-kaburan();R.log.kabur+=kabur;klasemen();naikLevel();geserLoyal();mingguS();if(mode==='play'&&Math.random()<.6)bisikKunci();G.member=Math.max(0,G.member+naik-kabur);
@@ -4412,7 +4494,7 @@ function endRound(){siapRaya();R.courts.forEach((c,i)=>{if(c.st==='play')bayar(c
  if(bankBln(G))G.bank=Math.max(0,G.bank-G.bankP);if(G.bank2>0){G.bunga2+=G.bank2*P2.bunga;G.bank2=G.bank2-G.bank2P<.05?0:G.bank2-G.bank2P}G.mertua-=mertuaBln(G);if(invBln(G)&&--G.invLeft<=0){G.inv=0;G.invT=''}if(G.owe){if(!G.oweLeft)G.oweLeft=5;if(--G.oweLeft<=0){G.owe=0;G.oweLeft=0}}
  ausBulan();bulanYouth(L);if(G.pst)catatCab(ti-to);else catatBep(op);const cab=bulanCab(cp);G.pst?cekAsal(G.pst.net||0,G.pst.occL||0):cekAsal(ti-to,R.occ);const jrA=bulanJr(L),hc=cab.reduce((s,x)=>s+x[1],0),keluar=[...row,...utang].reduce((s,x)=>s+x[1],0),net=ti-to+hc;G.cash+=hc-keluar;R.balik=sisa0-totalUtang().sisa;R.cab=cab;G.untung=net>0?(G.untung||0)+1:0;R.costs=[...(L.prog?[['Biaya program',L.prog]]:[]),...(L.jrC?[['Latihan dan tanding atlet',L.jrC]]:[]),...(L.rusak?[[`Perbaikan court (${L.nRusak}x)`,L.rusak]]:[]),...row];R.utang=utang;
  if(!sultanK())G.life+=net;catatPajak(net);G.best=Math.max(G.best,net);R.net=net;if(G.month===1){const v=nilaiBuka(R.occ,R.be),b=BUKA[v];R.buka=b;G.bukaH=v;nama(b.f);rate(b.r);G.member+=b.m}G.occL=R.occ;G.netL=net;G.untB=net>0?(G.untB||0)+1:0;G.blokL=L.blok.map(x=>x[1]?x[0]/x[1]:0);G.month++;bulanBep();bulanKt(L);catatTahun();akhirS(L);G.warga=Math.max(0,G.warga-22);G.buzz=(G.buzz||0)*.4;G.influN*=.8;G.eksN=(G.eksN||0)*.8;G.kenang=G.kenang.filter(x=>--x.n>0);for(const k in PROG)if(PROG[k].w)G.bosan[k]=G.progB[k]?(G.bosan[k]||0)+1:Math.max(0,(G.bosan[k]||0)-2);
- {const s=pangsa();R.share=s.me;R.porsi=porsi();R.nomA=nomorA(s);R.nomL=G.nomA;G.nomA=R.nomA}bulanKisah();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;G.habis=G.cash>CFG.debtLimit?0:1;save();hud();hint('');if(G.cash>CFG.debtLimit||!bisaAkhirK())ukur(G.cash<=CFG.debtLimit?'bangkrut':'bulan',{bulan:G.month-1,level:pangkat()+1});G.cash<=CFG.debtLimit?tawarAkhirK()||bust():report()}
+ {const s=pangsa();R.share=s.me;R.porsi=porsi();R.nomA=nomorA(s);R.nomL=G.nomA;G.nomA=R.nomA}bulanKisah();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;G.habis=G.cash>CFG.debtLimit?0:1;save();hud();hint('');if(G.cash>CFG.debtLimit||!bisaAkhirK())ukur(G.cash<=CFG.debtLimit?'bangkrut':'bulan',{bulan:G.month-1,level:pangkat()+1});snd(net>0&&!G.habis?'laba':'rugi');G.cash<=CFG.debtLimit?tawarAkhirK()||bust():report()}
 function copy(b,t){const ok=()=>{b.textContent='Tersalin! Tempel di grup padel'},no=()=>{b.textContent=t;b.style.userSelect='text'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
 function sponsor(done){const m=$('mbox');let s=5;m.innerHTML=`<div class="tk" style="margin:0 5px 5px 0"><h3>Main bareng tanpa ribut skor</h3><p>Pakai Trekkr Quick Match: bikin Americano atau Mexicano langsung di browser, dan ELO tiap pemain ikut dihitung. Cek ke sini.</p>${tautP('quick','bonus','m')}<button id="cls" disabled></button></div>`;$('modal').hidden=false;const b=$('cls'),tick=()=>{b.textContent=s>0?`Bonus dalam ${s} detik`:'Ambil bonus';b.disabled=s>0;if(s-->0)setTimeout(tick,1000)};tick();b.onclick=()=>{$('modal').hidden=true;done()}}
 function bust(kudeta){const o=G,S=!kudeta&&o.bank+o.bank2>0&&o.bank+o.bank2>=o.inv?['Court disita bank.','Orang bank yang dulu cuma mau ngopi sekarang pegang kuncinya.']:kudeta||o.inv>0?['Kamu dikudeta investor.',(o.merek||'Lapanganmu')+' resmi berganti nama jadi Padel-ema. Kamu dapat 1 kaus.']:['Balik kerja kantoran.','Lapangan dibeli orang yang yakin padel nggak akan pernah jenuh. HRD menyambutmu dengan senyum.'],txt=`${o.merek||'Lapangan padelku'} DIJUAL RUGI di bulan ${o.month-1}. ${o.courts} court${o.cash<0?', minus '+rp(-o.cash):''}. Ada yang minat? Nego sampai jadi. https://juragan.trekkr.online`;
@@ -4462,7 +4544,7 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='play'||!R||paused)return;const 
  if(i===G.courts&&!c)hint('Kavling dijual. Beli di tab Bangun akhir bulan',2.5)});
 const tarif=v=>{G.price=lim(G.price+v,100,700);hud();pasar();snd('pok')};$('tm').onclick=()=>tarif(-10);$('tp').onclick=()=>tarif(10);
 $('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('spd').textContent=speed+'x'};
-$('mute').onclick=()=>{G.sound=!G.sound;$('mute').textContent=G.sound?'Suara':'Senyap'};$('mute').textContent=G.sound?'Suara':'Senyap';
+$('mute').onclick=gantiSu;mulaiSu();
 function jeda(v){if(mode!=='play')return;beku=v;lapisJeda()}
 // lapisan transparan saat dijeda; tarif tetap di atasnya supaya bisa diatur
 function lapisJeda(){$('lapis').hidden=!beku;$('app').classList.toggle('jeda',beku);$('pause').textContent=beku?'Lanjut':'Jeda'}

@@ -25,13 +25,13 @@ function pilihKabar(){G.kabM=G.month;G.upah=0;if(G.month>12&&(G.month-1)%12===0&
 const GANGGU=[
  {n:'Ngaret!',k:1,a:'Waktunya habis dari tadi. Katanya "satu poin lagi", dan ini poin ketujuh.',y:'Rombongan ngaret bubar. Foto bersamanya dilanjutkan di parkiran.',x:'Yang ngaret pulang sendiri, setelah pemain berikutnya keburu pergi.'},
  {n:'Nggak datang!',k:1,w:()=>!G.atur.dp,a:'Yang booking tidak muncul. Alasannya ban bocor, padahal biasanya naik ojol.',y:'Court dilempar ke daftar tunggu. Dalam 9 detik sudah ada yang mau.',x:'Court kosong menunggu orang yang ternyata lagi di mal.'},
- {n:'Ada kucing!',k:2,a:'Seekor kucing tidur tepat di garis servis. Tidak ada yang berani.',y:'Kucingnya pindah ke kursi wasit. Keputusannya lebih adil.',x:'Kucingnya bangun sendiri. Pemainnya sudah pulang.'},
+ {n:'Ada kucing!',k:2,b:'meong',a:'Seekor kucing tidur tepat di garis servis. Tidak ada yang berani.',y:'Kucingnya pindah ke kursi wasit. Keputusannya lebih adil.',x:'Kucingnya bangun sendiri. Pemainnya sudah pulang.'},
  {n:'Dobel booking!',k:3,a:'Dua rombongan, satu court, dan dua-duanya pegang screenshot.',y:'Ditengahi. Mereka main bareng, sekarang satu grup WA.',x:'Dua rombongan sama-sama pulang, dan sama-sama kasih bintang dua.'},
- {n:'Lampu mati!',k:2,w:()=>R.hour>=17,a:'Lampu court padam. Bolanya masih terdengar, orangnya tidak kelihatan.',y:'Lampu nyala lagi. Ternyata ada yang numpang cas HP.',x:'Mereka main pakai senter HP, lalu menyerah.'},
+ {n:'Lampu mati!',k:2,b:'padam',w:()=>R.hour>=17,a:'Lampu court padam. Bolanya masih terdengar, orangnya tidak kelihatan.',y:'Lampu nyala lagi. Ternyata ada yang numpang cas HP.',x:'Mereka main pakai senter HP, lalu menyerah.'},
  {n:'Ribut skor!',k:2,a:'"Tadi 30-15!" "15-30!" Permainan berhenti, debatnya tidak.',y:'Skor diulang dari 0-0. Dua-duanya merasa dirugikan, berarti adil.',x:'Debatnya habis bersamaan dengan jam sewanya.'}];
 // makin ramai dan makin lama usahamu, makin sering terjadi
 const peluangG=g=>.065+Math.min(.05,g.month*.006),lamaG=g=>g.up.resep?3.6:7;
-function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd('bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
+function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd(g.b||'bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
 function ketukG(c,i){snd('pel');if(--c.tap>0)return;c.st='open';c.t=.15;R.log.beres++;semuaPuas(.3);say(c.gg.y);float(i,'Beres!','#b9f6ca',18)}
 // tulisan di atas court juga bisa diketuk, tidak hanya court-nya
 function kenaBalon(x,y){let k=-1,d=1e9;R.courts.forEach((c,i)=>{if(c.st!=='gg'&&c.st!=='fix')return;const[a,b]=lot(i),p=P(a+5,b+10,5.4),j=Math.abs(y-p[1])*2.5+Math.abs(x-Math.max(60,Math.min(W-60,p[0])));if(Math.abs(y-p[1])<19&&j<95&&j<d){d=j;k=i}});return k}

@@ -14,6 +14,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/data.js`: angka dasar (lokasi, court, fasilitas, program)
 - `src/seni.js`: potongan gambar bergaya ilustrasi (`game/seni.webp`) dan gambar halaman depan (`game/depan.webp`); kalau gagal dimuat, game memakai gambar vektor
 - `src/art.js`: gambar lapangan
+- `src/suara.js`: efek suara dan suasana tiap kota, dibuat dari kode (Web Audio) tanpa berkas audio. Pengacaknya sendiri (`suR`), jangan pakai `Math.random` di sini
 - `src/puas.js`: kepuasan pemain
 - `src/drama.js`: kejadian lucu di lapangan
 - `src/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
