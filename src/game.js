@@ -110,13 +110,17 @@ function mingguan(){puasMinggu(R.lt?lim(R.lb/R.lt/G.courts*1.5,0,1):0);R.lb=R.lt
  if(jalan('academy')){G.murid=lim(G.murid+(1.2+G.fame/30)*(G.rating/4),0,16*G.courts);G.member+=G.murid*.05}if(jalan('youth'))R.log.ortu+=tumbuhAnak();pasar();hud()}
 // ---------- klasemen Trekkr: nama dan ELO, skala tier mengikuti Trekkr
 const TIERE=e=>e<900?'Beginner':e<1200?'Upper Beginner':e<1500?'Lower Bronze':e<1800?'Bronze':e<2100?'Upper Bronze':e<2500?'Silver':e<3000?'Gold':'Platinum';
-function klBaru(){G.kl=[...FOLK].sort(()=>Math.random()-.5).slice(0,6).map((f,i)=>({n:f.n,e:Math.round(1640-i*62+rnd(-20,20)),d:0})).sort((a,b)=>b.e-a.e)}
-// kursi kosong di Leaderboard (cabang dijual) diisi pemain lain, supaya selalu enam nama
-function klIsi(){for(const f of FOLK){if(!G.kl.length||G.kl.length>=6)break;if(!G.kl.some(x=>x.n===f.n))G.kl.push({n:f.n,e:Math.round(rnd(1320,1420)),d:0})}G.kl.sort((a,b)=>b.e-a.e)}
-function klasemen(){klIsi();const liga=jalan('regular');if(!G.kl.length||!(G.papan||liga))return;const top=G.kl[0].n;for(const x of G.kl)if(liga||Math.random()<.5){const d=Math.round(rnd(6,liga?38:22))*(Math.random()<.5-(x.e-1500)/1600?1:-1),e=Math.round(lim(x.e+d,700,3600));x.d+=e-x.e;x.e=e}G.kl.sort((a,b)=>b.e-a.e);
- if(mode==='play'&&(liga||Math.random()<.4))say(G.kl[0].n!==top?`${G.kl[0].n} menyalip ${top} di leaderboard Trekkr. Grup WA langsung panas.`:one([`${top} masih #1. Sudah tiga hari pakai jaket sendiri bertulisan "Number One".`,`${G.kl[G.kl.length-1].n} di posisi buncit. Katanya raketnya belum "nyatu".`]))}
-const tabelKl=(n=5)=>`<div class="kl">${G.kl.slice(0,n).map((x,i)=>`<i>${i+1}</i><span class="${i?'':'n1'}">${x.n}</span><i>${x.k?KOTA[x.k].n:TIERE(x.e)}</i><b class="${x.d<0?'dn':'up'}">${x.d?(x.d>0?'+':'')+x.d:'='}</b>`).join('')}</div>`;
-function bukaPapan(){paused=true;const m=$('mbox'),p=PROG.papan;m.innerHTML=`<h2>Trekkr Leaderboard</h2><p>${p.d}</p><div class="tk" style="margin:0 5px 18px 0"><h3>${p.p[0]}</h3>${tabelKl(6)}<p>${p.p[1]}</p>${tautP('papan','papan')}</div><button class="btn alt" id="bt">Kembali</button>`;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0}}
+// tiga kategori seperti di Trekkr: putra, putri, fixmix. KUOTA: isi paling sedikit tiap kategori (jenisnya di JKP, src/andalan.js), supaya semua pasangan punya calon andalan
+const KUOTA={a:3,i:3,x:1},klJ=t=>G.kl.filter(x=>(JKP[x.n]||'a')===t);
+function klBaru(){const F=[...FOLK].sort(()=>Math.random()-.5),n={};G.kl=F.filter(f=>(n[JKP[f.n]]=(n[JKP[f.n]]||0)+1)<=KUOTA[JKP[f.n]]).map((f,i)=>({n:f.n,e:Math.round(1640-i*52+rnd(-20,20)),d:0})).sort((a,b)=>b.e-a.e)}
+// kategori yang kurang orang (simpanan lama, cabang dijual) dilengkapi
+function klIsi(){if(!G.kl.length)return;for(const f of FOLK){const t=JKP[f.n];if(klJ(t).length<KUOTA[t]&&!G.kl.some(x=>x.n===f.n))G.kl.push({n:f.n,e:Math.round(rnd(1320,1420)),d:0})}G.kl.sort((a,b)=>b.e-a.e)}
+// pemain dari cabang masuk, putra terbawah yang bukan dari cabang memberi tempat kalau putranya sudah lebih dari kuota
+function klMasuk(x){const L=klJ('a').filter(y=>!y.k);if(klJ('a').length>KUOTA.a&&L.length)G.kl.splice(G.kl.indexOf(L[L.length-1]),1);G.kl.push(x)}
+function klasemen(){klIsi();const liga=jalan('regular');if(!G.kl.length||!(G.papan||liga))return;const kt=R&&R.week%2?'i':'a',ktn=kt==='i'?'putri':'putra',top=klJ(kt)[0].n;for(const x of G.kl)if(liga||Math.random()<.5){const d=Math.round(rnd(6,liga?38:22))*(Math.random()<.5-(x.e-1500)/1600?1:-1),e=Math.round(lim(x.e+d,700,3600));x.d+=e-x.e;x.e=e}G.kl.sort((a,b)=>b.e-a.e);
+ if(mode==='play'&&(liga||Math.random()<.4))say(klJ(kt)[0].n!==top?`${klJ(kt)[0].n} menyalip ${top} di leaderboard ${ktn} Trekkr. Grup WA langsung panas.`:one([`${top} masih #1 ${ktn}. Sudah tiga hari pakai jaket sendiri bertulisan "Number One".`,`${klJ(kt).at(-1).n} di posisi buncit. Katanya raketnya belum "nyatu".`]))}
+const tabelKl=()=>[['a','Putra'],['i','Putri'],['x','Fixmix']].map(([t,j])=>{const L=klJ(t);return L.length?`<h4 class="klj">${j}</h4><div class="kl">${L.map((x,i)=>`<i>${i+1}</i><span class="${i?'':'n1'}">${x.n}</span><i>${x.k?KOTA[x.k].n:TIERE(x.e)}</i><b class="${x.d<0?'dn':'up'}">${x.d?(x.d>0?'+':'')+x.d:'='}</b>`).join('')}</div>${t==='x'&&L.length<2?'<p class="klx">Belum ada pasangan lain yang masih bicara setelah latihan.</p>':''}`:''}).join('');
+function bukaPapan(){paused=true;const m=$('mbox'),p=PROG.papan;m.innerHTML=`<h2>Trekkr Leaderboard</h2><p>${p.d}</p><div class="tk" style="margin:0 5px 18px 0"><h3>${p.p[0]}</h3>${tabelKl()}<p>${p.p[1]}</p>${tautP('papan','papan')}</div><button class="btn alt" id="bt">Kembali</button>`;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0}}
 // ---------- program
 const slot=()=>CFG.tim+(G.up.manajer?1:0),pakai=()=>G.prog.filter(p=>!tetapP(p.k)).length;
 // arus kas bulan berjalan; dipakai panel bawah dan laporan akhir bulan supaya angkanya selalu sama
