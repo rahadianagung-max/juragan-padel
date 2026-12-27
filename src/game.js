@@ -208,7 +208,10 @@ function hide(){$('app').className='';for(const i of['title','plan','report','mo
 function show(i){hide();$(i).hidden=false;$(i).querySelector('.body')?.scrollTo(0,0)}
 function hud(){$('cash').textContent=rp(G.cash);$('cash').style.color=G.cash<0?'#ff8b8b':'';$('ok').textContent=(R&&R.tot?Math.round(R.busy/R.tot*100):0)+'%';$('rate').textContent=Math.round(rataPuas())+'%';panelPuas();panelTarget();panelUtang();$('mb').textContent=Math.round(G.member);$('wchip').hidden=G.loc!=='permukiman'||mode!=='play';const w=$('wg');w.style.width=G.warga+'%';w.style.background=G.warga>65?'#e3222b':G.warga>40?'#ffc91f':'#2fbf78';$('tv').textContent='Rp'+G.price+' rb';$('tl').textContent=labelHarga()}
 let hintT=0;function hint(t,s=0){$('hint').textContent=t;hintT=s}
-const say=t=>{$('say').textContent=t};
+// tokoh daerah belum punya wajah sendiri: dipilih dari sapaannya
+const wajahB=n=>pemeran(n)||(/^(Mbak|Ning|Teh|Bu|Ibu|Tante|Ci|Mbok|Luh|Mama|Neng)\b/.test(n)?{n,sk:'#d99e6f',h:'long',hc:'#3a2a20'}:/^(Kang|Cak|Pak|Bapak|Bli|Mas|Daeng|Bang|Koh|Om|Aa)\b/.test(n)?{n,sk:'#d99e6f',h:'cap',hc:'#f0a92a',kumis:1}:null);
+// kalimat pemain: wajah yang bicara tampil di sampingnya
+const say=t=>{const e=$('say'),n=String(t).split(':')[0],f=n.length<26&&n!==t&&wajahB(n);e.textContent=t;e.classList.toggle('org',!!f);if(f)e.style.setProperty('--foto',`url(${fotoK(f,1)})`)};
 $('queue').addEventListener('click',e=>{if(!R||mode!=='play')return;const b=e.target.closest('[data-k]');if(b)buka(b.dataset.k);else if(e.target.closest('#kas'))bukaKas()});
 cv.addEventListener('pointerdown',e=>{if(mode!=='play'||!R||paused)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(R.van){const p=P(...VAN());if(Math.abs(x-p[0])<38&&y<p[1]+14&&y>p[1]-U*6-16){snd('pel');if(--R.van<=0){R.van=0;say('Tukang parkir liar mundur teratur. Terus, terus, op!')}return}}

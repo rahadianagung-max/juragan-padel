@@ -1,7 +1,7 @@
 // Service worker Juragan Padel: syarat pasang sebagai aplikasi, dan game tetap terbuka saat sinyal putus.
 // Jaringan selalu didahulukan, jadi versi baru langsung terpakai. Salinan hanya cadangan.
 'use strict';
-const C='juragan-1',AUTH='https://trekkr.online/trekkr-auth.js',INTI=['/','/game/manifest.webmanifest','/game/icon.png','/game/icon-192.png'];
+const C='juragan-1',AUTH='https://trekkr.online/trekkr-auth.js',INTI=['/','/game/manifest.webmanifest','/game/icon.png','/game/icon-192.png','/game/seni.webp','/game/depan.webp'];
 const ambilAuth=()=>fetch(AUTH,{mode:'cors',credentials:'omit'});
 const taruh=(k,r)=>r.ok&&!r.redirected?caches.open(C).then(c=>c.put(k,r)):0;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.allSettled([...INTI.map(u=>fetch(u).then(r=>taruh(u,r))),ambilAuth().then(r=>taruh(AUTH,r))]))});

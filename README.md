@@ -12,6 +12,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 ## Isi
 - `src/index.html`: halaman, gaya, dan urutan pemuatan skrip
 - `src/data.js`: angka dasar (lokasi, court, fasilitas, program)
+- `src/seni.js`: potongan gambar bergaya ilustrasi (`game/seni.webp`) dan gambar halaman depan (`game/depan.webp`); kalau gagal dimuat, game memakai gambar vektor
 - `src/art.js`: gambar lapangan
 - `src/puas.js`: kepuasan pemain
 - `src/drama.js`: kejadian lucu di lapangan
