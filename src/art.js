@@ -43,9 +43,11 @@ const FNAMA=u=>({wc:'WC sultan',toko:'Toko raket'})[u.k]||u.n,FL={kafe:[137,88,1
 const facilL=()=>UPS.filter(u=>u.fas&&G.up[u.k]).map((u,j)=>[u,...FSPOT[j]]).sort((x,y)=>x[1]+x[2]-y[1]-y[2]);
 function facil(){for(const[u,a,b]of facilL()){const p=P(a+8.4,b+8.4);if(u.k!=='gym')bayang(a,b,8.4,8.4);if(u.k==='wc'?tempel('wc',...P(a+6.4,b+9.2),1):['kafe','toko','fisio'].includes(u.k)&&tempel(u.k,p[0],p[1],1))continue;
   if(u.k==='gym'){gedung(a,b,8.4,8.4,3.9,['#b8a690','#d6c5ac','#8d95a5','#8b93a3'],{trim:'#5d6b83',tt:.9,lt:9,i:1});continue}gedung(a,b,8.4,8.4,4.2,['#d8c3a0','#f2e2c2','#efe0c4','#d9ccb8'],{trim:u.col,lt:9,i:1})}}
-function facilN(){const s=Math.max(.95,41/118/(U/SKL)),k=U/SKL*s,L=facilL().map(([u,a,b])=>{const p=P(a+4.2,b+4.2,u.k==='wc'?5:6),q=SENI['L_'+u.k];return[u,p,q?(q[2]-q[4])*k+5:50]}),g=Math.min(0,...L.map(([,p,r])=>W-p[0]-r)),T=TN;TN=0;
+function facilN(){LBLP=[];const s=Math.max(.95,41/118/(U/SKL)),k=U/SKL*s,L=facilL().map(([u,a,b])=>{const p=P(a+4.2,b+4.2,u.k==='wc'?5:6),q=SENI['L_'+u.k];return[u,p,q?(q[2]-q[4])*k+5:50]}),g=Math.min(0,...L.map(([,p,r])=>W-p[0]-r)),T=TN,q0=SENI.L_kafe[3]*k,turun=L.length>1&&Math.min(...L.map(x=>x[1][1]))-q0*1.3<S0+50;TN=0;
+ // layar pendek: pil tulisan saja, disusun ke bawah; layar terkecil tanpa label
+ if(turun){if(W<340){TN=T;return}L.sort((x,y)=>x[1][1]-y[1][1])}
  // gedung di tepi kanan: semua labelnya digeser bersama supaya tidak terpotong dan tidak bertumpuk
- for(const[u,p]of L){const x=p[0]+(p[0]>W*.5?g:0);if(!tempel('L_'+u.k,x,p[1],s))bubble(x,p[1],FNAMA(u),u.col,'#fff',11,7)}TN=T}
+ for(const[u,p]of L){const x=p[0]+(p[0]>W*.5?g:0),q=SENI['L_'+u.k],y=lega(x,turun?Math.max(p[1]-14,S0+64):p[1],q&&!turun?q[2]*k*.96:92,q&&!turun?q[3]*k*.62:23,turun?1:-1);if(turun||!tempel('L_'+u.k,x,y,s))bubble(x,y,FNAMA(u),u.col,'#fff',11,7)}TN=T}
 // tiga pesaing utama tampil besar, sisanya bangunan kecil di belakang
 const RSPOT=[[-10,-10],[-1,-20],[-20,-1]],RKCL=[[8,-20],[-20,8],[17,-20],[-20,17],[26,-20],[-20,26]];
 const utamaR=()=>{const L=G.rival||[],m=L.filter(v=>v.mega);return[...m,...L.filter(v=>!v.mega)]};
@@ -58,8 +60,8 @@ function crowd(){if(!R)return;const e=ROWS()*LB,n=Math.min(12,Math.round(R.crowd
  for(const w of R.walk){const q=Math.min(1,w.t),a=w.x+(w.a-w.x)*q,b=w.y+(w.b-w.y)*q,p=P(a,b);for(let j=0;j<2;j++)person(cx,p[0]+j*U*1.6,p[1]+j*U*.6,U*3.7,orangK((w.f+j)%FOLK.length),TIERS[(w.f+j)%4].c,now*12+j,w.a>w.x?1:-1)}}
 // layar Trekkr Leaderboard di antara dua baris court
 const PAPAN=()=>[9,21.2];
-function papan(){if(!G.papan)return;const[a,b]=PAPAN();if(!tempel('papan',...P(a+.6,b+.3),1.05)){box(a+.4,b,.4,.4,2,'#2a3242','#1a2130');box(a+4.8,b,.4,.4,2,'#2a3242','#1a2130');box(a-.2,b-.1,6,.7,5,'#232a38','#161b26','#3a4356',2)}
- if(R&&G.kl.length){const p=P(a+2.8,b,8.6);bubble(p[0],p[1],'#1 '+G.kl[0].n,'#1d2f52','#fff',11,8)}}
+function papan(){LBLP=[];if(!G.papan)return;const[a,b]=PAPAN();if(!tempel('papan',...P(a+.6,b+.3),1.05)){box(a+.4,b,.4,.4,2,'#2a3242','#1a2130');box(a+4.8,b,.4,.4,2,'#2a3242','#1a2130');box(a-.2,b-.1,6,.7,5,'#232a38','#161b26','#3a4356',2)}
+ if(R&&G.kl.length){const p=P(a+2.8,b,8.6),t='#1 '+G.kl[0].n;cx.font=`700 11px ${DISP}`;LBLP.push([p[0],p[1],cx.measureText(t).width+24,24]);bubble(p[0],p[1],t,'#1d2f52','#fff',11,8)}}
 const inFac=o=>{const n=UPS.filter(u=>u.fas&&G.up[u.k]).length;return[...FSPOT.slice(0,n),...RSPOT.slice(0,(G.rival||[]).length),...RKCL.slice(0,Math.max(0,(G.rival||[]).length-3))].some(([a,b])=>o[0]<a+8.5&&o[0]+7.6>a-.5&&o[1]<b+8.5&&o[1]+7.6>b-.5)};
 // mobil: potongan gambar menghadap kiri bawah; yang di jalan depan dibalik
 function car(a,b,i,along){const x=along?a+4:a+2,y=along?b+2:b+4,p=P(x-.6,y-.6);if(tempel(['mmerah','mbiru','mkuning','mbiru'][i%4],p[0],p[1],1,along))return;const c=['#e3222b','#9cc4e4','#ffc91f','#f2f2f2'][i%4],w=along?4:2,d=along?2:4;box(a,b,w,d,1,mix(c,'#000000',.2),c,c);box(a+w*.2,b+d*.2,w*.6,d*.6,.8,'#8fb4c9','#cfe4f2',mix(c,'#ffffff',.25),1)}
@@ -135,7 +137,7 @@ function courtN(i,c){if(!R)return;const[a,b]=lot(i),t=now,m=P(a+5,b+10,5.4),PG={
  if(c.st==='fix')bubble(m[0],m[1]+(calm?0:Math.sin(t*6)*3),c.rs[0]+' '+rp(hargaRusak(c)),'#ffc91f','#14213d',14);
  else if(c.st==='gg')bubble(m[0],m[1]+(calm?0:Math.sin(t*9)*3),c.gg.n+(c.tap>1?' '+c.tap+'x':' Ketuk'),'#e3222b','#fff',14);
  else if(c.st==='seal')bubble(m[0],m[1],'DISEGEL','#e3222b','#fff',16);
- else if(c.st==='play'&&PG&&R.courts.findIndex(x=>x.st==='play'&&x.tag===c.tag)===i)bubble(m[0],m[1],PG[0],PG[1],PG[2],12,7)}
+ else if(c.st==='play'&&PG&&R.courts.findIndex(x=>x.st==='play'&&x.tag===c.tag)===i){cx.font=`700 12px ${DISP}`;bubble(m[0],lega(m[0],m[1],cx.measureText(PG[0]).width+22,25,1),PG[0],PG[1],PG[2],12,7)}}
 function plotSale(i){const[a,b]=lot(i);if(i!==G.courts){for(const[x,y,s]of[[3,4,.8],[7,13,.9]])pohon(a+x,b+y,POHON[kotaL()],s,i);return}
  const p=P(a+5,b+11),k=U/SKL*1.3;if(!tempel('jual',p[0],p[1],1.3)){post(a+5,b+11,3);bubble(p[0],p[1]-U*4.2-6,'DIJUAL','#fffdf4','#c3262c',14);bubble(p[0],p[1]-U*4.2+17,rp(courtCost()),'#ffc91f','#14213d',13);return}
  cx.save();cx.translate(p[0]+3*k,p[1]-77*k);cx.rotate(-.028);cx.font=`700 ${Math.max(11,40*k)}px ${DISP}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#2b2118';cx.fillText(rp(courtCost()),0,1);cx.restore()}
