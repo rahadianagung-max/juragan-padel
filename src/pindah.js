@@ -9,7 +9,7 @@ const bisaB=o=>!!o&&(o.month===1||o.month===2)&&Math.abs(o.life||0)<5e3&&Math.ab
 // ---- kirim
 async function bungkusB(o){const s=new Blob([JSON.stringify(o)]);let j='0',b=s;if(window.CompressionStream){j='1';b=await new Response(s.stream().pipeThrough(new CompressionStream('deflate-raw'))).blob()}
  const a=new Uint8Array(await b.arrayBuffer());let t='';for(const x of a)t+=String.fromCharCode(x);return j+btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function alamatB(){const d=store.get();let h='';if(!AKUN.uid&&bisaB(d))try{h='#bawa='+await bungkusB(d)}catch(e){}return ALAMAT+h}
+async function alamatB(){const d=store.get();if(d)delete d.jalan;let h='';if(!AKUN.uid&&bisaB(d))try{h='#bawa='+await bungkusB(d)}catch(e){}return ALAMAT+h}
 const bukaDi=u=>{const x=u.replace(/^https:\/\//,'');return iosB?'x-safari-https://'+x:`intent://${x}#Intent;scheme=https;package=com.android.chrome;end`};
 async function salinB(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let r=false;try{r=document.execCommand('copy')}catch(x){}a.remove();return r}}
 // pengganti tombol Google di layar login
@@ -26,7 +26,7 @@ function saringB(o){let n=0;const f=(v,d)=>{if(++n>6000||d>9)throw 0;if(v===null
   const r={};for(const k of Object.keys(v)){if(!/^\w{1,24}$/.test(k)||/^(__proto__|constructor|prototype)$/.test(k))throw 0;r[k]=f(v[k],d+1)}return r};
  const r=f(o,0),F=fresh();for(const k in F)if(k in r&&F[k]!==null&&r[k]!==null&&(typeof F[k]!==typeof r[k]||Array.isArray(F[k])!==Array.isArray(r[k])))throw 0;
  const punya=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);if(!punya(LOC,r.loc)||!punya(COURT,r.jenis)||!punya(ASAL,r.asal)||!PARKIR[r.parkir]||!Number.isInteger(r.courts)||r.courts<1||r.courts>CFG.maxCourt)throw 0;
- r.merek=bersih(typeof o.merek==='string'?teksB(o.merek):'');return r}
+ r.merek=bersih(typeof o.merek==='string'?teksB(o.merek):'');delete r.jalan;return r}
 async function bukaB(t){let a=Uint8Array.from(atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  if(t[0]==='1'){const r=new Blob([a]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),L=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>2e5){r.cancel().catch(()=>{});throw 0}L.push(value)}a=new Uint8Array(await new Blob(L).arrayBuffer())}
  return JSON.parse(new TextDecoder().decode(a))}

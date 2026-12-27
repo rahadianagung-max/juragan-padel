@@ -24,6 +24,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/promo.js`: alamat semua tombol promo (Trekkr, academy, turnamen) dan pencatatan kliknya
 - `src/raya.js`: perayaan saat uang bank, mertua, atau investor sudah kembali
 - `src/investor.js`: modal awal yang selalu pas (biaya bangun + 3 bulan operasi termasuk program), bagi hasil investor bertingkat (modal balik dulu, baru dibagi), teguran dan kudeta investor. `G.invW` hanya ada di permainan baru; simpanan lama memakai perjanjian lamanya
+- `src/jalan.js`: bulan yang sedang berjalan ikut disimpan (`jalan:{G,R}` di dalam simpanan), jadi muat ulang melanjutkan dari titik terakhir. Kejadian acak di tengah bulan lewat `undi()` supaya tidak bisa diundi ulang
 - `src/tolong.js`: kartu penyelamat di layar Rencana saat kas menipis, satu langkah terbaik dihitung dari ramalan lapangan itu
 - `src/pergi.js`: laporan pemain berhenti, penyebabnya diambil dari kejadian bulan itu
 - `src/level.js`: level pemain, fitur yang terbuka bertahap, kabar burung, peta level, dan tantangan level 5 (pajak) dan 7 (penantang takhta)
