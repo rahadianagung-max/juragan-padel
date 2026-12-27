@@ -181,32 +181,9 @@ let D=null;
 const tabung=()=>500+Math.min(G.runs,6)*50,dana=()=>sendiriD()+mertuaD()+D.bank+D.inv;
 const asG=()=>Object.assign(fresh(),{merek:(D.merek||'').trim()||usul(),asal:D.kota,loc:D.loc,jenis:D.jenis,courts:D.n,up:D.up,parkir:D.parkir,bank:D.bank,bankP:D.bank/tenorB(D.bank),mertua:mertuaD(),inv:D.inv,invT:D.inv?D.t:'',invLeft:tenorI(D.inv)});
 const MAKSDANA=()=>tabung()+200+400+2*MAKSP;
-const siapD=()=>{if(!D){D={kota:'jakarta',loc:'ruko',jenis:'tiongkok',n:2,atap:0,izin:1,parkir:1,up:{},mobil:0,mertua:0,bank:0,inv:0,sb:'',t:'bagi',merek:usul()}}G.asal=D.kota};
+const siapD=()=>{if(!D){D={kota:'jakarta',loc:'ruko',jenis:'tiongkok',n:2,atap:0,izin:1,parkir:1,up:{},mobil:0,mertua:0,bank:0,inv:0,sb:'bank',t:'bagi',merek:usul()}}G.asal=D.kota};
 const biaya=()=>(G.asal=D.kota,0)+COURT[D.jenis].c*D.n+(D.atap?CFG.atap*D.n:0)+CFG.dasar+(D.izin?CFG.izin:0)+sewaLahan(D.loc,D.n)*CFG.deposit+UPS.reduce((s,u)=>s+(D.up[u.k]?u.c:0),0);
-// langkah 1: pilih mau membangun apa; ke: bagian yang dituju saat kembali dari halaman modal
-function buildPage(ke){siapD();mode='plan';snap(buildPage);const g=Object.assign(asG(),{bank:0,mertua:0,inv:0,invT:''}),harga=Math.round(fairOf(g)/10)*10,be=impas(g,harga),b=biaya(),lebih=butuhD()-MAKSDANA();
- const pk=(k,o,cur,f)=>`<div class="pk">${Object.entries(o).map(([i,x])=>`<button data-k="${k}" data-v="${i}" class="${String(cur)===i?'on':''}"><b>${x.n}</b><em>${f(x)}</em><span>${x.d}</span></button>`).join('')}</div>`;
- const mahal=COURT[D.jenis].p*LOC[D.loc].x>LOC[D.loc].daya;
- $('plan').innerHTML=`<div class="top"><div><small>Langkah 1 dari 3</small><h2>Mau bangun apa?</h2></div></div><div class="body">
- <h3>Nama lapanganmu</h3>${isianNama(D.merek)}
- <p class="note" style="margin-bottom:14px">Sekarang pilih impianmu. Uangnya dicari di langkah berikutnya, termasuk modal kerja 3 bulan, dan semua pilihan ini masih bisa diubah.</p>
- ${pilihAsal()}
- <h3 id="s-loc">Lokasi di ${KOTA[D.kota].n}</h3>${pk('loc',Object.fromEntries(Object.entries(LOC).map(([k,x])=>[k,{...x,d:`${x.d} Sudah ada ${x.pes} lapangan lain.`}])),D.loc,x=>'sewa '+rp(luas(D.n)*x.s/12000)+'/bln')}
- <h3 id="s-jenis">Jenis lapangan</h3>${pk('jenis',COURT,D.jenis,x=>rp(x.c)+'/court')}
- ${mahal?'<p class="note" style="margin:-8px 0 16px;color:var(--red)">Warga sekitar nggak kuat bayar tarif court semewah ini. Pilih lokasi lebih elite atau court lebih murah.</p>':''}
- <h3 id="s-n">Jumlah court</h3><div class="price"><button id="cm" aria-label="Kurangi court">-</button><div><b>${D.n} court</b><span class="note">peminat awal di sini cukup untuk ±${Math.max(2,Math.round(LOC[D.loc].minat/3.4))} court</span></div><button id="cp" aria-label="Tambah court">+</button></div><br>
- <h3 id="s-fas">Pelengkap</h3><div class="pk">
- <button data-t="atap" class="${D.atap?'on':''}"><b>Atap semua court</b><em>${rp(CFG.atap*D.n)}</em><span>Bebas drama hujan.</span></button>
- <button data-t="izin" class="${D.izin?'on':''}"><b>Izin PBG + SLF</b><em>${rp(CFG.izin)}</em><span>Tanpa ini hemat, tapi siap-siap disegel.</span></button></div>
- <h3>Fasilitas</h3><div class="pk">${UPS.filter(u=>u.fas).map(u=>`<button data-u="${u.k}" class="${D.up[u.k]?'on':''}"><b>${u.n}</b><em>${rp(u.c)}</em><span>${u.d}</span>${infoFas(u,g,.55)}</button>`).join('')}</div>
- <h3>Parkir</h3><div class="pk h3">${PARKIR.map((p,i)=>`<button data-k="parkir" data-v="${i}" class="${D.parkir===i?'on':''}"><b>${p.n}</b><em>${['Ramai','Standar','Sepi'][i]}</em></button>`).join('')}</div>
- ${infoMewah()}
- </div><div class="foot"><div class="sum"><div>Biaya bangun<b class="${lebih>0?'bad':''}">${rp(b)}</b></div><div>Biaya jalan<b>${rp(kerjaD())}/bln</b></div><div style="grid-column:1/-1">${lebih>0?`Kemahalan. Semua sumber uang digabung cuma ${rp(MAKSDANA())}.`:`Sebelum cicilan, court harus terisi <b style="display:inline">${Math.round(be*100)}%</b> biar nggak tekor`}</div></div>
- <button class="btn" id="nx" style="margin:0" ${lebih>0?'disabled':''}>${lebih>0?'Kurangi '+rp(lebih)+' dulu':D.modal?'Kembali ke modal':'Lanjut cari uangnya'}</button></div>`;
- keep('plan');pasangNama(v=>D.merek=v);if(ke&&$('s-'+ke))$('s-'+ke).scrollIntoView({block:'start'});const q=(s,f)=>$('plan').querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b.dataset);buildPage()});
- q('[data-k]',d=>D[d.k]=isNaN(d.v)?d.v:+d.v);q('[data-t]',d=>D[d.t]=D[d.t]?0:1);q('[data-u]',d=>{D.up={...D.up};D.up[d.u]?delete D.up[d.u]:D.up[d.u]=1});
- $('cm').onclick=()=>{D.n=Math.max(2,D.n-1);buildPage()};$('cp').onclick=()=>{D.n=Math.min(CFG.maxCourt,D.n+1);buildPage()};$('nx').onclick=()=>modalPage()}
-function proyek(){const M=[['Tiga bulan kemudian...','Kaca sempat terpasang terbalik. Mandor pulang kampung dua kali. Entah bagaimana, '+merek()+' akhirnya berdiri di '+namaKota()+', di antara '+G.rival.length+' lapangan padel lain.'],['Akhirnya jadi juga','Tukang bilang "minggu depan beres" selama sebelas minggu. Minggu ke-12 dia benar, dan spanduk '+merek()+' dipasang di '+namaKota()+', bersebelahan dengan spanduk '+G.rival.length+' lapangan lain.']],m=one(M);hide();mode='title';hud();ask(m[0],m[1]+'\n\n'+NASIHAT,jawabNasihat(()=>{rencana();bukaTujuan(1);return null}))}
+function proyek(){const M=[['Tiga bulan kemudian...','Kaca sempat terpasang terbalik. Mandor pulang kampung dua kali. Entah bagaimana, '+merek()+' akhirnya berdiri di '+namaKota()+', di antara '+G.rival.length+' lapangan padel lain.'],['Akhirnya jadi juga','Tukang bilang "minggu depan beres" selama sebelas minggu. Minggu ke-12 dia benar, dan spanduk '+merek()+' dipasang di '+namaKota()+', bersebelahan dengan spanduk '+G.rival.length+' lapangan lain.']],m=one(M);hide();mode='title';hud();ask(m[0],m[1]+'\n\n'+NASIHAT,jawabNasihat(()=>{rencana();return null}))}
 // ---------- rencana bulanan: program dipilih sebelum bulan dibuka
 const hargaBuka=k=>G.month===1&&PROG[k].cb||PROG[k].c,tetapP=k=>!PROG[k].w;
 const rataPuncak=c=>{let m=0,n=0;for(let h=6;h<c;h+=.5){m+=peak(h);n++}return m/n};

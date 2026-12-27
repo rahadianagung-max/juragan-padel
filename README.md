@@ -61,6 +61,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/akun.js`: bulan pertama boleh tanpa login, mulai bulan kedua wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
 - `src/pindah.js`: pemain dari dalam Instagram, Threads, dan sejenisnya dipindah ke Chrome atau Safari supaya bisa masuk dengan Google. Progres tamu dibawa di bagian `#` alamat (tidak dikirim ke server) dan disaring saat diterima. Harus tetap jadi skrip pertama di `src/index.html`
 - `src/pancing.js`: drama bisa dibagikan ke Threads. Link `/d/<kunci>` punya judul dan gambar sendiri (`game/d/`), lalu membuka drama itu di layar depan. **Setelah menambah atau mengubah drama, jalankan `node alat/drama.js`** (perlu Playwright)
+- `src/awal.js`: awal main dua langkah (bangun lapangan dalam baris yang sudah terisi, lalu sumber uang), dan bulan pertama yang hanya boleh satu program. Hitungannya tetap di `src/game.js` dan `src/investor.js`
 - `src/atur.js`: alur bulanan. Hasil bulan (untung atau tekor, satu sebab, satu tombol solusi, rincian dilipat), lalu Atur bulan dengan empat tab: Program, Bangun, Tanding, Klub. Tiap hal punya satu tempat saja; urusan bulan itu jadi baris di "Perlu diurus" (`urusan`), program bulan lalu terpasang sendiri (`siapAwal`), dan kabar pesaing yang dibiarkan berlaku pilihan pasifnya saat bulan dibuka (`abaiRv` di `src/area.js`)
 - `src/game.js`: permainan di dalam bulan dan alur utama
 
