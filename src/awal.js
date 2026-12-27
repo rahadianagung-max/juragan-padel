@@ -1,13 +1,13 @@
 // ---------- awal main: dua langkah. Bangun lapanganmu (semua sudah terisi, tinggal diganti yang mau diganti), lalu uangnya dari siapa
-// D: rancangan yang belum jadi permainan. D.bk: baris yang sedang dibuka, hanya satu. Baris yang diketuk tetap di tempatnya di layar
-const barisD=(id,n,s,e,isi)=>{const b=D.bk===id;return`<div class="rwd ${b?'bk':''}" id="s-${id}"><button class="bsr" data-bk="${id}" aria-expanded="${b}"><b>${n}</b><em class="pn">${b?'Tutup':e}</em><span>${s}</span></button>${b?`<div class="lpi">${isi()}</div>`:''}</div>`};
+// D: rancangan yang belum jadi permainan (C untuk cabang, src/bukacab.js). bk: baris yang sedang dibuka, hanya satu. Baris yang diketuk tetap di tempatnya di layar
+const barisD=(id,n,s,e,isi,o=D)=>{const b=o.bk===id;return`<div class="rwd ${b?'bk':''}" id="s-${id}"><button class="bsr" data-bk="${id}" aria-expanded="${b}"><b>${n}</b><em class="pn">${b?'Tutup':e}</em><span>${s}</span></button>${b?`<div class="lpi">${isi()}</div>`:''}</div>`};
 const pilD=(k,o,f)=>`<div class="pk">${Object.entries(o).map(([i,x])=>`<button data-k="${k}" data-v="${i}" class="${D[k]===i?'on':''}" aria-pressed="${D[k]===i}"><b>${x.n}</b><em>${f(x)}</em><span>${x.d}</span></button>`).join('')}</div>`;
 const pilKota=()=>`<div class="pk kt5">${Object.keys(ASAL).map(k=>`<button data-k="kota" data-v="${k}" class="${D.kota===k?'on':''}" aria-pressed="${D.kota===k}"><b>${KOTA[k].n}</b><em class="slb sl${MEDAN[k].sl}">${SULIT[MEDAN[k].sl]}</em></button>`).join('')}</div>${kartuMedan(D.kota,1)}<p class="note">Kota yang tidak dipilih bisa jadi cabangmu nanti.</p>`;
 const sewaD=l=>`${rp(luas(D.n)*l.s/12000)}/bln`;
 // ringkasan baris Tambahan: apa saja yang sudah ikut dibangun
 function isiTam(){const L=[D.izin?'Izin':'',D.atap?'atap':'',...UPS.filter(u=>D.up[u.k]).map(u=>kecilK(u.n))].filter(Boolean);return(L.length?kapital(L.slice(0,3).join(', '))+(L.length>3?`, ${L.length-3} lagi`:'')+' sudah termasuk.':'Belum ada.')+(D.izin?' Sisanya bisa dibeli nanti.':' Tanpa izin, siap-siap disegel.')}
 function gambarD(f,id){const lama=id&&$('s-'+id)?.getBoundingClientRect().top;f();const e=id&&$('s-'+id);if(lama!=null&&e)$('plan').querySelector('.body').scrollTop+=e.getBoundingClientRect().top-lama}
-const pasangBk=f=>$('plan').querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;D.bk=D.bk===k?'':k;gambarD(f,k)});
+const pasangBk=(f,o=D)=>$('plan').querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;o.bk=o.bk===k?'':k;gambarD(f,k)});
 // langkah 1
 function buildPage(){siapD();mode='plan';snap(buildPage);const g=Object.assign(asG(),{bank:0,mertua:0,inv:0,invT:''}),harga=Math.round(fairOf(g)/10)*10,be=impas(g,harga),b=biaya(),lebih=butuhD()-MAKSDANA(),L=LOC[D.loc],J=COURT[D.jenis],M=MEDAN[D.kota];
  const mahal=J.p*L.x>L.daya,lokasi=Object.fromEntries(Object.entries(LOC).map(([k,x])=>[k,{n:x.n,s:x.s,d:`${x.d} Sudah ada ${x.pes} lapangan lain.`}]));

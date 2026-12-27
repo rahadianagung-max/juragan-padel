@@ -35,7 +35,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/sirnas.js`: pitching Sirkuit Nusantara ke PDPI (mulai 4 court) dan jadi tuan rumahnya
 - `src/ketua.js`: jadi Ketua PDPI Provinsi (level 4) lalu Nasional (level 5): kampanye, kebijakan bulanan, intrik, dugaan KKN, dan laporan akhir jabatan
 - `src/puas.js` (`kaliPuas`, `batasIsi`): court terisi terikat pada kepuasan pemain
-- `src/bukacab.js`: halaman buka cabang dua langkah (kota, court, fasilitas, karyawan, parkir, lalu modal), fasilitas cabang, dan segel
+- `src/bukacab.js`: halaman buka cabang dua langkah dengan baris yang sama seperti awal main (kota, court, manajer, tambahan, lalu sumber uang), fasilitas cabang, dan segel
 - `src/rawat.js`: perhatian owner, cabang yang cuma dititipkan ke manajer merugi; sidak dan ambil alih memulihkannya
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
 - `src/area.js`: satu area berisi 5 sampai 10 lapangan yang berebut pemain; jumlah pesaing, porsi, peringkat, dan gerakan pesaing
