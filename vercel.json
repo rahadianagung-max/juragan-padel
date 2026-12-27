@@ -6,6 +6,7 @@
     { "source": "/pasang", "destination": "/?pasang=1", "permanent": false },
     { "source": "/game", "destination": "/", "permanent": false },
     { "source": "/game/index.html", "destination": "/", "permanent": false },
+    { "source": "/game/og.png", "destination": "/game/og.jpg", "permanent": true },
     { "source": "/game/tentang.html", "destination": "/tentang", "permanent": false }
   ],
   "headers": [

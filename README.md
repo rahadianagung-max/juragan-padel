@@ -67,7 +67,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/game.js`: permainan di dalam bulan dan alur utama
 
 ## Catatan
-- Hasil gabungan tetap di folder `game/`; `vercel.json` menampilkannya langsung di `/`. Gambar tetap di `/game/og.png` dan `/game/icon.png`, dan alamat lama `/game` dialihkan ke `/`.
+- Hasil gabungan tetap di folder `game/`; `vercel.json` menampilkannya langsung di `/`. Gambar tetap di `/game/og.jpg` dan `/game/icon.png`, dan alamat lama `/game` dialihkan ke `/`.
 - Progres pemain tersimpan di browser untuk alamat trekkr.online. Jangan alihkan pemain ke alamat lain, nanti progresnya hilang.
 - Push ke `main` langsung terpasang di Vercel. Branch `claude/*` tidak dipasang, supaya hemat jatah.
 
