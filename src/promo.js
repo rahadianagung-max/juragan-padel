@@ -3,7 +3,7 @@
 const TUJU={
  academy:{v:['https://academy.trekkr.online/','Buka academy di lapanganku'],m:['https://academy.trekkr.online/daftar','Aku mau ikut latihan']},
  regular:{v:['https://trekkr.online/get-listed','Pasang di lapanganku'],m:['https://liga.trekkr.online/','Lihat Liga Trekkr']},
- papan:{v:['https://trekkr.online/get-listed','Pasang di klubku'],m:['https://trekkr.online/rankings','Cek ranking pemain'],j:['https://trekkr.online/join','Cek namaku di Trekkr']},
+ papan:{v:['https://trekkr.online/','Lihat engine Trekkr']},
  turnamen:{v:['https://turnamenpadel.com/','Bikin di turnamenpadel.com']},
  youth:{v:['https://academy.trekkr.online/','Buka academy di lapanganku'],m:['https://academy.trekkr.online/daftar','Daftar latihan']},
  quick:{m:['https://trekkr.online/quick','Cek Quick Match']}};

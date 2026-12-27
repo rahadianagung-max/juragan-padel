@@ -1,7 +1,7 @@
-// ---------- alur bulanan: Laporan -> Rekomendasi (src/rekom.js) -> Atur bulan (Program, Bangun, Tanding, Klub) -> main
+// ---------- alur bulanan: Laporan -> Rekomendasi (src/rekom.js) -> Atur strategi (Program, Bangun, Tanding, Klub) -> main
 // Dulu tiga layar (laporan, Kantor, Rencana). Sekarang tiap hal punya satu tempat, dan bulan bisa dibuka dari tab mana pun.
 // TAB: tab yang terbuka. BKA: bagian lipat yang sedang dibuka. HSL: hasil tindakan terakhir. LEPAS: program yang batal karena syaratnya hilang
-// G.siapM: bulan yang rencananya sudah diisi otomatis dari bulan lalu. G.sol: rekomendasi yang dipasang, dipisah koma. G.tbL: isi titik merah yang sudah dilihat
+// G.siapM: bulan yang rencananya sudah diisi otomatis dari bulan lalu. G.sol: rekomendasi yang dipasang di versi lama, dipisah koma. G.tbL: isi titik merah yang sudah dilihat
 let TAB='program',BKA={},HSL=null,LEPAS='';
 const diAtur=()=>mode==='plan'&&!$('plan').hidden&&!!$('buka');
 const baris=(attr,n,s,e,k='pn')=>`<button class="bsr" ${attr}><b>${n}</b><em class="${k}">${e}</em><span>${s}</span></button>`;
@@ -12,10 +12,10 @@ const kapital=t=>t?t[0].toUpperCase()+t.slice(1):'';
 
 // ---------- rencana bulan lalu terpasang sendiri: depan = didahulukan, buang = tidak ikut
 const siapLalu=(depan=[],buang=[])=>[...depan,...(G.siapL||[]).filter(k=>!buang.includes(k))].reduce((a,k)=>(a.includes(k)||tolak(k,a)||a.push(k),a),[]);
-function siapAwal(){if(G.month<2||G.siapM===G.month)return;G.siapM=G.month;BKA={};HSL=null;LEPAS='';const sol=daftarSol().map(l=>l.split(':')),pl=a=>sol.filter(x=>x[0]===a).map(x=>x[1]),buang=pl('b');G.sol='';
+function siapAwal(){if(G.month<2||G.siapM===G.month)return;G.siapM=G.month;BKA={};HSL=null;LEPAS='';const sol=(G.sol||'').split(',').filter(Boolean).map(l=>l.split(':')),pl=a=>sol.filter(x=>x[0]===a).map(x=>x[1]),buang=pl('b');G.sol='';
  for(const x of pl('h'))G.price=+x;for(const x of pl('a'))G.atur[x]=0;if(!(G.siap||[]).length){G.siap=siapLalu(pl('p'),buang);const h=[...new Set([...pl('p'),...(G.siapL||[])])].filter(k=>!G.siap.includes(k)&&!buang.includes(k));if(h.length)LEPAS=`${h.map(k=>namaP(k)).join(' dan ')} tidak ikut bulan ini: ${kecilK(tolak(h[0],G.siap)||'syaratnya berubah')}.`}}
 function aturBulan(t='program'){if(gerbang())return;TAB=t;keepT.f=null;siapAwal();rencana()}
-// kembali ke Atur bulan di tab yang terakhir dibuka
+// kembali ke Atur strategi di tab yang terakhir dibuka
 function shop(){if(gerbang())return;siapAwal();rencana()}
 
 // ---------- satu sebab utama dan satu langkah keluar. Langkahnya bukan yang paling untung menurut hitungan, tapi yang menjawab sebabnya
@@ -44,17 +44,15 @@ function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.
  if(!G.pst)G.hsK=hasilKunci();const S=R.sbb||(R.sbb=sebabBulan(b)),puasS=(R.capai||[]).map(c=>`<h3>Target tercapai: ${c.n}!</h3><p>${c.h?`Hadiah ${rp(c.h)}. `:''}${c.dari}</p>`).join(''),kis=kartuKisah(),kb=G.pst?0:Math.round(L.kabur||0),lb=G.kl.length&&(G.papan||jalan('regular')||L.hasil.some(x=>x.startsWith('Liga')));
  const uang=`<div class="struk"><h4>Uang masuk</h4>${row(G.pst?'Sewa court '+KOTA[G.loc].n:R.cab.length?'Sewa court pusat':'Sewa court',L.sewa)}${FASU.map(u=>L.fasK[u.k]?row(u.n,L.fasK[u.k]):'').join('')}${L.dp?row('DP hangus',L.dp):''}${L.kelas?row('Iuran academy',L.kelas):''}${L.kelasY?row('Iuran youth academy',L.kelasY):''}${L.masuk?row('Turnamen',L.masuk):''}${L.tiket?row('Tiket exhibition',L.tiket):''}${L.spon?row('Sponsor',L.spon):''}${L.jrP?row('Hadiah tanding atlet',L.jrP):''}${L.jrS?row('Sponsor atlet',L.jrS):''}${L.kt?row('Urusan ketua PDPI',L.kt):''}${L.parkir?row('Parkir',L.parkir):''}${L.ev>.01?row('Kejadian bulan ini',L.ev):''}${L.pra>.01?row('Urusan sebelum buka',L.pra):''}<h4>Uang keluar</h4>${L.pra<-.01?row('Urusan sebelum buka',-L.pra,1):''}${L.ev<-.01?row('Kejadian bulan ini',-L.ev,1):''}${R.costs.map(x=>row(x[0],x[1],1)).join('')}${R.utang.map(x=>row(x[0],x[1],1)).join('')}${R.cab.length?`<h4>${G.pst?'Hasil bersih tempat lain':'Hasil bersih cabang'}</h4>`+R.cab.map(x=>(x[1]<0?row(x[0],-x[1],1):row(x[0],x[1]))+(x[2]&&x[2].artT?`<p class="acn">${x[2].artT}</p>`:'')+(x[2]&&(x[2].ac||x[2].acT)?`<p class="acn">${x[2].ac?teksAc(x[2]):'Academy bubar, murid terakhirnya pindah ke les renang.'}</p>`:'')).join(''):''}<div class="tot"><span>${n<0?'Tekor':'Laba'} setelah cicilan</span><span>${rp(n)}</span></div></div>${R.balik>.05?`<p class="note">Sisa pinjaman berkurang ${rp(R.balik)}.</p>`:''}${L.hasil.length?`<p class="note">${L.hasil.join('. ')}.</p>`:''}${kartuBep()}`;
  const isi=`<div class="top"><div><small>${merek()} ${namaKota()}, bulan ${G.month-1} selesai</small><h2>${h}</h2></div></div><div class="body">
- ${R.buka?`<div class="goal hsl"><h3>${R.buka.n}!</h3><p>${R.buka.d}</p><p class="hd">Nama ${R.buka.f>0?'+':''}${R.buka.f}${R.buka.m?`, member +${R.buka.m}`:''}${R.buka.r?`, kepuasan ${R.buka.r>0?'+':''}${Math.round(R.buka.r*30)}`:''}</p></div>`:''}${hasilTakhta(R.tkh)}${puasS?`<div class="goal hsl">${puasS}</div>`:''}${kabarRaya()}
  <small class="lbn">${n<0?'Tekor':'Laba'} setelah cicilan</small><div class="besar${n<0?' mrh':''}" id="hslN">${n<0?'':'+'}${rp(n)}</div>
  <div class="tiga"><div>Terisi<b class="${R.occ<R.be?'mrh':''}">${Math.round(R.occ*100)}%</b>impas ${Math.round(R.be*100)}%</div><div>Pemain puas<b class="${K<50?'mrh':''}">${K}%</b>${dK?(dK>0?'naik ':'turun ')+Math.abs(dK):'dari 100'}</div><div>Peringkat<b>#${R.nomA||nomorA()}</b>dari ${totalA()}${dN?dN>0?', naik '+dN:', turun '+-dN:''}</div></div>
- <div class="sebab" id="sbb"><b>${S.j}</b>${S.t}</div>
- <h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}
+ ${R.buka?`<div class="goal hsl"><h3>${R.buka.n}!</h3><p>${R.buka.d}</p><p class="hd">Nama ${R.buka.f>0?'+':''}${R.buka.f}${R.buka.m?`, member +${R.buka.m}`:''}${R.buka.r?`, kepuasan ${R.buka.r>0?'+':''}${Math.round(R.buka.r*30)}`:''}</p></div>`:''}${hasilTakhta(R.tkh)}${puasS?`<div class="goal hsl">${puasS}</div>`:''}${kabarRaya()}
  <h3 class="jl">Jam ramai dan sepi</h3><p class="note">Court terisi ${Math.round(R.occ*100)}% waktu buka. Paling sepi ${['pagi','siang','sore','malam'][b.indexOf(Math.min(...b))]}.</p><div class="occ"><i data-t="Kamu" style="left:${lim(R.occ*100,5,96)}%"></i><i class="be" data-t="Impas ${Math.round(R.be*100)}%" style="left:${lim(R.be*100,10,90)}%"></i></div><div class="blok">${['Pagi','Siang','Sore','Malam'].map((t,i)=>`<span><div><i class="${b[i]<.35?'lo':''}" style="height:${b[i]*100}%"></i><em>${Math.round(b[i]*100)}%</em></div>${t}</span>`).join('')}</div>${teksIsi(rataPuas())}
  <div class="lps0"> ${lipat('orang','Kata pemain',`${kb?`${kb} pemain berhenti. `:''}${biangK()}`,'Lihat',`${daftarPuas(1)}${kartuPergi()}${kartuAcL(b)}`)}
- ${lipat('kisah',judulK(kis),'Cerita pemain bulan ini','Baca',kis)}
- ${lb?lipat('papan','Trekkr Leaderboard',`${G.kl[0].n} di puncak`,'Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${tautP('papan','laporan')}</div>`):''}</div></div>
+ ${lb?lipat('papan','Trekkr Leaderboard',`${G.kl[0].n} di puncak${G.pst?'':'. Pilih yang mau diadu'}`,'Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${G.pst?'':'<button class="btn" data-pa="papan">Pilih pemain untuk diadu</button>'}${tautP('papan','laporan')}</div>`):''}</div>
+ <h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
  <div class="foot"><button class="btn" id="toRek">Lihat rekomendasi</button></div>`;
- const[rek,cat]=susunRek(S,R.srn||[]);simpanLap({k:kunciLap(),h:isi,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat,tr:G.price});gambarLap();
+ const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
  if(naik)rayaLevel(lv0)}
 
 // ---------- awal bulan: kejadian yang harus dijawab muncul satu per satu, lalu layarnya
@@ -108,7 +106,7 @@ const pasangTab=e=>e.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>pin
 const rentang=x=>`<p class="note">${x}</p>`;
 // program di kisi dua kolom; yang dipilih atau sedang jalan memperlihatkan siapa yang suka dan yang kesal
 const kartuProg=L=>k=>{if(!terbuka(k)&&!jalan(k)&&!L.includes(k))return'';const p=PROG[k],on=L.includes(k),x=on?'':tolak(k,G.month===1?[]:L),jln=!!jalan(k);
- return`<button data-b="${k}" class="${on||jln?'on':''}" aria-pressed="${on||jln}" ${x?'disabled':''}><b>${namaP(k)}${baruL(k,jln||G.pernah[k])}</b><span>${RKS[k]||p.e}${p.g?`. Gaji coach ${rp(p.g)}/bln`:''}${bosanK(k)<.8?'. Pemain mulai bosan':''}</span>${on?sukaTeks(k):''}<em>${x||rp(hargaBuka(k))}</em></button>`};
+ return`<button data-b="${k}" class="${on||jln?'on':''}" aria-pressed="${on||jln}" ${x?'disabled':''}><b>${namaP(k)}${baruL(k,jln||G.pernah[k])||(on||jln?'':saranL(k))}</b><span>${RKS[k]||p.e}${p.g?`. Gaji coach ${rp(p.g)}/bln`:''}${bosanK(k)<.8?'. Pemain mulai bosan':''}</span>${on?sukaTeks(k):''}<em>${x||rp(hargaBuka(k))}</em></button>`};
 // yang belum terbuka cukup satu baris, tidak memakan tempat di kisi
 const barisNanti=K=>{const n={};K.filter(k=>segera(k)&&!jalan(k)).forEach(k=>(n[FITUR[k]]=n[FITUR[k]]||[]).push(namaP(k).replace(/^Pasang /,'')));return Object.entries(n).map(([l,x])=>`<p class="note nti">Terbuka di level ${l}: ${x.join(', ')}.</p>`).join('')};
 const jamLalu=()=>{const B=G.blokL;if(!B)return'';const n=Math.min(...B);return`<p class="note jml">Bulan lalu ${['pagi','siang','sore','malam'].map((t,i)=>B[i]===n&&n<.8?`<b class="mrh">${t} ${Math.round(B[i]*100)}%</b>`:`${t} ${Math.round(B[i]*100)}%`).join(', ')}.</p>`};
@@ -142,7 +140,7 @@ function tabKlub(L,ra){const t=diPusat(totalUtang),bh=diPusat(bagiHasil),v=cabKu
  <button class="bsr psg" data-pasang="klub"><b>Buat shortcut di HP</b><em class="pn">Buat</em><span>Buka game seperti aplikasi</span></button>
  ${G.pst?'':baris('id="gn"','Nama lapangan',merek(),'Ganti')}${baris('data-home','Halaman depan','Progresmu tersimpan','Keluar')}</div>`}
 
-// ---------- Atur bulan
+// ---------- Atur strategi
 function gambarRencana(){snap(gambarRencana);const M1=G.month===1;if(M1)TAB='program';
  const lama=M1?G.siap.slice(0,1):G.siap,L=G.siap=lama.reduce((a,k)=>(a.includes(k)||tolak(k,a)||a.push(k),a),[]);if(L.length<lama.length){const x=lama.filter(k=>!L.includes(k));LEPAS=`${x.map(k=>namaP(k)).join(' dan ')} dilepas dari rencana: ${kecilK(tolak(x[0],L)||'syaratnya berubah')}.`}
  const c=L.reduce((s,k)=>s+hargaBuka(k),0),jr=biayaJr()+biayaKt(),kas=G.cash-c-jr,be=impas(G,G.price),ra=ramal(L),{o,K,net}=ra,tetap=biayaTetap()+(L.includes('academy')?PROG.academy.g:0)+(L.includes('youth')?PROG.youth.g:0),kurang=o<be;

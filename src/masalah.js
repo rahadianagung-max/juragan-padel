@@ -32,7 +32,7 @@ const MASALAH={
  sewa:{n:'Cuma jadi tukang sewa lapangan',t:'Orang datang, main, pulang, lupa. Tidak ada alasan balik ke sini selain kebetulan lewat.',d:.1,when:()=>G.month>3&&!['academy','papan','regular','turnamen'].some(adaP),lawan:['academy','papan','regular','turnamen'],o:[]},
  jarang:{n:'Pemain mulai jarang datang',t:'Dulu main tiap hari, sekarang seminggu dua kali. Katanya mau "fokus keluarga". Keluarganya juga kaget.',d:.12,when:()=>G.member>=20,lawan:['regular','turnamen'],o:[
   ['Kirim voucher "Kami kangen"',()=>G.courts*3,()=>semuaPuas(1),'Voucher dipakai. Yang datang malah mantannya member itu.',1]]}};
-// program sedang jalan (di Atur bulan, progB masih berisi program bulan lalu)
+// program sedang jalan (di Atur strategi, progB masih berisi program bulan lalu)
 function adaP(k){return k==='papan'?!!G.papan:k==='academy'?!!jalan(k)||!!(R&&(G.progB||{})[k]):!!(G.progB||{})[k]}
 const parahM=x=>1+Math.min(3,Math.max(0,G.month-x.m))*.2;
 const redamM=(x,L)=>(MASALAH[x.k].lawan||[]).some(k=>L?L.includes(k)||(tetapP(k)&&adaP(k)):(mode!=='plan'||R||tetapP(k))&&adaP(k));
