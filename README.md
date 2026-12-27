@@ -53,6 +53,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/saran.js`, `src/utang.js`: saran bulanan, pinjaman, dan syarat ekspansi
 - `src/babak2.js`: tantangan level 4 (Court-porasi Raya, sewa naik, court menua)
 - `src/ukur.js`: Google Analytics (properti yang sama dengan Trekkr, hanya di *.trekkr.online) dan tombol ajak teman lewat WhatsApp
+- `src/bunyi.js`: notifikasi HP saat ditantang dan saat hasilnya keluar; pesannya ditampilkan `sw.js`, dikirim server (trekkrgit: migrasi 36 dan `supabase/functions/juragan-kabar`)
 - `src/pwa.js`: tombol dan petunjuk pasang sebagai aplikasi (tautan langsung `/pasang`) · `sw.js` cadangan offline · `game/manifest.webmanifest` dan `game/icon-*.png` dan layar penuh otomatis di browser Android
 - `src/versi.js`: pemberitahuan versi baru di Kantor Juragan (`gabung.js` menulis `game/versi.txt`)
 - `src/klasemen.js`: Klasemen Juragan (rekor laba antar pemain, otomatis setelah masuk, bisa disembunyikan; server: `26_` dan `27_juragan_klasemen*.sql` di trekkrgit)

@@ -49,7 +49,7 @@ function kabarH(h){if(!h)return G.pst&&baruT().length?'<p class="us lg-u">Hasil 
 // ---- tombol di Kantor dan kartu di layar rencana
 function posLg(){const m=masukT().length,k=keluarT().length;return m?m>1?`${m} juragan menantangmu!`:'Kamu ditantang! Jawab sekarang':baruT().length?'Hasil tantangan sudah keluar!':k?'Menunggu jawaban lawan':sudahT()||G.pst?'Rebut kas juragan lain':'Rebut kas mereka, sampai bangkrut'}
 const tombolLg=()=>WAJIB?`<button class="btn alt klb" data-liga><span>Tantang Lapangan Sebelah${bukuLg().l?'':'<i class="bru">Baru</i>'}<small id="lgP">${posLg()}</small></span></button>`:'';
-const isiKartuT=()=>{const m=masukT()[0],u=baruT()[0];return m?`<button class="lg-l" data-liga><span><b>${amanH(m.lw.nama)} menantangmu!</b>Taruhan ${rp(+m.taruhan)}, sisa ${sisaLg(m.batas)}</span><em>Jawab</em></button>`:u&&!G.pst?`<button class="lg-l" data-liga><span><b>Hasil lawan ${amanH(u.lw.nama)}</b>Tiga partai sudah selesai</span><em>Lihat</em></button>`:''};
+const isiKartuT=()=>{const m=masukT()[0],u=baruT()[0];return m?`<button class="lg-l" data-liga><span><b>${amanH(m.lw.nama)} menantangmu!</b>Taruhan ${rp(+m.taruhan)}, sisa ${sisaLg(m.batas)}</span><em>Jawab</em></button>`:u&&!G.pst?`<button class="lg-l" data-liga><span><b>Hasil lawan ${amanH(u.lw.nama)}</b>Tiga partai sudah selesai</span><em>Lihat</em></button>`:tawarBN()};
 const kartuTantang=()=>`<div id="lgR">${isiKartuT()}</div>`;
 const terimaLg=d=>{LG.d=d;LG.at=Date.now();LG.gagal='';const g=bukuLg();g.i=d.laga.some(l=>l.status==='tunggu')?1:0;if(d.tim)g.tim=d.tim.map(x=>({nama:x.nama,jago:x.jago}));return d};
 // tengok diam-diam di Kantor dan layar rencana: 2 menit sekali kalau ada tantangan jalan, selain itu 5 menit
@@ -74,7 +74,7 @@ function utamaT(){const d=LG.d,M=masukT(),K=keluarT(),U=lagaT().filter(usaiT).sl
  ${M.map(l=>{const c=G.cash<l.taruhan;return`<div class="lg-h main"><small>Jawab dalam ${sisaLg(l.batas)}</small><h3>${amanH(l.lw.nama)} menantangmu!</h3><p>${l.lw.juragan?jurH(l.lw)+' b':'B'}ertaruh ${rp(+l.taruhan)}. Kekuatan tim mereka ${rataT(l.lw.tim)}, timmu ${rataT(l.tim)}.</p><button class="btn" data-tj="${+l.id}"${c?' disabled':''}>${c?`Kasmu kurang dari ${rp(+l.taruhan)}`:'Atur strategi'}</button><button class="ak-x" data-tx="${+l.id}">Tolak, nama klub -1</button></div>`}).join('')}
  ${K.map(l=>`<div class="lg-l"><span><b>Menunggu ${amanH(l.lw.nama)}</b>Taruhan ${rp(+l.taruhan)}, sisa ${sisaLg(l.batas)}</span><button data-tb="${+l.id}">Tarik</button></div>`).join('')}
  ${!M.length&&!K.length&&!U.length?'<p>Turunkan tiga pasangan, atur strategi tiap pasangan, lalu rebut kas lapangan lain. Kalau kalah, kasmu yang pindah.</p>':''}
- ${daftarArea()}${daftarOrang()}
+ ${barisBN()}${daftarArea()}${daftarOrang()}
  ${U.length?`<h3 class="lg-t">Tantangan terakhir</h3><ul class="tt-l">${U.map(l=>barisT(`data-tu="${+l.id}"`,`${l.menang?'Menang':'Kalah'}${l.wo?' WO':' '+skorT(l)} lawan ${amanH(l.lw.nama)}`,l.wo?'Taruhan tidak berpindah':`Kas ${tdT(l.menang?+l.taruhan:-l.taruhan,rp)}`,'Ulasan')).join('')}</ul>`:''}
  ${d&&d.boleh?`<h3 class="lg-t">Klasemen pekan ini</h3>${tabelLg(d.tabel)}`:''}${ATLG}${rinciTim()}
  <p class="note">Taruhannya hanya uang di dalam game. Yang terlihat pemain lain: nama juragan, nama lapangan, level, kekuatan dan jurus andalan tim, strategi setelah laga selesai, dan hasilnya. Nama pasangannya karangan. <a href="https://trekkr.online/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a></p>`}
