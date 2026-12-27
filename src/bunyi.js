@@ -44,8 +44,8 @@ async function selarasBN(){const s=lsB(KBN);if(!s||!bisaBN)return;try{if(AKUN.st
 
 // ---- pesannya diketuk, atau tiba saat game sedang dilihat
 async function bukaBN(){BN.buka=false;if(mode==='title'||G.habis||G.month<2||!$('akun').hidden&&!$('lgM'))return;if(mode==='play')jeda(true);ukur('notif',{aksi:'buka'});LG.at=0;await bukaLg();
- if($('lgM')&&LG.v==='utama'&&LG.d&&!LG.gagal&&!LG.h&&!masukT().length){LG.ket='Tantangan itu sudah selesai atau ditarik. Mau cari lawan lain?';gambarLg(1)}}
-const KBR={tantang:'Ada juragan yang menantang lapanganmu',hasil:'Hasil tantanganmu sudah keluar',tolak:'Tantanganmu ditolak',wo:'Lawanmu tidak menjawab, kamu menang WO'};
+ if($('lgM')&&LG.v==='utama'&&LG.d&&!LG.gagal&&!LG.h&&!masukT().length){LG.ket=baruT().length?'Tantanganmu sudah dijawab. Selesaikan bulan ini, hasilnya keluar di Laporan.':'Tantangan itu sudah selesai atau ditarik. Mau cari lawan lain?';gambarLg(1)}}
+const KBR={tantang:'Ada juragan yang menantang lapanganmu',hasil:'Tantanganmu dijawab. Hasilnya di Laporan',tolak:'Tantanganmu ditolak',wo:'Lawanmu tidak menjawab, kamu menang WO'};
 function tibaBN(j){hapusBN();if(!KBR[j]||AKUN.st!=='masuk')return;LG.at=0;if($('lgM'))detakLg();else if(mode==='plan')intipLg();else if(mode==='play')awan(KBR[j])}
 // game sudah terbuka berarti kabarnya sudah dilihat
 const hapusBN=()=>bisaBN&&navigator.serviceWorker.getRegistration().then(g=>g&&g.getNotifications()).then(L=>(L||[]).forEach(n=>n.tag!=='halo'&&n.close())).catch(()=>{});

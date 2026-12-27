@@ -111,7 +111,7 @@ const tandaL=v=>{try{if(v===undefined)return sessionStorage.getItem('juragan-pad
 function gerbang(){if(!WAJIB||AKUN.st==='masuk'||G.month<2)return false;tandaL(1);ukur('minta_login',{bulan:G.month});bukaMasuk();return true}
 // true kalau tombol di layar judul harus mengurus akun dulu
 function tahanAkun(){if(!WAJIB||AKUN.st==='masuk'||tamuBoleh())return false;if(AKUN.st==='keluar'){tandaL(1);bukaMasuk()}else if(AKUN.st==='putus')mulaiAkun();return true}
-const muatTA=()=>TA()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=()=>TA()?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const muatTA=()=>TA()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://trekkr.online/trekkr-auth.js';s.onload=()=>TA()?ok():no({luring:1});s.onerror=()=>{s.remove();no({luring:1})};document.head.append(s)});
 // pernah masuk di HP ini tapi server tidak terjangkau: lanjut dari simpanan di HP, dikirim begitu tersambung
 function luringA(){const i=infoA(),d=store.get();if(i.uid&&d){AKUN.uid=i.uid;AKUN.st='masuk';muatG(d);segarJudul();awanP()}
  else{AKUN.st=i.uid||G.month>1?'putus':'keluar';AKUN.psn='Login Trekkr belum bisa dibuka. Cek internet, lalu coba lagi.';segarJudul()}}
