@@ -1,11 +1,10 @@
-// ---------- pasang sebagai aplikasi (PWA): tombol di Kantor Juragan dan di layar jeda, tautan langsung /pasang
+// ---------- pasang sebagai aplikasi (PWA): tombol di tab Klub dan di layar jeda, tautan langsung /pasang
 // Berkas lain: /sw.js (tetap terbuka saat offline) dan /game/manifest.webmanifest.
 const PSG={ev:null,ua:navigator.userAgent},diApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const iosP=/iPhone|iPad|iPod/.test(PSG.ua)||/Macintosh/.test(PSG.ua)&&navigator.maxTouchPoints>1,dalamP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(PSG.ua);
 const sembunyiP=v=>document.documentElement.classList.toggle('terpasang',v);sembunyiP(diApp||!WAJIB);if(diApp)ukur('buka_app')
 addEventListener('beforeinstallprompt',e=>{if(!WAJIB)return;e.preventDefault();PSG.ev=e;sembunyiP(false);if($('psP'))$('psP').hidden=false});
 addEventListener('appinstalled',()=>{PSG.ev=null;sembunyiP(true);ukur('pasang');if($('psL'))tutupA()});
-const tombolPasang=t=>`<button class="btn psg" data-pasang="${t}">Buat shortcut di HP</button>`;
 function langkahP(){if(dalamP)return[`Ketuk menu <b>⋮</b> atau <b>•••</b> di pojok layar.`,`Pilih <b>Buka di ${iosP?'Safari':'Chrome'}</b>. Kalau tidak ada, salin alamat di bawah lalu buka di sana.`,'Caranya langsung muncul di sana.'];
  if(iosP)return['Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas). Kalau tidak terlihat, ketuk <b>•••</b> dulu.','Gulir, lalu pilih <b>Tambah ke Layar Utama</b> (Add to Home Screen).','Ketuk <b>Tambah</b>. Ikonnya muncul di layar utama.'];
  if(/Android/.test(PSG.ua))return['Ketuk menu <b>⋮</b> di pojok browser.','Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.','Ketuk <b>Instal</b>. Ikonnya muncul di layar utama.'];

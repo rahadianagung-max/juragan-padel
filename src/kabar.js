@@ -1,9 +1,9 @@
-// ---------- kabar lewat email: kotak centang di layar login, dan satu tawaran di Kantor untuk pemain yang sudah masuk
+// ---------- kabar lewat email: kotak centang di layar login, dan satu tawaran di tab Klub untuk pemain yang sudah masuk
 // Dicatat lewat jalur persetujuan milik Trekkr (trekkr-auth.js flushConsent). Tidak ada hadiah di game: setuju harus murni karena mau.
 // G.kbr: 0 belum ditawari, bulan saat ditawari, -1 sudah dijawab. Tawaran hanya tampil di satu bulan, tidak pernah ditanya ulang
 const CKB='trekkr_auth_consent',KKB='juragan-padel-kabar',KIRIMB='Trekkr, TurnamenPadel, dan Trekkr Academy';
 const centangB=()=>`<label class="ak-c"><input type="checkbox" id="akC"><span>Kabari saya kalau ada turnamen, liga, kelas padel baru, atau promo.<small>Email dari ${KIRIMB}. Bisa berhenti kapan saja.</small></span></label>`;
-// dipanggil saat login dikirim: yang sudah mencentang tidak ditawari lagi di Kantor
+// dipanggil saat login dikirim: yang sudah mencentang tidak ditawari lagi di tab Klub
 const catatB=v=>lsT(KKB,v?1:null);
 function bolehB(){if(!WAJIB||AKUN.st!=='masuk'||AKUN.pilih||G.pst||G.month<4||G.kbr<0||G.kbr&&G.kbr!==G.month)return false;if(lsB(KKB)){G.kbr=-1;return false}return true}
 function kartuKabarB(){if(!bolehB())return'';if(!G.kbr){G.kbr=G.month;ukur('kabar',{aksi:'tampil'})}

@@ -14,14 +14,14 @@ function pergiHarga(){const v=palingMurah(),c=v?hargaR(v):0,d=G.price-c,w=Math.r
  return{n:d>0?'Pindah ke yang lebih murah':'Tarifnya kemahalan',q:d>0?giliran([`${v.n} cuma Rp${c} ribu, Kak. Di sini Rp${G.price} ribu. Prinsip.`,`Di ${v.n} Rp${c} ribu${v.promo>0?', lagi promo pula':''}. Selisihnya bisa buat bakso.`,`Saya sayang tempat ini. Tapi ${v.n} lebih murah Rp${d} ribu.`]):`Rp${G.price} ribu sejam? Itu sudah sama raketnya?`,
   o:(mahal?`Tarif wajarmu sekarang sekitar Rp${w} ribu. `:'')+(d>0?'Penyewa memang begitu. Yang punya tujuan jarang pindah.':'Turunkan sedikit, atau beri alasan untuk bayar segitu.')}}
 // penyebab kesal per hal. q kosong: pakai keluhan di KOMEN, supaya sama dengan yang mereka ucapkan di lapangan
-const matikan=k=>`Matikan aturan "${ATURAN[k].n}" di Rencana, kalau memang lebih banyak yang kesal.`;
+const matikan=k=>`Matikan aturan "${ATURAN[k].n}" di tab Program, kalau memang lebih banyak yang kesal.`;
 const KELUH={
  macet:{n:'Court macet dibiarkan',q:['Dobel booking. Dua-duanya disuruh sabar.','Kucingnya diurus belakangan, kami juga.','Yang ngaret dibiarkan. Yang tepat waktu dihukum.'],o:()=>{const L=R.log,t=L.nGg-L.beres;return`${t} dari ${L.nGg} court macet tidak sempat diurus. ${G.up.resep?'Ketuk lebih cepat.':'Ketuk lebih cepat, atau pekerjakan Mbak Resepsionis galak.'}`}},
  telat:{n:()=>`${R.log.telat[0]}, kelamaan dibetulkan`,q:()=>KELUHR[R.log.telat[0]]||'Rusaknya sudah kami anggap dekorasi.',o:()=>`${R.log.telat.length} kerusakan kelamaan dibiarkan bulan ini. Ketuk court-nya begitu rusak${G.up.udin?'':', atau pekerjakan Mas Udin'}.`},
  tarif:{n:'Tarifnya kemahalan',o:()=>`Tarif wajarmu sekarang sekitar Rp${Math.round(fair())} ribu.`},
  court:{n:'Court-nya kurang bagus',o:()=>'Court lokal murah di depan, mahal di belakang. Imbangi dengan fasilitas.'},
- usang:{n:'Court-nya sudah tua',q:['Rumputnya botak, sama seperti saya. Tapi saya tidak disewakan.'],o:()=>`Kondisi court tinggal ${Math.round(G.kondisi)}%. Renovasi di Kantor Juragan.`},
- parkir:{n:'Kesal soal parkir',o:()=>`Parkirmu ${PARKIR[G.parkir].n}. Turunkan di Kantor Juragan.`},
+ usang:{n:'Court-nya sudah tua',q:['Rumputnya botak, sama seperti saya. Tapi saya tidak disewakan.'],o:()=>`Kondisi court tinggal ${Math.round(G.kondisi)}%. Renovasi di tab Bangun.`},
+ parkir:{n:'Kesal soal parkir',o:()=>`Parkirmu ${PARKIR[G.parkir].n}. Turunkan di tab Bangun.`},
  antre:{n:'Kelamaan antre',o:()=>G.up.tunggu?'Ruang tunggunya sudah ada. Yang kurang court-nya.':'Tambah court, atau minimal ruang tunggu ber-AC.'},
  tutup:{n:'Tutupnya kesorean',o:()=>'Jam malam dari warga. Lain kali jaga emosi warga sebelum mereka rapat.'},
  liar:{n:'Diperas tukang parkir liar',o:()=>G.liar==='jatah'?'Kamu yang memilih bayar jatah. Tukangnya jadi merasa resmi.':'Begitu dia muncul di jalan, ketuk sampai pergi.'},

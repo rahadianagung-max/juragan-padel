@@ -29,9 +29,9 @@ Object.assign(KOMEN,{progres:['ELO saya naik 12. Istri belum terkesan, tapi saya
 const aktifK=(k,L=[])=>nyala[k]()>=.2||L.includes(k)||k==='turnamen'&&L.includes('sirnas')||mode!=='plan'&&!!(G.progB||{})[k];
 const kunciMati=L=>KK.find(k=>terbuka(k)&&!aktifK(k,L));
 function saranKunci(L){const k=kunciMati(L),z=KK.find(x=>!terbuka(x));return k?KUNCI[k].m:z?`Kunci berikutnya, ${KUNCI[z].n}, terbuka di level ${FITUR[z]}.`:'Empat kunci menyala. Yang kalah turnamen balik latihan, lalu mengejar peringkat lagi.'}
-// kartu loyalitas; pilih: program yang sedang dicentang di layar Rencana
+// kartu loyalitas; pilih: program yang sedang dicentang di tab Program
 function kartuKunci(pilih=[],hasil,nanti){if(G.pst)return'';const v=Math.round(loyalG()*100),u=nanti==null?v:Math.round(nanti*100);
- return`<div class="ku"><h3><span>Loyalitas pemain</span><b>${v}%${u!==v?` jadi ±${u}%`:''}</b></h3><div class="ub"><i style="width:${v}%;background:${v<35?'var(--red)':v<60?'var(--yel)':'#2fbf78'}"></i></div><div class="tp"><span><b>${v}%</b> punya tujuan</span><span><b>${100-v}%</b> cuma penyewa</span></div><div class="k4">${KK.map(k=>{return`<div class="${aktifK(k,pilih)?'on':''}" style="--c:${PROG[k].col}"><b>${KUNCI[k].n}</b><span>${terbuka(k)?hasil&&hasil[k]||KUNCI[k].a:'Level '+FITUR[k]}</span></div>`}).join('')}</div><p>${saranKunci(pilih)}</p>${mode==='plan'?tungguKisah(pilih):''}</div>`}
+ return`<div class="ku"><h3><span>Loyalitas pemain</span><b>${v}%${u!==v?` jadi ±${u}%`:''}</b></h3><div class="ub"><i style="width:${v}%;background:${v<35?'var(--red)':v<60?'var(--yel)':'#2fbf78'}"></i></div><div class="tp"><span><b>${v}%</b> punya tujuan</span><span><b>${100-v}%</b> cuma penyewa</span></div><div class="k4">${KK.map(k=>{return`<div class="${aktifK(k,pilih)?'on':''}" style="--c:${PROG[k].col}"><b>${KUNCI[k].n}</b><span>${terbuka(k)?hasil&&hasil[k]||KUNCI[k].a:'Level '+FITUR[k]}</span></div>`}).join('')}</div><p>${saranKunci(pilih)}</p></div>`}
 // apa yang dihasilkan tiap kunci bulan ini, untuk laporan
 function hasilKunci(){const L=R.log,t=L.tag;return{academy:t.academy?`±${Math.round(t.academy)} sesi kelas`:'',papan:G.papan?`${Math.round(L.setia*100)}% member balik`:'',regular:L.naik?`${L.naik} pemain naik level`:'',turnamen:L.pasang?`${L.pasang} pasangan`:''}}
 // tiap minggu liga berjalan, sebagian pemain naik level

@@ -24,9 +24,9 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/promo.js`: alamat semua tombol promo (Trekkr, academy, turnamen) dan pencatatan kliknya
 - `src/raya.js`: perayaan saat uang bank, mertua, atau investor sudah kembali
 - `src/investor.js`: modal awal yang selalu pas (biaya bangun + 3 bulan operasi termasuk program), bagi hasil investor bertingkat (modal balik dulu, baru dibagi), teguran dan kudeta investor. `G.invW` hanya ada di permainan baru; simpanan lama memakai perjanjian lamanya
-- `src/kabar.js`: persetujuan email, di layar login dan satu tawaran di Kantor (mulai bulan 4, sekali saja)
+- `src/kabar.js`: persetujuan email, di layar login dan satu tawaran di tab Klub (mulai bulan 4, sekali saja)
 - `src/jalan.js`: bulan yang sedang berjalan ikut disimpan (`jalan:{G,R}` di dalam simpanan), jadi muat ulang melanjutkan dari titik terakhir. Kejadian acak di tengah bulan lewat `undi()` supaya tidak bisa diundi ulang
-- `src/tolong.js`: kartu penyelamat di layar Rencana saat kas menipis, satu langkah terbaik dihitung dari ramalan lapangan itu
+- `src/tolong.js`: kartu penyelamat di tab Program saat kas menipis, satu langkah terbaik dihitung dari ramalan lapangan itu
 - `src/pergi.js`: laporan pemain berhenti, penyebabnya diambil dari kejadian bulan itu
 - `src/level.js`: level pemain, fitur yang terbuka bertahap, kabar burung, peta level, dan tantangan level 5 (pajak) dan 7 (penantang takhta)
 - `src/drama2.js`: drama hasil riset obrolan pemain di Threads
@@ -55,13 +55,14 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/ukur.js`: Google Analytics (properti yang sama dengan Trekkr, hanya di *.trekkr.online) dan tombol ajak teman lewat WhatsApp
 - `src/bunyi.js`: notifikasi HP saat ditantang dan saat hasilnya keluar; pesannya ditampilkan `sw.js`, dikirim server (trekkrgit: migrasi 36 dan `supabase/functions/juragan-kabar`)
 - `src/pwa.js`: tombol dan petunjuk pasang sebagai aplikasi (tautan langsung `/pasang`) · `sw.js` cadangan offline · `game/manifest.webmanifest` dan `game/icon-*.png` dan layar penuh otomatis di browser Android
-- `src/versi.js`: pemberitahuan versi baru di Kantor Juragan (`gabung.js` menulis `game/versi.txt`)
+- `src/versi.js`: pemberitahuan versi baru di Atur bulan (`gabung.js` menulis `game/versi.txt`)
 - `src/klasemen.js`: Klasemen Juragan (rekor laba antar pemain, otomatis setelah masuk, bisa disembunyikan; server: `26_` dan `27_juragan_klasemen*.sql` di trekkrgit)
 - `src/tantang.js`: Tantang Lapangan Sebelah (tiga pasangan dengan strategi dan taruhan kas; lawan pesaing di area langsung main dan bisa sampai bangkrut, lawan pemain lain batas menjawab 6 jam, undiannya di server: `34_juragan_tantang.sql` di trekkrgit)
 - `src/akun.js`: bulan pertama boleh tanpa login, mulai bulan kedua wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
 - `src/pindah.js`: pemain dari dalam Instagram, Threads, dan sejenisnya dipindah ke Chrome atau Safari supaya bisa masuk dengan Google. Progres tamu dibawa di bagian `#` alamat (tidak dikirim ke server) dan disaring saat diterima. Harus tetap jadi skrip pertama di `src/index.html`
 - `src/pancing.js`: drama bisa dibagikan ke Threads. Link `/d/<kunci>` punya judul dan gambar sendiri (`game/d/`), lalu membuka drama itu di layar depan. **Setelah menambah atau mengubah drama, jalankan `node alat/drama.js`** (perlu Playwright)
-- `src/game.js`: alur utama
+- `src/atur.js`: alur bulanan. Hasil bulan (untung atau tekor, satu sebab, satu tombol solusi, rincian dilipat), lalu Atur bulan dengan empat tab: Program, Bangun, Tanding, Klub. Tiap hal punya satu tempat saja; urusan bulan itu jadi baris di "Perlu diurus" (`urusan`), program bulan lalu terpasang sendiri (`siapAwal`), dan kabar pesaing yang dibiarkan berlaku pilihan pasifnya saat bulan dibuka (`abaiRv` di `src/area.js`)
+- `src/game.js`: permainan di dalam bulan dan alur utama
 
 ## Catatan
 - Hasil gabungan tetap di folder `game/`; `vercel.json` menampilkannya langsung di `/`. Gambar tetap di `/game/og.png` dan `/game/icon.png`, dan alamat lama `/game` dialihkan ke `/`.

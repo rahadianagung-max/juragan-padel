@@ -8,10 +8,10 @@ RASA.sirnas=[-6,18,8,-12];NAMA.sirnas='jadi tuan rumah Sirnus';KOMEN.sirnas=['At
 const acara=()=>jalan('turnamen')||jalan('sirnas');
 // kesiapan 0-1 per hal, sama bobotnya; ini yang bisa disiapkan pemain sebelum pitching
 const siapSir=()=>[
- ['Jumlah court',lim(.6+(G.courts-4)*.2,0,1),`${G.courts} court`,'Tambah court di Kantor Juragan.'],
+ ['Jumlah court',lim(.6+(G.courts-4)*.2,0,1),`${G.courts} court`,'Tambah court di tab Bangun.'],
  ['Pengalaman turnamen',(G.pernah.turnamen?.55:0)+(G.pernah.turnamen&&G.month-G.turM<=4?.25:0)+(sirG().n?.2:0),G.pernah.turnamen?G.month-G.turM<=4?'Masih hangat':'Sudah lama':'Belum pernah','Gelar turnamen sendiri dulu.'],
  ['Data level pemain',(G.papan?.6:0)+(jalan('regular')||G.siapL.includes('regular')?.4:0),G.papan?jalan('regular')||G.siapL.includes('regular')?'Lengkap':'Tanpa liga':'Tidak ada','Pasang Leaderboard dan jalankan Liga Trekkr.'],
- ['Fasilitas',lim((nFas()+(G.atap?1.5:0))/5,0,1),`${nFas()} fasilitas${G.atap?', beratap':''}`,'Tambah fasilitas di Kantor Juragan.'],
+ ['Fasilitas',lim((nFas()+(G.atap?1.5:0))/5,0,1),`${nFas()} fasilitas${G.atap?', beratap':''}`,'Tambah fasilitas di tab Bangun.'],
  ['Nama dan kepuasan',lim(G.fame/140+rataPuas()/200,0,1),`Puas ${Math.round(rataPuas())}%`,'Naikkan nama lewat promosi dan jaga pemain tetap puas.']];
 const nilaiSiap=()=>siapSir().reduce((s,x)=>s+x[1],0)*15+Math.min(3,Math.ceil((G.atlet||0)/2))*3+(jabat()?10:0);
 const peluangSir=()=>{const v=nilaiSiap()+10-3*Math.min(3,sirG().n);return v<60?['Kecil','bad']:v<72?['Lumayan','']:['Besar','ok']};
@@ -60,7 +60,7 @@ const SAINGS=['Smash-terpiece Court','Padel Tengah Sawah','Court Belakang Mal','
 function hasilPit(){const s=sirG(),v=Math.round(lim(PT.v+rnd(-5,5),5,99)),pool=SAINGS.filter(n=>n!==G.merek).sort(()=>Math.random()-.5),T=[[merek(),v,1],...[0,1].map(i=>[pool[i],Math.round(rnd(45,80)+3*Math.min(3,s.n)),0])].sort((a,b)=>b[1]-a[1]||b[2]-a[2]),ok=T[0][2],h=PT.h;PT=null;
  if(ok){s.st=1;s.mulai=G.month+1;s.batas=G.month+3;nama(6);if(jabat())ktUbah(0,14);const p=puasG();p.kompetitif=lim(p.kompetitif+5,3,99);sinkron()}save();snd(ok?'seru':'bad');
  const l=siapSir().sort((a,b)=>a[1]-b[1])[0];
- const m=bukaS(`<h2>${ok?'Kamu tuan rumah Sirnus!':'Belum rezeki'}</h2><p class="note">${h}</p><div class="struk" style="margin:0 0 14px">${T.map((x,i)=>`<div${x[2]?' style="font-weight:800"':''}><span>${i+1}. ${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><p>${ok?`${jabat()?'Ketua PDPI-nya kamu, tuan rumahnya kamu. Semua panelis pura-pura kaget, dan dugaan KKN naik.':'Mas Udin sujud syukur di garis servis.'} Gelar serinya antara bulan ${s.mulai} dan ${s.batas} lewat layar Rencana. Siapkan ${rp(PROG.sirnas.c)}.`:`${T[0][0]} yang terpilih. Titik terlemahmu ${l[0].toLowerCase()}. ${l[3]} Bisa pitching lagi bulan ${s.lagi}.`}</p><button class="btn" id="bt">Lanjut</button>`);$('bt').onclick=tutupS}
+ const m=bukaS(`<h2>${ok?'Kamu tuan rumah Sirnus!':'Belum rezeki'}</h2><p class="note">${h}</p><div class="struk" style="margin:0 0 14px">${T.map((x,i)=>`<div${x[2]?' style="font-weight:800"':''}><span>${i+1}. ${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><p>${ok?`${jabat()?'Ketua PDPI-nya kamu, tuan rumahnya kamu. Semua panelis pura-pura kaget, dan dugaan KKN naik.':'Mas Udin sujud syukur di garis servis.'} Gelar serinya antara bulan ${s.mulai} dan ${s.batas} dari tab Program. Siapkan ${rp(PROG.sirnas.c)}.`:`${T[0][0]} yang terpilih. Titik terlemahmu ${l[0].toLowerCase()}. ${l[3]} Bisa pitching lagi bulan ${s.lagi}.`}</p><button class="btn" id="bt">Lanjut</button>`);$('bt').onclick=tutupS}
 // ---------- pelaksanaan
 function mulaiSir(){const s=sirG();s.st=0;s.lagi=G.month+SIRB.ulang;nama(10);say('Kontingen pertama tiba. Kopernya lebih banyak dari court-mu.')}
 const pasangSirN=g=>Math.round(g.courts*11+g.fame*.12),uangSir=g=>({daftar:pasangSirN(g)*.6,tiket:g.courts*7*(.6+g.fame/110),spon:45*(.6+g.fame/110)});

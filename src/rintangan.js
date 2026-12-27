@@ -1,5 +1,5 @@
 // ---------- rintangan: kabar tiap bulan, gangguan yang harus diketuk, upah yang naik, dan pesaing yang usil
-// Kabar bulan ini diumumkan sebelum menyusun rencana. f(h): pengali pengunjung per jam, lawan: program yang meredam
+// Kabar bulan ini diumumkan di awal bulan. f(h): pengali pengunjung per jam, lawan: program yang meredam
 const siangK=h=>h>=9&&h<16,KABAR={
  hujan:{n:'Musim hujan',t:'Langit mendung dari Senin sampai Minggu. Payung lebih laku dari raket.',e:'Hujan turun berkali-kali dan court tanpa atap bubar terus',f:()=>.94,air:1,atap:1},
  puasa:{n:'Bulan puasa',t:'Siang tidak ada yang kuat lari. Malam mendadak semua jadi atlet.',e:'Pagi sampai sore sepi sekali, malam lebih ramai',f:h=>h<17?.45:1.2,lawan:['regular']},
@@ -21,8 +21,6 @@ const kaliK=h=>{const k=kabarK(G);if(!k)return 1;const m=k.f(h);return m<1&&reda
 const opsK=g=>{const k=kabarK(g);return upahNaik()*(g.opsX||1)*(k&&k.ops||1)*opsM(g)};
 function pilihKabar(){G.kabM=G.month;G.upah=0;if(G.month>12&&(G.month-1)%12===0&&(G.opsX||1)<1.7){G.opsX=(G.opsX||1)*1.07;G.upah=1}
  if(G.month<3||Math.random()<.22){G.kabar='';return}const enak=Math.random()<.16,L=Object.keys(KABAR).filter(k=>!!KABAR[k].enak===enak&&!(G.kabL||[]).includes(k)&&!(k==='hujan'&&G.atap));G.kabar=one(L.length?L:['bola']);G.kabL=[...(G.kabL||[]),G.kabar].slice(-6)}
-function kartuKabar(L){const k=kabarK(G);if(!k&&!G.upah)return'';const ok=k&&redamK(L),nm=(k&&k.lawan||[]).filter(terbuka).map(x=>PROG[x].s||PROG[x].n);
- return`<div class="kbr ${k&&k.enak?'enak':ok?'redam':''}"><small>Kabar bulan ini</small>${k?`<h3>${k.n}</h3><p>${k.t}</p><p><b>${k.e}.</b></p>${nm.length||k.atap?`<p class="lw">${ok?'Sudah diredam, dampaknya tinggal sepertiga.':'Bisa diredam dengan: '+(k.atap?'atap court':nm.join(' atau '))+'.'}</p>`:''}`:''}${G.upah?`<p><b>Upah minimum naik.</b> Biaya operasional +7% mulai sekarang.</p>`:''}</div>`}
 // ---------- gangguan di court: court macet sampai diketuk. n: tulisan di court, k: jumlah ketukan
 const GANGGU=[
  {n:'Ngaret!',k:1,a:'Waktunya habis dari tadi. Katanya "satu poin lagi", dan ini poin ketujuh.',y:'Rombongan ngaret bubar. Foto bersamanya dilanjutkan di parkiran.',x:'Yang ngaret pulang sendiri, setelah pemain berikutnya keburu pergi.'},
@@ -38,8 +36,13 @@ function ketukG(c,i){snd('pel');if(--c.tap>0)return;c.st='open';c.t=.15;R.log.be
 // tulisan di atas court juga bisa diketuk, tidak hanya court-nya
 function kenaBalon(x,y){let k=-1,d=1e9;R.courts.forEach((c,i)=>{if(c.st!=='gg'&&c.st!=='fix')return;const[a,b]=lot(i),p=P(a+5,b+10,5.4),j=Math.abs(y-p[1])*2.5+Math.abs(x-Math.max(60,Math.min(W-60,p[0])));if(Math.abs(y-p[1])<19&&j<95&&j<d){d=j;k=i}});return k}
 function jalanG(c,dt){R.log.macet+=dt;if((c.t-=dt)>0)return;c.st='open';c.t=.2;semuaPuas(-.7);if(!G.up.resep)say(c.gg.x)}
-// ---------- pesaing usil
-function usil(v){const c=G.courts*3,h=Math.max(3,Math.round(G.member*.1)),p=one(['review','susup','tiru']);
- if(p==='review')return ask('14 review bintang satu dalam semalam','Semua akunnya baru, semua fotonya bunga matahari, dan satu mengeluhkan kolam renang. Kamu tidak punya kolam renang.',[[`Ajak pemain asli kasih review (${rp(c)})`,()=>{money(-c);nama(3);return'Review asli masuk 60. Satu orang menulis cerpen tentang kopimu.'}],['Balas satu-satu dengan sopan',()=>{nama(-5);semuaPuas(1);return'"Terima kasih masukannya soal kolam renang." Balasanmu lebih viral dari review-nya, tapi ratingmu tetap turun sedikit.'}],['Biarkan, orang juga tahu',()=>{nama(-11);return`Orang ternyata tidak tahu. Yang senyum-senyum cuma ${v.n}.`}]]);
- if(p==='susup')return ask(`${v.n} menyusup ke grup WA`,'Ada anggota baru bernama "Member Setia". Tiap pagi dia kirim voucher tempat sebelah, lengkap dengan ucapan selamat pagi bergambar mawar.',[[`Balas dengan voucher sendiri (${rp(c)})`,()=>{money(-c);semuaPuas(2);return'Vouchermu lebih besar, mawarnya juga. Tidak ada yang pindah.'}],['Keluarkan dari grup',()=>{const n=Math.round(h*.45);G.member=Math.max(0,G.member-n);return`Dia keluar, tapi ${n} member sudah telanjur menukar voucher.`}],['Diam, pantau dulu',()=>{G.member=Math.max(0,G.member-h);v.hp+=2;return`${h} member pindah. Kamu sekarang hafal semua gambar mawar.`}]]);
- v.q+=.05;pasar();return ask(`${v.n} meniru semuanya`,'Programmu, warna court-mu, bahkan salah ketik di spandukmu ikut disalin.',[[`Bikin yang lebih baru (${rp(c)})`,()=>{money(-c);nama(7);return'Mereka baru selesai meniru yang lama. Kamu sudah dua langkah di depan.'}],['Pasang spanduk "Yang Asli"',()=>{nama(-2);semuaPuas(1);return'Besoknya mereka pasang spanduk yang sama, lebih besar.'}]])}
+// ---------- pesaing usil: ikut jadi satu baris di "Perlu diurus" (area.js memuat cara kerjanya)
+const usilH=()=>Math.max(3,Math.round(G.member*.1)),usilC=()=>G.courts*3;
+Object.assign(RVN,{
+ review:{d:2,l:'Balas',n:()=>'14 review bintang satu semalam',s:()=>'Semua akunnya baru. Kalau dibiarkan, namamu turun.',b:()=>'Semua akunnya baru, semua fotonya bunga matahari, dan satu mengeluhkan kolam renang. Kamu tidak punya kolam renang.',
+  o:v=>[[`Ajak pemain asli kasih review (${rp(usilC())})`,()=>{money(-usilC());nama(3);return'Review asli masuk 60. Satu orang menulis cerpen tentang kopimu.'}],['Balas satu-satu dengan sopan',()=>{nama(-5);semuaPuas(1);return'"Terima kasih masukannya soal kolam renang." Balasanmu lebih viral dari review-nya, tapi ratingmu tetap turun sedikit.'}],['Biarkan, orang juga tahu',()=>{nama(-11);return`Orang ternyata tidak tahu. Yang senyum-senyum cuma ${v.n}.`}]]},
+ susup:{d:2,l:'Usir',n:v=>`${v.n} menyusup ke grup WA`,s:()=>`Kalau dibiarkan, ±${usilH()} member tergoda voucher sebelah.`,b:()=>'Ada anggota baru bernama "Member Setia". Tiap pagi dia kirim voucher tempat sebelah, lengkap dengan ucapan selamat pagi bergambar mawar.',
+  o:v=>[[`Balas dengan voucher sendiri (${rp(usilC())})`,()=>{money(-usilC());semuaPuas(2);return'Vouchermu lebih besar, mawarnya juga. Tidak ada yang pindah.'}],['Keluarkan dari grup',()=>{const n=Math.round(usilH()*.45);G.member=Math.max(0,G.member-n);return`Dia keluar, tapi ${n} member sudah telanjur menukar voucher.`}],['Diam, pantau dulu',()=>{const h=usilH();G.member=Math.max(0,G.member-h);v.hp+=2;return`${h} member pindah. Kamu sekarang hafal semua gambar mawar.`}]]},
+ tiru:{d:1,l:'Balas',n:v=>`${v.n} meniru semuanya`,s:()=>'Programmu, warna court-mu, sampai salah ketik di spandukmu.',b:()=>'Programmu, warna court-mu, bahkan salah ketik di spandukmu ikut disalin.',
+  o:()=>[[`Bikin yang lebih baru (${rp(usilC())})`,()=>{money(-usilC());nama(7);return'Mereka baru selesai meniru yang lama. Kamu sudah dua langkah di depan.'}],['Pasang spanduk "Yang Asli"',()=>{nama(-2);semuaPuas(1);return'Besoknya mereka pasang spanduk yang sama, lebih besar.'}]]}});
+function usil(v){const p=one(['review','susup','tiru']);if(p==='tiru'){v.q+=.05;pasar()}kabarBaruRv(p,v)}

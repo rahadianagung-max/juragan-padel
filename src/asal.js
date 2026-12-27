@@ -14,7 +14,7 @@ for(const k of['permukiman','ruko','strategis']){const L=LOC[k],o={...L,ops:L.op
  GK.forEach((g,i)=>{const w=GRUP[g].w[k];Object.defineProperty(GRUP[g].w,k,{enumerable:true,configurable:true,get:()=>{const a=kotaAsal();return a==='jakarta'?w:(w+MEDAN[a].w[i])/2}})})}
 // pengunjung di pusat: kebiasaan jam, fasilitas yang dicari, dan musim kota itu. Tanpa atap sudah dihukum hujan sungguhan
 const kaliAsal=h=>{const k=kotaAsal(),D=MEDAN[k];return D.f(h)*(1+fasCocok(k,G.up))*(G.asM&&G.asM.tkl?1.08:1)*kaliMusim(musimK(k),G.atap,G.up,KMR)};
-// drama khas kota di pusat, sesekali sebelum menyusun rencana
+// drama khas kota di pusat, sesekali di awal bulan
 const dramaAsal=()=>!G.pst&&G.month>=3&&!G.cab.some(v=>v.baru||v.mk)&&Math.random()<.35&&dramaKota({k:kotaAsal(),pusat:1});
 // pilihan kota di layar "Mau bangun apa?"
 const pilihAsal=()=>`<h3 id="s-kota">Kota</h3><p class="note" style="margin:-4px 0 10px">Kota yang tidak dipilih bisa jadi cabangmu nanti.</p><div class="pk kt5">${Object.keys(ASAL).map(k=>`<button data-k="kota" data-v="${k}" class="${D.kota===k?'on':''}" aria-pressed="${D.kota===k}"><b>${KOTA[k].n}</b><em class="slb sl${MEDAN[k].sl}">${SULIT[MEDAN[k].sl]}</em></button>`).join('')}</div>${kartuMedan(D.kota,1)}`;

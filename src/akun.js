@@ -105,7 +105,7 @@ function segarJudul(){const ada=!!(store.get()&&G.month>0),s=WAJIB?tamuBoleh()?'
  n.textContent=s==='cek'?'Mengecek akun…':s==='keluar'?'Masuk untuk lanjut':s==='putus'?'Coba lagi':ada?'Mulai dari nol':'Siapa takut!';
  const a=$('akunT');a.hidden=!WAJIB||s==='cek';a.innerHTML=s==='masuk'?`<span>${amanH(AKUN.em||'Akun Trekkr')}</span><button id="akunK">Keluar</button>`:s==='putus'?amanH(AKUN.psn):s==='tamu'?'<span>Punya akun?</span><button id="akunM">Masuk</button>':'Gratis. Progresmu tersimpan di akun Trekkr.';if($('akunK'))$('akunK').onclick=kotakKeluar;if($('akunM'))$('akunM').onclick=bukaMasuk}
 const bukaMasuk=()=>kunciA().catch(()=>'').then(t=>t?sudahMasuk(t,true):kotakMasuk());
-// tanda di tab ini: sehabis masuk (dan halaman dimuat ulang) langsung lanjut ke Kantor Juragan
+// tanda di tab ini: sehabis masuk (dan halaman dimuat ulang) langsung lanjut ke Atur bulan
 const tandaL=v=>{try{if(v===undefined)return sessionStorage.getItem('juragan-padel-lanjut');v?sessionStorage.setItem('juragan-padel-lanjut','1'):sessionStorage.removeItem('juragan-padel-lanjut')}catch(e){}};
 // tamu yang mau masuk bulan kedua: true kalau harus login dulu
 function gerbang(){if(!WAJIB||AKUN.st==='masuk'||G.month<2)return false;tandaL(1);ukur('minta_login',{bulan:G.month});bukaMasuk();return true}

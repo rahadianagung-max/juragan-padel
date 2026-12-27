@@ -3,7 +3,7 @@
 const KLA={d:null,tab:'terkaya',v:{}};
 const catatTahun=()=>{if(G.month===13)G.l12=G.life}; // total laba di akhir bulan 12, untuk papan Tahun Pertama
 const posKla=()=>{const a=KLA.d&&KLA.d.aku;return a&&a.no?`Kamu nomor ${a.no} dari ${KLA.d.jumlah}`:'Adu laba dengan juragan lain'};
-const tombolKla=()=>WAJIB?`<button class="btn alt klb" data-klas><span>Klasemen Juragan<small>${posKla()}</small></span></button>`:'';
+
 const teksKla=()=>{const d=KLA.d,a=d&&d.aku;return a&&a.no&&d.buka?`${a.juragan?`Juragan ${amanT(a.juragan)} (${amanT(a.nama)})`:amanT(a.nama)} nomor ${a.no} dari ${d.jumlah} di Klasemen Juragan Padel. Rekor laba ${rp(a.laba)}${a.no_bep?`, balik modal di bulan ke-${+a.bep}`:''}. Emang lo bisa nyalip? ${ALAMAT}?dari=wa`.replace(/\u00a0/g,' '):''};
 const amanT=s=>String(s).replace(/[*_~`]/g,'');
 const jurH=x=>x.juragan?`Juragan ${amanH(x.juragan)}`:'';
@@ -37,11 +37,11 @@ function gambarKla(){const d=KLA.d,a=d.aku,n=d.jumlah,kr=d.min-n;
  ${d.buka?papanKla():`<p>${n?`Baru ${n} juragan yang tercatat.`:'Belum ada yang tercatat.'} Papannya dibuka setelah ada ${d.min} juragan${kr>0&&n?`, kurang ${kr} lagi`:''}.</p>`}
  ${a?`<a class="btn wa" data-wa="klasemen" href="https://wa.me/" target="_blank" rel="noopener">${d.buka&&a.no?'Pamer posisi di WhatsApp':'Ajak teman jadi saingan'}</a>`:d.tutup?'<button class="btn" id="klI">Tampilkan lapangan saya</button>':''}
  <div class="tk"><h3>Mau klasemen beneran buat klubmu?</h3><p>Trekkr Leaderboard mencatat ranking pemain dari pertandingan asli.</p>${tautP('papan','klasemen')}</div>
- ${G.month>1&&(mode==='shop'||mode==='plan')?'<button class="btn alt" data-liga>Tantang salah satunya</button>':''} <p class="note">Buat seru-seruan, tanpa hadiah. Yang terlihat pemain lain hanya nama juragan, nama lapangan, level, court, cabang, dan laba. <a href="https://trekkr.online/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a></p>${a?'<button class="kl-k" id="klK">Sembunyikan lapangan saya</button>':''}<p class="ak-m" id="klP" role="alert" hidden></p><button class="ak-x" id="akX">Tutup</button>`);
+ ${G.month>1&&mode==='plan'?'<button class="btn alt" data-liga>Tantang salah satunya</button>':''} <p class="note">Buat seru-seruan, tanpa hadiah. Yang terlihat pemain lain hanya nama juragan, nama lapangan, level, court, cabang, dan laba. <a href="https://trekkr.online/privacy" target="_blank" rel="noopener">Kebijakan Privasi</a></p>${a?'<button class="kl-k" id="klK">Sembunyikan lapangan saya</button>':''}<p class="ak-m" id="klP" role="alert" hidden></p><button class="ak-x" id="akX">Tutup</button>`);
  $('akX').onclick=tutupKla;if($('klN'))$('klN').onclick=()=>kotakNama(bukaKla,a.juragan||'');$('akun').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{const y=$('akun').firstChild.scrollTop;KLA.tab=b.dataset.kt;gambarKla();$('akun').firstChild.scrollTop=y});$('akun').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>geserKla(b,+b.dataset.ks));
  if($('klI'))$('klI').onclick=()=>ubahKla(true,$('klI'));
  if($('klK'))$('klK').onclick=e=>{const b=e.currentTarget;if(!b.dataset.y){b.dataset.y=1;b.textContent='Yakin? Rekormu di klasemen dihapus. Ketuk lagi';return}ubahKla(false,b)}}
-function tutupKla(){tutupA();const b=document.querySelector('#shop .klb small');if(b)b.textContent=posKla()}
+function tutupKla(){tutupA();const b=$('kpP');if(b)b.textContent=posKla()}
 async function ubahKla(ikut,b){b.disabled=true;try{if(ikut){await kirimA();if(AKUN.pilih)return}KLA.d=await rpcJ('jp_ikut',{p_ikut:ikut});KLA.v={};ukur('klasemen',{aksi:ikut?'tampil':'sembunyi'});if(ikut)snd('seru');if($('klP'))gambarKla()}
  catch(e){if(e.ganti||!$('klP'))return;b.disabled=false;$('klP').hidden=false;$('klP').textContent=e.keluar?'Kamu keluar dari akun. Masuk lagi dulu.':e.kode?'Progresmu belum sampai ke server. Coba lagi sebentar.':'Belum tersambung. Cek internet, lalu coba lagi.'}}
 async function bukaKla(){ukur('klasemen',{aksi:'buka'});kotakA('<h2>Klasemen Juragan</h2><p id="klM">Mengambil klasemen...</p><button class="ak-x" id="akX">Tutup</button>');$('akX').onclick=tutupKla;

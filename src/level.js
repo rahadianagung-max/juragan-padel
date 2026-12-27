@@ -18,7 +18,7 @@ const ISI=[
  {b:['Cabang di kota lain','Tim atlet junior','Pitching Sirkuit Nusantara','Maju jadi Ketua PDPI Provinsi'],t:['Cabang yang cuma dititipkan ke manajer bakal merugi. Kamu harus sesekali turun tangan.','Court-porasi Raya, jaringan raksasa, buka di seberang jalan.','Sewa lahan naik tiap tahun, dan court mulai menua.','Kursi ketua mengundang titipan dan dugaan KKN.'],s:'Siapkan dana renovasi, dan jangan sampai peringkatmu di area turun.'},
  {b:['Tanding atlet ke luar negeri','Lounge VIP','Kolam es dan sauna','Ketua PDPI Nasional, kalau laporan provinsimu diterima'],t:['Petugas pajak datang tiap 3 bulan, minta 10% dari laba.'],s:'Jangan habiskan semua laba. Sebagian bukan milikmu.'},
  {b:['Ambil alih cabang sendiri','Exhibition artis ibu kota di cabang'],t:['Manajer cabang bisa khilaf, dan cabang bisa rugi.'],s:'Pantau perhatian owner di tiap cabang. Sidak atau ambil alih sebelum merah.'},
- {b:['Mahkota Raja Padel'],t:['Tiap bulan ada penantang yang mengincar takhtamu.'],s:'Lihat tantangannya di layar Rencana sebelum buka bulan.'}];
+ {b:['Mahkota Raja Padel'],t:['Tiap bulan ada penantang yang mengincar takhtamu.'],s:'Lihat tantangannya di Perlu diurus sebelum buka bulan.'}];
 function lvl(){return G.pk+1}
 // yang sudah dipakai pemain sebelum ada level tetap terbuka (G.lamaF)
 function terbuka(k){return!FITUR[k]||lvl()>=FITUR[k]||sultanK()&&FITUR[k]<=5||!!(G.lamaF&&G.lamaF[k])}
@@ -40,7 +40,7 @@ function jalurLevel(){const n=lvl(),j=JALUR[n],bar=(a,b,v)=>`<div class="jl"><sp
 // kabar burung: muncul dua bulan sebelum naik level, supaya pemain sempat bersiap
 function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisaLevel(),x=ISI[n],j=JALUR[n],rugi=j&&j.b-(G.month-1)<=2&&kurangUn(n)&&!(G.netL>0);if(!s||s>2&&!rugi)return'';
  if(j&&!lulusUji(n))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} tertahan ujian loyalitas</h3><p>Loyalitas pemainmu ${Math.round(loyalG()*100)}%, butuh ${j.u}%. Menyewakan jam saja tidak dihitung, pemain harus punya alasan balik.</p><p class="lw">Cara menaikkannya: ${saranKunci(G.siap||[])}</p></div>`;
- if(rugi)return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat saran bulan ini di laporan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
+ if(rugi)return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat sebabnya di Hasil bulan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
  return`<div class="kbr antar"><small>Kabar burung</small><h3>${s>1?'Sekitar 2 bulan lagi':j&&(j.b>G.month||kurangUn(n))?'Kalau labanya terjaga, akhir bulan ini':'Akhir bulan ini'}: level ${n+1}</h3><p><b>Akan terbuka:</b> ${x.b.join(', ')}.</p><p class="lw">Tantangannya: ${x.t.join(' ')}</p><p><b>Siap-siap:</b> ${x.s}</p></div>`}
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');
@@ -54,7 +54,6 @@ const pasangPeta=e=>e.querySelectorAll('[data-peta]').forEach(b=>b.onclick=bukaP
 const PAJAK={bln:3,p:.1};
 const taksirPajak=()=>Math.round(Math.max(0,G.pjL||0)*PAJAK.p);
 function catatPajak(net){if(lvl()<5)return;if(!G.pjM){G.pjM=G.month+PAJAK.bln;G.pjL=0;return}G.pjL=(G.pjL||0)+net}
-function kartuPajak(){if(G.pst||!G.pjM||G.month!==G.pjM-1||taksirPajak()<5)return'';return`<div class="kbr"><small>Surat cinta dari kantor pajak</small><h3>Bulan depan petugas pajak datang</h3><p>Taksiran sementara ${rp(taksirPajak())}, belum termasuk laba bulan ini. Sisakan kasnya.</p></div>`}
 function tagihPajak(){if(!G.pjM||G.month<G.pjM)return false;const x=Math.min(taksirPajak(),Math.round(Math.max(0,G.cash-2*biayaTetap())));G.pjM=G.month+PAJAK.bln;G.pjL=0;if(x<5)return false;const k=Math.max(2,Math.round(x*.05));
  ask('Petugas pajak datang',`Laba tiga bulan terakhir sudah dihitung, dan hitungannya lebih rapi dari punyamu. Tagihannya ${rp(x)}.`,[
   [`Bayar lunas (${rp(x)})`,()=>{money(-x);nama(3);return'Dapat stiker "Wajib Pajak Teladan". Kamu tempel di kaca, tepat di garis pandang pesaing.'}],
@@ -70,9 +69,8 @@ const UJI={
 const PENANTANG=[['Sultan Smash dari kota sebelah','Dia datang naik helikopter sewaan. Sewanya per jam, jadi pidatonya cepat.'],['Ratu Padel Pantura','Dua belas court di pinggir jalan raya. Penontonnya sopir truk semua.'],['Bos Padel Terapung','Lapangannya di atas danau. Bola yang keluar langsung jadi milik ikan.'],['Keponakan pejabat','Belum punya court, tapi sudah punya gelar juara.'],['Mantan mitra bisnismu','Dia bilang idenya semua dari dia. Termasuk namamu.'],['Raja Tenis yang pindah agama olahraga','Dia masih menyebut kacanya "pagar yang aneh".']];
 function siapTakhta(){if(lvl()<7||G.pst||G.tkh&&G.tkh.m===G.month)return;const k=one(Object.keys(UJI).filter(x=>!G.tkh||x!==G.tkh.k));G.tkh={m:G.month,k,t:UJI[k].t(),n:Math.random()*PENANTANG.length|0}}
 const hadiahT=()=>Math.min(100,40+10*(G.tkR||0));
-function kartuTakhta(){const x=G.tkh;if(G.pst||!x||x.m!==G.month)return'';const p=PENANTANG[x.n];return`<div class="kbr takhta"><small>Penantang takhta${G.tkR?`, kamu bertahan ${G.tkR}x beruntun`:''}</small><h3>${p[0]}</h3><p>${p[1]}</p><p class="lw">Tantangannya: ${UJI[x.k].n.toLowerCase()} minimal ${UJI[x.k].s(x.t)} bulan ini.</p><p>Menang dapat ${rp(hadiahT())} dan nama naik. Kalah, mahkotamu miring sebulan.</p></div>`}
 // di akhir bulan, sebelum laporan; uangnya di luar neraca, sama seperti hadiah target
 function nilaiTakhta(){const x=G.tkh;if(G.pst||!x||x.m!==G.month-1||x.ok!=null)return null;const v=UJI[x.k].h(),ok=v>=x.t-.5,h=ok?hadiahT():0;x.ok=ok?1:0;if(ok){G.cash+=h;G.tkR=(G.tkR||0)+1;G.tkB=Math.max(G.tkB||0,G.tkR);nama(6)}else{G.tkR=0;nama(-8)}return{ok,h,v:UJI[x.k].s(v),t:UJI[x.k].s(x.t),n:PENANTANG[x.n][0],u:UJI[x.k].n.toLowerCase()}}
 const hasilTakhta=r=>!r?'':`<div class="goal" style="margin:0 0 18px"><small>Penantang takhta</small><h3 style="color:var(--yel)">${r.ok?'Takhta bertahan!':'Mahkotamu miring'}</h3><p style="margin-top:4px;font-size:14px">${r.ok?`${r.n} pulang sambil minta foto. Hadiah ${rp(r.h)}, sudah ${G.tkR}x beruntun.`:`${r.n} menang. ${r.u[0].toUpperCase()+r.u.slice(1)} ${r.v}, padahal butuh ${r.t}. Bulan depan rebut lagi.`}</p></div>`;
-// dipanggil sekali tiap awal bulan di layar Rencana; true kalau ada kejadian yang harus dijawab
+// dipanggil sekali tiap awal bulan; true kalau ada kejadian yang harus dijawab
 function tantangLevel(){siapTakhta();return tagihPajak()}

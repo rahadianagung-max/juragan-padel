@@ -32,7 +32,7 @@ const MASALAH={
  sewa:{n:'Cuma jadi tukang sewa lapangan',t:'Orang datang, main, pulang, lupa. Tidak ada alasan balik ke sini selain kebetulan lewat.',d:.1,when:()=>G.month>3&&!['academy','papan','regular','turnamen'].some(adaP),lawan:['academy','papan','regular','turnamen'],o:[]},
  jarang:{n:'Pemain mulai jarang datang',t:'Dulu main tiap hari, sekarang seminggu dua kali. Katanya mau "fokus keluarga". Keluarganya juga kaget.',d:.12,when:()=>G.member>=20,lawan:['regular','turnamen'],o:[
   ['Kirim voucher "Kami kangen"',()=>G.courts*3,()=>semuaPuas(1),'Voucher dipakai. Yang datang malah mantannya member itu.',1]]}};
-// program sedang jalan (di layar Rencana, progB masih berisi program bulan lalu)
+// program sedang jalan (di Atur bulan, progB masih berisi program bulan lalu)
 function adaP(k){return k==='papan'?!!G.papan:k==='academy'?!!jalan(k)||!!(R&&(G.progB||{})[k]):!!(G.progB||{})[k]}
 const parahM=x=>1+Math.min(3,Math.max(0,G.month-x.m))*.2;
 const redamM=(x,L)=>(MASALAH[x.k].lawan||[]).some(k=>L?L.includes(k)||(tetapP(k)&&adaP(k)):(mode!=='plan'||R||tetapP(k))&&adaP(k));
@@ -48,11 +48,8 @@ function pilihMasalah(){G.masM=G.month;G.masB=[];G.mas=(G.mas||[]).filter(x=>{co
  const k=one(L);G.mas.push({k,m:G.month});G.masL=[...(G.masL||[]),k].slice(-6)}
 function efekM(x,L){const p=MASALAH[x.k],v=n=>Math.round(n*kuatM(x,L)*100),o=[];if(p.d)o.push(`${p.malam?'Pengunjung malam':'Pengunjung'} turun ${v(p.d)}%`);if(p.ops)o.push(`biaya operasional naik ${v(p.ops)}%`);if(p.rusak)o.push(`biaya perbaikan court naik ${v(p.rusak)}%`);if(p.fama)o.push('namamu lebih cepat dilupakan');const s=o.join(', ');return s[0].toUpperCase()+s.slice(1)}
 const sisaKas=L=>G.cash-L.reduce((s,k)=>s+hargaBuka(k),0);
-function kartuMasalah(L){const B=(G.masB||[]).map(k=>MASALAH[k].n),kas=sisaKas(L);
- return(B.length?`<div class="kbr redam"><small>Masalah beres</small><h3>${B.join(', ')}</h3></div>`:'')+(G.mas||[]).map((x,i)=>{const p=MASALAH[x.k],r=redamM(x,L),lw=(p.lawan||[]).filter(terbuka).map(k=>PROG[k].s||PROG[k].n),u=G.month-x.m;
-  return`<div class="kbr mas ${r?'redam':''}"><small>${p.brt?'Masalah berat':'Masalah juragan'}${u?`, sudah ${u} bulan`:''}</small><h3>${p.n}</h3><p>${isiD(p.t)}</p><p><b>${efekM(x,L)}.</b> ${p.lama?`Reda sendiri dalam ${p.lama-u} bulan.`:u<3?'Makin parah tiap bulan dibiarkan.':'Sudah separah-parahnya.'}</p>${lw.length?`<p class="lw">${r?`Sudah diredam${p.lama?'':', beres bulan depan'}.`:`Bisa ${p.lama?'diredam':'dibereskan'} dengan: ${lw.join(' atau ')}.`}</p>`:''}${p.o.map(([l,c,,,t,ct],j)=>{const h=c(),off=h>kas||t&&x.a;return`<button data-ms="${i}.${j}" ${off?'disabled':''}><b>${l}</b><em>${t&&x.a?'Sudah dicoba':h>0?rp(h):h<0?'+'+rp(-h):'Gratis'}</em><span>${ct?ct:t?'Cuma menunda, efeknya balik ke awal':'Langsung beres'}</span></button>`}).join('')}</div>`}).join('')}
 function pasangMasalah(L){$('plan').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.ms.split('.').map(Number),x=G.mas[i],[,c,f,h,t]=MASALAH[x.k].o[j],v=c();if(v>sisaKas(L)||t&&x.a)return;
- money(-v);f();if(t){x.a=1;x.m=G.month}else G.mas.splice(i,1);snd(t?'pok':'seru');const m=$('mbox');m.innerHTML=`<h2>${v>0?rp(-v):v<0?'+'+rp(-v):'Oke, Juragan'}</h2><p>${h}</p><button class="btn">Lanjut</button>`;$('modal').hidden=false;m.querySelector('.btn').onclick=()=>{$('modal').hidden=true;rencana()}})}
+ money(-v);f();if(t){x.a=1;x.m=G.month}else G.mas.splice(i,1);HSL={n:`${MASALAH[x.k].n}: ${v>0?rp(-v):v<0?'+'+rp(-v):t?'ditunda':'beres'}`,h};BKA['u:m'+x.k]=0;snd(t?'pok':'seru');gambarRencana()})}
 // investor yang menghitung balik modal di kertas tisu
 EVENTS.push({k:'roi',t:'Investor hitung balik modal',b:'"Dua tahun balik modal, kan?" Hitungannya ditulis di tisu. Di situ tidak ada listrik, gaji, perawatan, atau hujan.',when:()=>G.inv>0&&!G.owe,
  o:[['Tunjukkan hitungan yang jujur',()=>{nama(-2);return'Dia diam lama, lalu minta tisu baru. Setidaknya sekarang listrik sudah ditulis.'}],['Janji dua tahun, minta tambahan (+Rp30 jt)',()=>{talang(30,8);return'Kas +Rp30 jt. Lima bulan ke depan dipotong Rp8 jt per bulan, dan tisunya dilaminating.'}]]});

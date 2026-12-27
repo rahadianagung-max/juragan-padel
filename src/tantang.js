@@ -46,15 +46,15 @@ const efekT=h=>[h.u&&`kas ${tdT(h.u,rp)}`,h.f&&`nama klub ${tdT(h.f)}`,h.p&&`kep
 function kabarH(h){if(!h)return G.pst&&baruT().length?'<p class="us lg-u">Hasil taruhannya dicatat di klub pusat, setelah kamu selesai memegang cabang.</p>':'';const x=efekT(h);
  return`<p class="us lg-u" role="status">${h.juara?`<b>Peringkat ${h.juara} pekan lalu!</b> `:''}${h.tolak?`<b>${amanH(h.tolak)} menolak tantanganmu.</b> `:''}${x?x[0].toUpperCase()+x.slice(1)+'.':''}${h.balik?` Taruhan ${rp(h.balik)} kembali.`:''}</p>`}
 
-// ---- tombol di Kantor dan kartu di layar rencana
+// ---- baris di tab Tanding dan kartu di tab Program
 function posLg(){const m=masukT().length,k=keluarT().length;return m?m>1?`${m} juragan menantangmu!`:'Kamu ditantang! Jawab sekarang':baruT().length?'Hasil tantangan sudah keluar!':k?'Menunggu jawaban lawan':sudahT()||G.pst?'Rebut kas juragan lain':'Rebut kas mereka, sampai bangkrut'}
-const tombolLg=()=>WAJIB?`<button class="btn alt klb" data-liga><span>Tantang Lapangan Sebelah${bukuLg().l?'':'<i class="bru">Baru</i>'}<small id="lgP">${posLg()}</small></span></button>`:'';
-const isiKartuT=()=>{const m=masukT()[0],u=baruT()[0];return m?`<button class="lg-l" data-liga><span><b>${amanH(m.lw.nama)} menantangmu!</b>Taruhan ${rp(+m.taruhan)}, sisa ${sisaLg(m.batas)}</span><em>Jawab</em></button>`:u&&!G.pst?`<button class="lg-l" data-liga><span><b>Hasil lawan ${amanH(u.lw.nama)}</b>Tiga partai sudah selesai</span><em>Lihat</em></button>`:tawarBN()};
-const kartuTantang=()=>`<div id="lgR">${isiKartuT()}</div>`;
+
+const isiKartuT=()=>{const m=masukT()[0],u=baruT()[0];return m?`<button class="lg-l" data-liga><span><b>${amanH(m.lw.nama)} menantangmu!</b>Taruhan ${rp(+m.taruhan)}, sisa ${sisaLg(m.batas)}</span><em>Jawab</em></button>`:u&&!G.pst?`<button class="lg-l" data-liga><span><b>Hasil lawan ${amanH(u.lw.nama)}</b>Tiga partai sudah selesai</span><em>Lihat</em></button>`:''};
+
 const terimaLg=d=>{LG.d=d;LG.at=Date.now();LG.gagal='';const g=bukuLg();g.i=d.laga.some(l=>l.status==='tunggu')?1:0;if(d.tim)g.tim=d.tim.map(x=>({nama:x.nama,jago:x.jago}));return d};
-// tengok diam-diam di Kantor dan layar rencana: 2 menit sekali kalau ada tantangan jalan, selain itu 5 menit
+// tengok diam-diam di Atur bulan: 2 menit sekali kalau ada tantangan jalan, selain itu 5 menit
 async function intipLg(){if(!WAJIB||G.month<2||AKUN.st!=='masuk'||AKUN.pilih||Date.now()-LG.at<(bukuLg().i?12e4:3e5))return;LG.at=Date.now();
- try{const d=await rpcJ('jp_tantang',{});if($('lgM'))return;terimaLg(d);if($('lgP'))$('lgP').textContent=posLg();if($('lgR'))$('lgR').innerHTML=isiKartuT()}catch(e){}}
+ try{const d=await rpcJ('jp_tantang',{});if($('lgM'))return;terimaLg(d);if($('lgP'))$('lgP').textContent=posLg();if($('lgR'))$('lgR').innerHTML=isiKartuT();segarTitik()}catch(e){}}
 
 // ---- layar utama: tantangan masuk, pilih lawan, klasemen
 const barisT=(k,n,s,b,mati)=>`<li><div><strong>${n}</strong><small>${s}</small></div><button ${k}${mati?' disabled':''}>${b}</button></li>`;
@@ -139,7 +139,7 @@ async function aksiLg(arg,b){const a=arg.p_aksi,t=b.textContent;if(LG.sbk)return
 // selama layarnya terbuka dan ada yang ditunggu, cek tiap 15 detik
 async function detakLg(){if(!$('lgM')){clearInterval(LG.jam);LG.jam=0;return}if(document.hidden||LG.sbk||LG.v!=='utama'||!lagaT().some(l=>l.status==='tunggu'))return;
  LG.sbk=1;try{const kunci=L=>JSON.stringify(L.map(l=>[l.id,l.status])),lama=LG.d,d=await rpcJ('jp_tantang',{});if($('lgM')&&LG.v==='utama'&&LG.d===lama&&kunci(lama.laga)!==kunci(d.laga))segarLg(d)}catch(e){}LG.sbk=0}
-function tutupLg(){clearInterval(LG.jam);LG.jam=0;Object.assign(LG,{v:'',t:null,p:null,l:null,h:null,ket:''});tutupA();if(mode==='shop'&&!$('shop').hidden)shop();else if(mode==='plan'&&!$('plan').hidden)gambarRencana()}
+function tutupLg(){clearInterval(LG.jam);LG.jam=0;Object.assign(LG,{v:'',t:null,p:null,l:null,h:null,ket:''});tutupA();if(diAtur())gambarRencana()}
 async function bukaLg(){ukur('tantang',{aksi:'buka'});const g=bukuLg();if(!g.l){g.l=1;save()}jagaA();Object.assign(LG,{v:'utama',t:null,p:null,l:null,h:null,ket:'',gagal:''});if(LG.d)catatT(1);else gambarLg(1);
  // kekuatan dibaca dari simpanan di akun, jadi kirim dulu yang terbaru
  try{await Promise.race([kirimA(),new Promise(r=>setTimeout(r,4000))]);if(AKUN.pilih||!$('lgM'))return;const d=await rpcJ('jp_tantang',{});if(!$('lgM')||LG.v!=='utama'){terimaLg(d);return}segarLg(d);clearInterval(LG.jam);LG.jam=setInterval(detakLg,15e3)}

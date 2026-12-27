@@ -27,8 +27,7 @@ function kudetaInv(){const s=sisaW(G);ukur('investor',{aksi:'kudeta',bulan:G.mon
  ask('Rapat pemegang saham',`Rapatnya di court-mu sendiri, dan kamu tidak diundang. Agendanya satu: mengganti kamu. ${marahInv()} bulan tanpa setoran, dan modal ${rp(s)} belum kembali.`,[
   ...(G.cash>=s?[[`Kembalikan sisa modalnya (${rp(s)})`,()=>{G.cash-=s;hud();G.pinjam.bagi=G.pinjam.inv;G.invR=0;return'Rapatnya bubar. Beliau tetap dapat bagi hasil, tapi kursi beliau pindah ke barisan penonton.'}]]:[]),
   ['Serahkan kuncinya',()=>{$('modal').hidden=true;paused=false;last=0;ukur('bangkrut',{bulan:G.month-1,level:pangkat()+1,sebab:'kudeta'});mode='report';R=null;bust(1);return null}]],{w:['Om Investor','Mas Udin'],s:['Yang setuju, angkat raket','Saya cuma menyapu, Pak']});return true}
-// kartu di layar Rencana: berapa bulan lagi kesabarannya habis
-function kartuInv(){const n=marahInv();return n<2?'':`<div class="kbr"><small>Investor</small><h3>${n} bulan tanpa setoran</h3><p>${sisaSabar()>1?`Kesabarannya tinggal ${sisaSabar()} bulan. Satu bulan untung saja sudah menghitung ulang dari nol.`:'Ini bulan terakhir. Kalau rugi lagi, kamu dikudeta.'}</p></div>`}
+
 // bangkrut disimpan sebagai bangkrut: memuat ulang halaman membuka kartunya lagi, bukan mengulang bulannya
 function bukaHabis(){R=null;mode='report';hud();tawarAkhirK()||bust()}
 // ---------- halaman modal
