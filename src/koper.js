@@ -8,7 +8,7 @@ const sultanK=()=>!!(G.kpr&&G.kpr.on);
 STAF.push({n:'Om Koper',h:'short',hc:'#14213d',sk:'#c98d5e',baju:'#14213d',alat:'koper',kaca:1},{n:'Petugas KPK',h:'cap',hc:'#5b6478',sk:'#c98d5e',baju:'#5b6478',alat:'nota'},{n:'Juragan',h:'short',hc:'#3b2a1c',sk:'#cf9768',baju:'#ff7a1a',alat:'sapu'});
 // kalau rugi begini terus, dua bulan lagi bangkrut
 const kritisK=()=>G.cash<0||G.netL<0&&G.cash+2*G.netL<CFG.debtLimit;
-function terimaK(lanjut){const k=kpr();k.on=1;k.m=G.month;k.h=G.month+3;G.cash+=KOPER;nama(30);semuaPuas(4);save();hud();ukur('koper',{aksi:'terima',bulan:G.month});snd('seru');
+function terimaK(lanjut){const k=kpr();k.on=1;G.habis=0;k.m=G.month;k.h=G.month+3;G.cash+=KOPER;nama(30);semuaPuas(4);save();hud();ukur('koper',{aksi:'terima',bulan:G.month});snd('seru');
  const m=bukaS(`<div class="nl"><img data-lc="4" alt=""><small>Tanpa kuitansi</small><h2>Auto Sultan!</h2></div><div class="struk" style="margin:0 0 14px"><div><span>Isi koper</span><b>+${rp(KOPER)}</b></div><div><span>Kas sekarang</span><b>${rp(G.cash)}</b></div><div><span>Asal uang</span><b>"Jangan tanya"</b></div></div><p>Semua fitur sampai level 5 terbuka sementara. Orang bank mendadak memanggilmu "Kakanda". Uang koper tidak dihitung laba, jadi tidak menaikkan level atau klasemen.</p><p class="note">Di seberang jalan ada gerobak bakso baru. Tidak ada yang pernah melihatnya menjual bakso.</p><button class="btn" id="bt">Hidup sultan</button>`);pasangPamer(m);$('bt').onclick=lanjut;return true}
 const ADEGANK={w:['Om Koper','Mas Udin'],s:['Tidak perlu kuitansi','Bos, itu berat']};
 // tawaran di awal bulan
@@ -18,7 +18,7 @@ function tawarK(){kpr().a=1;ukur('koper',{aksi:'ditawari',bulan:G.month});ask('O
 const bisaAkhirK=()=>{const k=kpr();return!k.b&&!k.on&&G.month>=3};
 // tawaran terakhir, tepat sebelum bangkrut; true kalau dialognya muncul
 function tawarAkhirK(){if(!bisaAkhirK())return false;const k=kpr();k.b=1;ukur('koper',{aksi:'ditawari_akhir',bulan:G.month});ask('Lapanganmu sudah bangkrut. Lalu ada yang mengetuk',`Petugas bank baru saja pulang membawa kunci cadangan. Di pintu yang sama masuk Om Koper. "${k.a?'Masih mau mencuci handuk?':'Saya dengar lapanganmu sakit.'} Isinya ${rp(KOPER)}. Tidak usah dikembalikan, cukup dilewatkan."`,[
- [`Terima kopernya (+${rp(KOPER)})`,()=>{terimaK(()=>{$('modal').hidden=true;paused=false;last=0;G.saran=kumpulSaran(G.blokL);report()});return null}],
+ [`Terima kopernya (+${rp(KOPER)})`,()=>{terimaK(()=>{$('modal').hidden=true;paused=false;last=0;if(!R)return shop();G.saran=kumpulSaran(G.blokL);report()});return null}],
  ['Tolak, bangkrut dengan kepala tegak',()=>{$('modal').hidden=true;paused=false;last=0;ukur('bangkrut',{bulan:G.month-1,level:pangkat()+1});bust();return null}]],ADEGANK);return true}
 // ---------- hidup sultan: satu kejadian tiap awal bulan. Pilihan: [tulisan, uang, geser bulan penangkapan, cerita]
 const SULTAN=[

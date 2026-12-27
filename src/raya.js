@@ -31,7 +31,7 @@ const RAYA={
    ['Ajak beliau main satu match perpisahan',2,2,2,'Beliau kalah 6-1 dan menyebutnya "koreksi sehat". Penontonnya ramai.'],
    ['Kirim bukti transfer dan stiker jempol',0,1,0,'Dibalas stiker jempol juga. Transaksi terbesar dalam hidupmu ditutup dengan dua jempol.']]},
  bagi:{t:'Modal investor sudah balik!',w:['Om Investor','Juragan'],s:['Sekarang tinggal cuan','Cuan siapa, Om?'],
-  b:()=>`Total bagi hasil yang kamu setor sudah melewati modalnya, ${rp(G.pinjam.inv)}. Bagi hasilnya tetap jalan sesuai perjanjian. Beliau menyebutnya "kemitraan". Kamu menyebutnya halaman empat, huruf kecil.`,
+  b:()=>`Total bagi hasil yang kamu setor sudah melewati modalnya, ${rp(G.pinjam.inv)}. ${G.invW?`Mulai sekarang bagiannya ${Math.round(G.invW[1]*100)}%, dan ${Math.round(100-G.invW[1]*100)}% laba jadi milikmu.`:'Bagi hasilnya tetap jalan sesuai perjanjian.'} Beliau menyebutnya "kemitraan". Kamu menyebutnya halaman empat, huruf kecil.`,
   o:[['Gelar syukuran balik modal bareng pemain',1,6,3,'Beliau pidato 40 menit tentang visi. Pemain bertahan karena ada sate.'],
    ['Kasih beliau plakat "Investor Paling Sabar"',2,2,1,'Plakatnya dipajang di ruang tamunya, di sebelah plakat dari usaha es kepal.'],
    ['Rayakan sendiri di pojok court',0,0,1,'Kamu, segelas es teh, dan lampu yang belum dimatikan. Mas Udin ikut duduk tanpa bertanya.']]},
