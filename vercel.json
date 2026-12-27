@@ -8,9 +8,13 @@
     { "source": "/game/index.html", "destination": "/", "permanent": false },
     { "source": "/game/tentang.html", "destination": "/tentang", "permanent": false }
   ],
-  "headers": [{ "source": "/src/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }],
+  "headers": [
+    { "source": "/src/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/alat/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/game/index.html" },
-    { "source": "/tentang", "destination": "/game/tentang.html" }
+    { "source": "/tentang", "destination": "/game/tentang.html" },
+    { "source": "/d/:k", "destination": "/game/d/:k.html" }
   ]
 }

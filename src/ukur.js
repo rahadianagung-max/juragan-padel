@@ -3,7 +3,7 @@
 const GA='G-6PGLZP7EPD',UKUR=/(^|\.)trekkr\.online$/.test(location.hostname);
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 const ukur=(n,d)=>{if(UKUR)gtag('event','juragan_'+n,d||{})};
-if(UKUR){const u=new URL(location.href),dari={wa:'whatsapp',badge:'badge'}[u.searchParams.get('dari')],pulang=/access_token|error/.test(u.hash);
+if(UKUR){const u=new URL(location.href),dari={wa:'whatsapp',badge:'badge',threads:'threads'}[u.searchParams.get('dari')],pulang=/access_token|error/.test(u.hash);
  u.searchParams.delete('dari');if(!pulang&&location.search.includes('dari='))history.replaceState(null,'',u.pathname+u.search+u.hash);
  // alamat dibersihkan dulu dari email, token, dan kode login, sama seperti di Trekkr
  for(const k of['e','email','t','token','code','key','access_token','refresh_token'])u.searchParams.delete(k);u.hash='';
