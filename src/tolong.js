@@ -6,7 +6,7 @@ const kritisT=()=>G.month>1&&!sultanK()&&(G.cash<0||G.netL<0&&bulanSisa(G.netL)<
 const paylaterT=()=>kritisT()?100:0;
 function langkahT(L){const nilai=(P,k)=>{const r=ramal(P);return{net:r.net,v:r.net+r.K*1.6*G.courts+(r.setia-.8)*100+(r.loyal||0)*80+(k&&tetapP(k)?hargaBuka(k)*.8:0)}},awal=nilai(L);let best=null;
  const coba=(id,t,x)=>{if(x.v>awal.v+3&&(!best||x.v>best.v))best={id,t,v:x.v,beda:x.net-awal.net}};
- for(const k in PROG)if(!L.includes(k)&&!tolak(k,L))coba('p:'+k,`Pasang ${namaP(k)} (${rp(hargaBuka(k))})`,nilai([...L,k],k));
+ for(const k in PROG)if(!L.includes(k)&&!tolak(k,L))coba('p:'+k,`${ajakP(k)} (${rp(hargaBuka(k))})`,nilai([...L,k],k));
  for(const k of L)if(!tetapP(k))coba('b:'+k,`Batalkan ${namaP(k)}, hemat ${rp(hargaBuka(k))}`,nilai(L.filter(x=>x!==k)));
  const h=G.price,f=Math.round(fair()/10)*10;for(const p of[f-20,f,f+20])if(p!==h&&p>=100&&p<=700){G.price=p;const x=nilai(L);G.price=h;coba('h:'+p,`${p>h?'Naikkan':'Turunkan'} tarif jadi Rp${p} rb`,x)}
  if(terbuka('atur'))for(const k in ATURAN){if(ATURAN[k].dr&&!G.kenal[k])continue;const a=G.atur[k];G.atur[k]=a?0:1;const x=nilai(L);G.atur[k]=a;coba('a:'+k,`${a?'Matikan':'Nyalakan'} aturan ${ATURAN[k].n}`,x)}

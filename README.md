@@ -65,6 +65,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/pancing.js`: drama bisa dibagikan ke Threads. Link `/d/<kunci>` punya judul dan gambar sendiri (`game/d/`), lalu membuka drama itu di layar depan. **Setelah menambah atau mengubah drama, jalankan `node alat/drama.js`** (perlu Playwright)
 - `src/awal.js`: awal main dua langkah (bangun lapangan dalam baris yang sudah terisi, lalu sumber uang), dan bulan pertama yang hanya boleh satu program. Hitungannya tetap di `src/game.js` dan `src/investor.js`
 - `src/atur.js`: alur bulanan. Hasil bulan (untung atau tekor, satu sebab, satu tombol solusi, rincian dilipat), lalu Atur bulan dengan empat tab: Program, Bangun, Tanding, Klub. Tiap hal punya satu tempat saja; urusan bulan itu jadi baris di "Perlu diurus" (`urusan`), program bulan lalu terpasang sendiri (`siapAwal`), dan kabar pesaing yang dibiarkan berlaku pilihan pasifnya saat bulan dibuka (`abaiRv` di `src/area.js`)
+- `src/rekom.js`: tiga langkah akhir bulan (Laporan, Rekomendasi, Atur bulan) yang bisa maju dan mundur. Laporan terakhir disimpan di HP (`LAP`) sampai bulan berikutnya dibuka; rekomendasi yang dipasang dititipkan di `G.sol`, atau langsung mengubah rencana kalau Atur bulan sudah dibuka
 - `src/rapi.js`: tombol Kembali yang menempel di jendela panjang, layar Putar HP-mu, label peta yang tidak saling menutupi, dan sebab bangkrut (`sebabTutup`, dibaca dari riwayat 6 bulan `G.rw`)
 - `src/game.js`: permainan di dalam bulan dan alur utama
 
