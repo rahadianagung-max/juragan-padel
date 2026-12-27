@@ -56,6 +56,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/pwa.js`: tombol dan petunjuk pasang sebagai aplikasi (tautan langsung `/pasang`) · `sw.js` cadangan offline · `game/manifest.webmanifest` dan `game/icon-*.png` dan layar penuh otomatis di browser Android
 - `src/versi.js`: pemberitahuan versi baru di Kantor Juragan (`gabung.js` menulis `game/versi.txt`)
 - `src/klasemen.js`: Klasemen Juragan (rekor laba antar pemain, otomatis setelah masuk, bisa disembunyikan; server: `26_` dan `27_juragan_klasemen*.sql` di trekkrgit)
+- `src/liga.js`: Liga Antar Juragan (tim klub antar pemain, satu laga per hari sungguhan jam 20.00 WIB; jadwal, undian, dan klasemen dihitung di server: `31_juragan_liga.sql` di trekkrgit)
 - `src/akun.js`: bulan pertama boleh tanpa login, mulai bulan kedua wajib masuk dengan akun Trekkr (hanya di *.trekkr.online) dan simpanan progres di server (tabel `juragan_saves`, fungsi `jp_load`/`jp_save`, migrasinya di repo trekkrgit)
 - `src/pindah.js`: pemain dari dalam Instagram, Threads, dan sejenisnya dipindah ke Chrome atau Safari supaya bisa masuk dengan Google. Progres tamu dibawa di bagian `#` alamat (tidak dikirim ke server) dan disaring saat diterima. Harus tetap jadi skrip pertama di `src/index.html`
 - `src/pancing.js`: drama bisa dibagikan ke Threads. Link `/d/<kunci>` punya judul dan gambar sendiri (`game/d/`), lalu membuka drama itu di layar depan. **Setelah menambah atau mengubah drama, jalankan `node alat/drama.js`** (perlu Playwright)
