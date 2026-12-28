@@ -41,6 +41,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/puas.js` (`kaliPuas`, `batasIsi`): court terisi terikat pada kepuasan pemain
 - `src/bukacab.js`: halaman buka cabang dua langkah dengan baris yang sama seperti awal main (kota, court, manajer, tambahan, lalu sumber uang), fasilitas cabang, dan segel
 - `src/rawat.js`: perhatian owner, cabang yang cuma dititipkan ke manajer merugi; sidak dan ambil alih memulihkannya
+- `src/tipe.js`: 13 tipe lapangan pesaing (artis, gudang, open air, dan lainnya). Tiap tipe mengancam kelompok pemain tertentu dan punya obat, jalan tengah, dan jebakan sendiri; obatnya lebih murah dan ampuh kalau program yang cocok sedang jalan. Juga kabar lanjutan 2-3 bulan kemudian, empat cerita lapangan gulung net, dan latar gambarnya
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
 - `src/area.js`: satu area berisi 5 sampai 10 lapangan yang berebut pemain; jumlah pesaing, porsi, peringkat, dan gerakan pesaing
 - `src/asal.js`: kota asal yang dipilih saat mulai main, dan pengaruhnya ke sewa, tarif, pesaing, dan pengunjung

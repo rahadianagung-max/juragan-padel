@@ -8,7 +8,7 @@ const porsi=()=>lim(pangsa().me*kueA(G.loc),0,1.3);
 const nomorA=(s=pangsa())=>1+s.rv.filter(x=>x>s.me).length,totalA=()=>G.rival.length+1;
 // satu lapangan pesaing; r: sudah lama buka, jadi mutunya beragam
 function pesA(b,r){return{...b,q:b.q*(r?rnd(.7,1.4):1),price:Math.round(fairOf(G)*b.x/5)*5,fas:b.q>1.1?2:r&&Math.random()<.4?1:0,promo:0,hp:r?rnd(...AREA.lama):rnd(8,13)}}
-const namaA=(ada,f=()=>1)=>RIVAL.filter(x=>!ada.some(v=>v.n===x.n)&&x.n!==G.merek&&f(x));
+const namaA=(ada,f=()=>1)=>RIVAL.filter(x=>!x.j&&!ada.some(v=>v.n===x.n)&&x.n!==G.merek&&f(x));
 function isiRival(L,n){L=[...L];while(L.length<n){const b=namaA(L);if(!b.length)break;L.push(pesA(one(b),1))}return L}
 // pesaing setempat di cabang, kekuatannya disetel supaya cocok dengan porsi cabang itu selama ini (s)
 function rivalCab(k,s,lama,ada){const L=lama&&lama.length?[...lama]:[],P=namaA([...ada,...L]).sort(()=>Math.random()-.5);while(L.length<LOC[k].pes&&P.length)L.push(P.pop());
@@ -36,12 +36,12 @@ const kabarBaruRv=(k,v,x={})=>{G.rvN={m:G.month,k,n:v.n,v:petik(v,['n','d','q','
 // pesaingnya mungkin sudah tutup, jadi pakai salinan kecil yang ikut disimpan
 const cariRv=()=>{const x=G.rvN;return x&&x.m===G.month&&!G.pst&&RVN[x.k]?[RVN[x.k],G.rival.find(v=>v.n===x.n)||x.v,x]:null};
 function kabarRv(){const c=cariRv();if(!c)return null;const[z,v,x]=c;return{n:z.n(v,x),s:z.s(v,x),l:z.l}}
-function bukaRv(){const c=cariRv();if(!c)return;const[z,v,x]=c;ask(z.n(v,x),z.b(v,x),z.o(v,x).map(([t,f])=>[t,()=>{G.rvN=null;return f()}]))}
-function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;return z.o(v,x)[z.d][1]()}
-function rivalMove(){G.rvN=null;jagaA();const vt=G.rival.find(v=>v.tutup);if(!vt&&radar())return; // yang dibangkrutkan lewat tantangan tutup lebih dulu
- if(!vt&&G.rival.length<AREA.maks&&G.month>=G.rivNext){const p=namaA(G.rival,x=>G.rivN%2===0?x.q<1:x.q>=1),v={...pesA(one(p.length?p:namaA(G.rival))),promo:G.rivN===0?0:1};G.rival.push(v);G.rivN++;G.rivNext=G.month+Math.floor(rnd(...AREA.jeda));pasar();ukur('pesaing',{jumlah:G.rival.length});return kabarBaruRv('baru',v)}
+function bukaRv(){const c=cariRv();if(!c)return;const[z,v,x]=c;ask(z.n(v,x),z.b(v,x),z.o(v,x).map(([t,f])=>[t,()=>{G.rvN=null;return f()}]),z.ad&&z.ad(x)||undefined)}
+function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;return z.abai?z.abai(v,x):z.o(v,x).length?z.o(v,x)[z.d][1]():''}
+function rivalMove(){G.rvN=null;jagaA();const vt=G.rival.find(v=>v.tutup);if(!vt&&(radar()||lanjutT()))return; // yang dibangkrutkan lewat tantangan tutup lebih dulu
+ if(!vt&&G.rival.length<AREA.maks&&G.month>=G.rivNext){const p=namaA(G.rival,x=>G.rivN%2===0?x.q<1:x.q>=1),v={...(tipeBaru()||pesA(one(p.length?p:namaA(G.rival)))),promo:G.rivN===0?0:1};G.rival.push(v);G.rivN++;G.rivNext=G.month+Math.floor(rnd(...AREA.jeda));pasar();ukur('pesaing',{jumlah:G.rival.length});return kabarBaruRv('baru',v,v.j?{j:v.j,u:acakT(3)}:{})}
  const kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
- const v0=vt||G.rival.find(v=>v.hp<=0);if(v0){const c=Math.round(70+40*v0.q),mm=Math.round(18+16*v0.q);G.rival=G.rival.filter(x=>x!==v0);G.rivNext=Math.max(G.rivNext,G.month+2);pasar();return kabarBaruRv('gulung',v0,{c,mm,j:one(JADI),t:v0.tutup?1:0})}
+ const v0=vt||G.rival.find(v=>v.hp<=0);if(v0){const c=Math.round(70+40*v0.q),mm=Math.round(18+16*v0.q);G.rival=G.rival.filter(x=>x!==v0);G.rivNext=Math.max(G.rivNext,G.month+2);pasar();return kabarBaruRv('gulung',v0,{c,mm,j:one(JADI),t:v0.tutup?1:0,g:gulungT()})}
  const kecil=G.rival.filter(v=>!v.mega);if(!kecil.length||Math.random()>.65)return;const v=one(kecil),k=Math.random();if(lvl()>=2&&Math.random()<.35)return usil(v);
  if(k<.5){v.promo=2;pasar();return kabarBaruRv('harga',v)}
  if(k<.8){v.fas++;v.q+=.05;pasar();return kabarBaruRv('fas',v,{f:one(['kolam es','sauna','kafe tiga lantai','robot pelempar bola','mushola ber-AC paling dingin se-kota'])})}
