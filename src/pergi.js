@@ -10,7 +10,7 @@ const giliran=(L,x=0)=>L[(G.month+x)%L.length],ucapP=k=>giliran(PERGI[k].q);
 const hargaR=v=>Math.round(v.price*(v.promo>0?.75:1)),palingMurah=()=>[...G.rival].sort((a,b)=>hargaR(a)-hargaR(b))[0];
 const termurah=()=>G.rival.length?Math.min(...G.rival.map(v=>v.price*(v.promo>0?.75:1))):0;
 // soal harga: menyebut pesaing termurah di area beserta tarifnya bulan ini
-function pergiHarga(){const v=palingMurah(),c=v?hargaR(v):0,d=G.price-c,w=Math.round(fair()),mahal=G.price>w*1.1;
+function pergiHarga(){const v=palingMurah(),c=v?hargaR(v):0,d=v?G.price-c:0,w=Math.round(fair()),mahal=G.price>w*1.1;
  return{n:d>0?'Pindah ke yang lebih murah':'Tarifnya kemahalan',q:d>0?giliran([`${v.n} cuma Rp${c} ribu, Kak. Di sini Rp${G.price} ribu. Prinsip.`,`Di ${v.n} Rp${c} ribu${v.promo>0?', lagi promo pula':''}. Selisihnya bisa buat bakso.`,`Saya sayang tempat ini. Tapi ${v.n} lebih murah Rp${d} ribu.`]):`Rp${G.price} ribu sejam? Itu sudah sama raketnya?`,
   o:(mahal?`Tarif wajarmu sekarang sekitar Rp${w} ribu. `:'')+(d>0?'Penyewa memang begitu. Yang punya tujuan jarang pindah.':'Turunkan sedikit, atau beri alasan untuk bayar segitu.')}}
 // penyebab kesal per hal. q kosong: pakai keluhan di KOMEN, supaya sama dengan yang mereka ucapkan di lapangan

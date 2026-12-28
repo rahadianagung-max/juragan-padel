@@ -225,7 +225,7 @@ const DRAMA=[
   {l:'Pindahkan ke gudang',p:[-5,3,-8,0],h:'Mereka menemukan jalan kembali. Lewat AC.'}]}];
 for(const d of DRAMA){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
 const isiD=x=>typeof x==='function'?x():x;
-function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x!==e);const d=DRAMA.find(d=>d.k===e.k);if(!d.when||d.when())return d}
+function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x.k!==e.k);const d=DRAMA.find(d=>d.k===e.k);if(!d.when||d.when())return d}
  // aturan yang sudah berlaku mencegah dramanya muncul lagi
  const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const Y=L.filter(d=>d.v===4);if(Y.length&&Math.random()<.3)return one(Y);const Z=L.filter(d=>d.v===3);if(Z.length&&Math.random()<.4)return one(Z);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
 // dua drama per turnamen: satu di awal, satu di tengah acara. Daftarnya di drama4.js, dan yang baru muncul tidak langsung terulang
