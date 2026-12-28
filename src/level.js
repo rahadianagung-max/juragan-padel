@@ -42,6 +42,21 @@ function kartuAntar(){if(G.pst||G.month<2)return'';const n=lvl(),s=n>6?null:sisa
  if(j&&!lulusUji(n))return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} tertahan ujian loyalitas</h3><p>Loyalitas pemainmu ${Math.round(loyalG()*100)}%, butuh ${j.u}%. Menyewakan jam saja tidak dihitung, pemain harus punya alasan balik.</p><p class="lw">Cara menaikkannya: ${saranKunci(G.siap||[])}</p></div>`;
  if(rugi)return`<div class="kbr antar"><small>Kabar burung</small><h3>Level ${n+1} menunggu bulan yang untung</h3><p>Bertahan saja belum cukup. Tutup ${j.un} bulan beruntun dengan untung, atau kumpulkan total laba ${rp(j.l)}.</p><p class="lw">Lihat sebabnya di Hasil bulan: mana biaya yang belum balik, dan program apa yang kurang.</p></div>`;
  return`<div class="kbr antar"><small>Kabar burung</small><h3>${s>1?'Sekitar 2 bulan lagi':j&&(j.b>G.month||kurangUn(n))?'Kalau labanya terjaga, akhir bulan ini':'Akhir bulan ini'}: level ${n+1}</h3><p><b>Akan terbuka:</b> ${x.b.join(', ')}.</p><p class="lw">Tantangannya: ${x.t.join(' ')}</p><p><b>Siap-siap:</b> ${x.s}</p></div>`}
+// kartu di Rekomendasi: dua syarat dan satu langkah menuju level berikutnya. Syaratnya tetap dari JALUR, di sini hanya diringkas
+const HADLV=['','bisa bikin turnamen','bisa buka youth academy','bisa buka cabang di kota lain','atlet tanding ke luar negeri'];
+// syarat Untung: total laba, atau jalur bertahan kalau itu yang lebih dekat
+function syaratUntung(j){const m=G.month-1,k=kurangUn(lvl()),s=j.b-m,tb=Math.max(s,k),tl=G.netL>0?Math.ceil(Math.max(.01,j.l-G.life)/G.netL):99;
+ if(G.life>=j.l||lulusBth(lvl()))return{ok:1,s:'Beres',v:1,sisa:0};
+ if(tb<=2||G.netL>0&&tb<tl)return k>=s?{s:`${j.un-k} dari ${j.un} bulan untung beruntun`,v:(j.un-k)/j.un,sisa:G.netL>0?tb:99}:{s:`Bertahan ${m} dari ${j.b} bulan`,v:m/j.b,sisa:G.netL>0?tb:99};
+ return{s:`${rp(Math.round(G.life))} dari ${rp(j.l)}`,v:lim(G.life/j.l,0,1),sisa:tl}}
+// langkahnya diambil dari saran bulan ini: kunci loyalitas dulu kalau pemain belum betah, selain itu yang paling perlu
+function langkahLevel(betah,r){const k=x=>x.l[0]==='p'&&KUNCI[x.l.slice(2)];return(betah?r[0]:r.find(k))||null}
+function kartuMenuju(r){const n=lvl(),j=JALUR[n];if(G.pst||!j)return['',null];
+ const U=syaratUntung(j),l=Math.round(loyalG()*100),B={ok:lulusUji(n),v:lim(l/j.u,0,1)},x=langkahLevel(B.ok,r),
+  h=U.ok?(B.v>=.85?'Tinggal sedikit lagi':'Tinggal bikin pemain betah'):B.ok?(U.sisa<=2?'Tinggal sedikit lagi':'Tinggal bikin untung'):U.sisa<=2&&B.v>=.85?'Tinggal sedikit lagi':G.netL<=0&&B.v<.5?'Dua syarat belum jalan':'Dua syarat lagi',
+  bar=(a,s,o)=>`<div class="r"><span>${a}</span><em>${s}</em><div class="bar"><i class="${o.v<.4?'m':''}" style="width:${o.v*100}%"></i></div></div>`,
+  a=x?(B.ok?x.t:KUNCI[x.l.slice(2)].m):'',L=x?[namaSol(x.l),a||efekSol(x.l)]:B.ok?['Jaga bulan ini tetap untung','Cek perkiraannya di bawah layar sebelum buka bulan.']:['Pertahankan program yang jalan','Pemain makin betah sedikit demi sedikit, asal programnya tidak putus.'];
+ return[`<div class="ml"><div class="h"><img alt="" data-ml="${n}"><div><small>Menuju Level ${n+1}</small><h3>${h}</h3><small>Hadiahnya: ${HADLV[n]}</small></div></div>${bar('Untung',U.s,U)}${bar('Pemain betah',B.ok?'Beres':`${l}% dari ${j.u}%`,B)}<div class="n"><small>Langkah berikutnya</small><b>${L[0]}</b><p>${L[1]}</p>${a?`<p class="e">${!B.ok&&x.t&&x.t!==a?`Bulan lalu: ${x.t}`:efekSol(x.l)}</p>`:''}</div></div>`,x]}
 // ---------- layar naik level; dari = level sebelumnya, karena bisa loncat lebih dari satu
 function rayaLevel(dari){const n=lvl(),L=ISI.slice(dari,n),B=L.flatMap(x=>x.b),T=L.flatMap(x=>x.t),m=$('mbox');
  m.innerHTML=`<div class="nl"><img data-lc="${n-1}" alt=""><small>Naik ke level ${n}</small><h2>${PANGKAT[n-1].n}</h2></div><div class="nlb"><h3>Terbuka sekarang</h3><ul>${B.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="nlb tt"><h3>Tantangan baru</h3><ul>${T.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L[L.length-1].s}</p></div><button class="btn alt" data-pamer>Pamerkan badge</button><button class="btn" id="bt">Siap</button>`;

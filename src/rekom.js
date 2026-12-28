@@ -25,9 +25,9 @@ const efekSol=l=>{const[a,x]=l.split(':');return a==='p'?`${x==='komunitas'&&kur
 const sukaS=k=>{const p=puasG(),i=[...GK.keys()].filter(i=>RASA[k][i]>=4).sort((a,b)=>p[GK[a]]-p[GK[b]])[0];return i==null?'':`Disukai kelompok ${GRUP[GK[i]].n}, yang sekarang puas ${Math.round(p[GK[i]])}%. `};
 const efekF=u=>`${sukaS(u.k)}Modal ${rp(u.c)}${u.g?`, biaya ${rp(u.g)} per bulan`:''}.`;
 const namaSol=l=>l[0]==='t'?`Cek tab ${kapital(l.slice(2))}`:teksSol(l).replace(/( dari)? bulan \d+$/,'');
-function gambarRek(){const e=$('report'),R0=LAP.r,masuk=WAJIB&&AKUN.st!=='masuk';
- e.innerHTML=`${alur('rek')}<div class="top"><div><small>Dari hasil bulan ${G.month-1}</small><h2>Rekomendasi bulan ${G.month}</h2></div></div><div class="body">${LAP.ks||''}
- ${R0.length?`<h3 class="jl">Yang sebaiknya dilakukan</h3>${R0.map((x,i)=>`<div class="rk1${i?'':' utm'}">${i?'':'<small>Paling perlu</small>'}<b>${namaSol(x.l)}</b><em>${efekSol(x.l)}</em>${x.t?`<p>${x.t}</p>`:''}</div>`).join('')}`:'<div class="goal"><h3>Tidak ada yang mendesak</h3><p>Lanjutkan rencanamu, dan jaga pemain tetap betah.</p></div>'}
+function gambarRek(){const e=$('report'),[ml,lk]=kartuMenuju(LAP.r),R0=LAP.r.filter(x=>x!==lk),masuk=WAJIB&&AKUN.st!=='masuk';
+ e.innerHTML=`${alur('rek')}<div class="top"><div><small>Dari hasil bulan ${G.month-1}</small><h2>Rekomendasi bulan ${G.month}</h2></div></div><div class="body">${LAP.ks||''}${ml}
+ ${R0.length?`<h3 class="jl">${lk?'Saran lain':'Yang sebaiknya dilakukan'}</h3>${R0.map((x,i)=>`<div class="rk1${i||lk===LAP.r[0]?'':' utm'}">${i||lk===LAP.r[0]?'':'<small>Paling perlu</small>'}<b>${namaSol(x.l)}</b><em>${efekSol(x.l)}</em>${x.t?`<p>${x.t}</p>`:''}</div>`).join('')}`:lk?'':'<div class="goal"><h3>Tidak ada yang mendesak</h3><p>Lanjutkan rencanamu, dan jaga pemain tetap betah.</p></div>'}
  ${kotakSaran({st:LAP.w,t:LAP.c},3,LAP.c.length?'Catatan lain':'Kondisi kas')}</div>
  <div class="foot"><button class="btn" id="toShop">${masuk?'Simpan dan lanjut':'Atur strategi'}</button></div>`;
- show('report');e.dataset.di='rek';e.querySelector('.body').scrollTop=0;pasangAlur(e);$('toShop').onclick=()=>aturBulan()}
+ show('report');e.dataset.di='rek';e.querySelectorAll('[data-ml]').forEach(i=>i.src=lencana(+i.dataset.ml,150));e.querySelector('.body').scrollTop=0;pasangAlur(e);$('toShop').onclick=()=>aturBulan()}
