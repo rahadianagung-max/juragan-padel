@@ -229,7 +229,7 @@ function lapisJeda(){$('lapis').hidden=!beku;$('app').classList.toggle('jeda',be
 $('lapis').onclick=()=>jeda(false);
 $('pause').onclick=()=>jeda(!beku);document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda(true)});
 // kembali ke halaman depan. Bulan yang sedang jalan disimpan dulu, lalu dilanjutkan dari titik yang sama (jalan.js)
-function keHome(){simpanJalan(1);const d=store.get();if(d)muatG(d);R=null;D=null;LIHAT=null;viewT=null;floats=[];paused=beku=false;lapisJeda();hint('');mode='title';show('title');$('app').className='home';$('queue').innerHTML='';$('say').textContent='';trayKey='';hud();pasar();$('when').textContent=diMana();segarJudul()}
+function keHome(){simpanJalan(1);const d=store.get();if(d)muatG(d);R=null;D=null;LIHAT=null;viewT=null;floats=[];paused=beku=false;lapisJeda();hint('');mode='title';show('title');$('app').className='home';$('queue').innerHTML='';$('say').textContent='';trayKey='';hud();pasar();$('when').textContent=diMana();segarJudul();cekVersi()}
 $('home').onclick=()=>{if(mode!=='play'||!$('modal').hidden)return;ask('Kembali ke halaman depan?',`Bulan ${G.month} dijeda di sini. Nanti dilanjutkan dari titik yang sama, bukan dari awal bulan.`,[['Lanjut main',()=>{$('modal').hidden=true;paused=false;last=0}],['Ya, ke halaman depan',keHome]])};
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))keHome()});
 $('cont').onclick=()=>JALAN?lanjutJalan():G.habis?bukaHabis():G.month===1&&!G.buka?rencana():shop();
