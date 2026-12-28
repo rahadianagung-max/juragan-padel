@@ -2382,17 +2382,17 @@ STAF.push(
 T_AWAL.push('eobingung','bounty');
 {const awal=DRAMA.length,les=()=>!!jalan('academy'),murid=n=>{if(les())G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
  // ----- coach dan murid
- {k:'coachmurid',v:3,when:les,n:'coach dan muridnya',fx:'hati',t:'Les privat enam kali seminggu',w:['Coach','Mbak Privat'],s:['Besok latihan lagi?','Libur juga bisa, Coach'],b:'Sudah tiga bulan, servisnya belum pernah masuk. Kemarin suaminya bertanya ke kasir, "Les padel kok pulangnya bawa bunga?"',km:['Coach sekarang mengajar semua murid. Termasuk saya, akhirnya.','Saya les seminggu sekali, servis masuk. Mungkin karena tidak dikasih bunga.'],o:[
+ {k:'coachmurid',v:3,when:les,n:'coach dan muridnya',fx:'hati',t:'Les privat enam kali seminggu',w:['Coach','Mbak Privat'],s:['Besok latihan lagi?','Libur juga bisa, Coach'],b:'Sudah tiga bulan, servisnya belum pernah masuk, dan pulangnya tidak pernah keringatan. Suaminya curiga, lalu bertanya ke kasir, "Jangan-jangan lapangannya ber-AC?"',km:['Coach sekarang mengajar semua murid. Termasuk saya, akhirnya.','Saya les seminggu sekali, pulang basah kuyup. Ternyata lapangannya tidak ber-AC.'],o:[
   {l:'Ajak suaminya ikut les',c:-1,p:[3,2,7,2],e:'suamiles',h:'Suaminya datang hari Sabtu. Coach mendadak mengajar dari seberang net, lalu dari seberang parkiran.'},
   {l:'Les privat pindah ke court depan kasir',p:[4,2,-4,5],h:'Empat sisi kaca, persis di depan Mbak Kasir. Les berkurang jadi seminggu sekali, dan servisnya langsung masuk.'},
-  {l:'Ganti coach-nya',c:-5,f:()=>murid(-2),p:[2,4,-2,4],h:'Coach penggantinya galak dan sudah punya cucu. Peminat les privat turun drastis, terutama yang bawa bunga.'},
+  {l:'Ganti coach-nya',c:-5,f:()=>murid(-2),p:[2,4,-2,4],h:'Coach penggantinya galak dan sudah punya cucu. Sekarang semua murid pulang keringatan.'},
   {l:'Pura-pura tidak lihat',c:3,f:()=>nama(-4),p:[-6,-2,6,-7],h:'Satu court tahu, satu grup tahu, satu kelurahan tahu. Yang belum tahu cuma suaminya, dan dia baru beli raket.'}]},
  {k:'suamiles',x:1,n:'suami yang ikut les',t:'Suaminya kini partner tetap coach',w:['Coach','Pak Suami','Mbak Privat'],s:['Bandejanya cakep, Bro!','Aku di sini, lho'],b:'Niatnya mengawasi. Sekarang dia dan coach main berdua tiap malam, punya salam khusus dan kaus kembar. Istrinya ke kasir, minta jadwal suaminya dicetak.',km:['Mereka bertiga sekarang akur. Skornya yang tidak.','Suami saya pulang jam 11, ngakunya latihan. Ternyata benar.'],o:[
   {l:'Daftarkan suaminya dan coach ke liga',c:-2,p:[1,7,4,-2],h:'Menang tiga kali berturut-turut. Istrinya jadi suporter, dan bingung harus meneriakkan nama siapa.'},
   {l:'Jadwalkan suami istri main berdua',c:-1,p:[5,-3,6,3],h:'Set pertama kaku. Di set kedua mereka kompak lagi, sama-sama menyalahkan coach.'},
   {l:'Tagih les untuk bertiga',c:6,p:[-3,1,-5,-2],h:'Mereka bayar tanpa protes. Salam khususnya sekarang untuk tiga orang.'}]},
  // ----- pencari sultan
- {k:'anicari',v:3,n:'pencari sultan',t:'Member baru, belum pernah pegang raket',w:['Mbak Glamor','Om Sultan'],s:['Om sendirian aja?','Saya nunggu istri'],b:'Yang dia hafal pelat mobil, merek jam, dan siapa yang bayar court. Target hari ini: om di court 1, yang mendadak menahan perut.',km:['Sekarang yang dipamerkan backhand, bukan kunci mobil.','Suami saya pamit padel pakai parfum. Saya ikut.'],o:[
+ {k:'anicari',v:3,n:'pencari sultan',t:'Member baru, belum pernah pegang raket',w:['Mbak Glamor','Om Sultan'],s:['Om sendirian aja?','Saya nunggu istri'],b:'Matanya tidak pernah ke bola, tapi ke bapak-bapak di lapangan sebelah. Mereka mendadak main sambil menahan perut.',km:['Sekarang yang dipamerkan backhand, bukan kunci mobil.','Suami saya pamit padel pakai parfum. Saya ikut.'],o:[
   {l:'Ajak dia main beneran',c:-1,p:[5,5,-2,3],h:'Ternyata jago. Omnya kalah 0-6, dan sekarang omnya yang minta ditraktir.'},
   {l:'Tutup parkiran VIP pakai tirai',c:-3,p:[1,2,-4,6],h:'Mobil mewah tidak kelihatan lagi. Seminggu kemudian dia sudah hafal harga sepatu.'},
   {l:'Bikin sesi kenalan resmi',c:4,p:[-2,-4,8,-4],h:'Di kolom status, 19 orang menulis "rumit". Formulirnya difoto. Malam itu banyak yang tidur di sofa.'},
@@ -2402,12 +2402,12 @@ T_AWAL.push('eobingung','bounty');
   {l:'Kasih mereka voucher main berdua',c:-1,p:[3,-2,7,-1],h:'Dua orang yang sama-sama pura-pura kaya akhirnya cocok. Mereka patungan satu es teh.'},
   {l:'Tagih sultannya sampai lunas',c:3,p:[1,4,-3,3],h:'Dicicil enam kali. Kacamata hitamnya sekarang dipakai untuk masuk lewat pintu belakang.'}]},
  // ----- cedera
- {k:'tenniselbow',v:3,n:'siku yang mogok',t:'Main enam kali seminggu, sikunya mogok',w:['Bapak Kompetitif','Mbak Kasir'],s:['Ini cuma pegal','Gelasnya jatuh lagi, Pak'],b:'Dokter bilang tennis elbow. Dia tersinggung, karena dia main padel. Angkat gelas sudah tidak kuat, tapi besok dia tetap booking dua jam.',km:['Siku saya sembuh. Skornya yang masih sakit.','Dipijat, diperban, disuruh libur. Yang terakhir paling sakit.'],o:[
+ {k:'tenniselbow',v:3,n:'siku yang mogok',t:'Main 3 kali, ke fisionya 6 kali',w:['Bapak Kompetitif','Mbak Kasir'],s:['Ini cuma pegal','Gelasnya jatuh lagi, Pak'],b:'Semua bola dia pukul asal kencang, sampai kena tennis elbow. Dia tersinggung dengan namanya, karena merasa main padel. Angkat gelas sudah tidak kuat.',km:['Siku saya sembuh. Skornya yang masih sakit.','Dipijat, diperban, disuruh libur. Yang terakhir paling sakit.'],o:[
   {l:()=>G.up.fisio?'Antar ke fisioterapi kita':'Panggilkan fisioterapis',c:-2,p:()=>G.up.fisio?[4,6,2,5]:[3,3,1,3],h:()=>G.up.fisio?'Fisionya bilang istirahat dua minggu. Dia menawar jadi dua hari, lalu dua jam.':'Fisionya datang besok lusa. Untung kasir punya es batu. Kalau ada fisioterapi sendiri, dia tidak perlu menunggu.'},
-  {l:'Perbaiki pukulannya bareng coach',c:-3,p:[6,4,-1,3],h:'Ternyata selama ini dia memegang raket seperti memegang palu. Sikunya minta maaf duluan.'},
+  {l:'Suruh coaching dulu',c:-3,p:[6,4,-1,3],h:'Ternyata selama ini dia memegang raket seperti memegang palu. Kata coach, "Makanya, coaching dulu, Pak."'},
   {l:'Larang main seminggu',p:[2,-7,1,5],h:'Hari kedua dia ketahuan main pakai tangan kiri. Yang bikin kesal, dia menang.'},
   {l:'Jual pelindung siku warna-warni',c:5,p:[-2,-3,5,-4],h:'Laku 40 biji. Yang sikunya sehat ikut pakai, biar kelihatan atlet.'}]},
- {k:'keseleo',v:3,n:'keseleo di menit keempat',t:'Olahraga terakhirnya tahun 2009',w:['Founder Startup','Anak Kos'],s:['Dulu saya atlet!','Atlet catur, katanya'],b:'Raketnya baru, pemanasannya turun dari mobil. Di menit keempat dia mengejar bola, pergelangan kakinya memilih arah lain.',km:['Pemanasannya lebih lama dari mainnya. Kaki saya setuju.','Saya jatuh, videonya naik. Kaki bengkak, pengikut juga.'],o:[
+ {k:'keseleo',v:3,n:'keseleo di menit keempat',t:'Katanya olahragawan sejati',w:['Founder Startup','Anak Kos'],s:['Saya hafal semua liga!','Hafal di depan TV'],b:'Menit keempat, pergelangan kakinya memilih arah lain. Setelah ditanya, ternyata dia penonton liga Eropa sejati, di depan TV, sambil ngemil.',km:['Pemanasannya lebih lama dari mainnya. Kaki saya setuju.','Saya jatuh, videonya naik. Kaki bengkak, pengikut juga.'],o:[
   {l:'Es batu dan antar pulang',c:-1,p:[6,-2,3,4],h:'Dia pulang pincang sambil booking untuk bulan depan. Semangatnya tidak ikut keseleo.'},
   {l:'Wajib pemanasan 10 menit',p:[5,-5,-2,5],h:'Satu gedung peregangan dipimpin Mas Udin. Bapak Kompetitif mencatatnya sebagai jam yang hilang.'},
   {l:'Buka kelas "Baru Gerak Lagi"',c:-4,f:()=>{G.member+=4;murid(3)},p:[8,-3,4,2],h:'Penuh dalam sehari. Minggu pertama belajar jalan. Minggu kedua belajar jalan ke arah bola. +4 member.'},
@@ -2418,10 +2418,10 @@ T_AWAL.push('eobingung','bounty');
   {l:'Suruh ibunya coba ikut kelas',c:-1,f:()=>murid(1),p:[4,1,6,-2],e:'ibujuara',h:'Baru 10 menit ibunya minta istirahat. Dari pinggir court terdengar suara anaknya, "Fokus, Ma! FOKUS!"'},
   {l:'Tambah les jadi tujuh kali',c:6,p:[-8,2,-6,-2],h:'Ibunya puas. Anaknya hafal semua jadwal, kecuali jadwal tidur.'},
   {l:'Bikin jam bebas, boleh kaki',c:-1,p:[6,-8,6,1],h:'Anak-anak main sepak bola pakai bola padel. Gawangnya tas raket Ibu Ambi.'}]},
- {k:'ibujuara',x:1,n:'ibu yang jadi juara',t:'Ibunya juara, anaknya jadi pelatih',w:['Ibu Ambi','Calon Kiper'],s:['Mama menang, Nak!','Backhand-nya kurang, Ma'],b:'Sejak ikut kelas, ibunya latihan paling rajin dan minggu ini juara kelas pemula. Anaknya datang sepulang latihan bola, membawa air minum dan daftar kritik.',km:['Ibu-ibu di sini mainnya serius. Anaknya yang menyuruh.','Saya kalah dari ibu-ibu yang dilatih anak SD.'],o:[
+ {k:'ibujuara',x:1,n:'ibu yang jadi juara',t:'Ibunya juara, anaknya masuk SSB',w:['Ibu Ambi','Calon Kiper'],s:['Mama menang, Nak!','Aku kiper utama, Ma!'],b:'Sejak ikut kelas, ibunya latihan paling rajin dan minggu ini juara kelas pemula. Anaknya diterima di sekolah sepak bola. Sekarang yang jadi masalah: siapa mengantar siapa.',km:['Ibunya di court, anaknya di gawang. Bapaknya jadi sopir.','Saya kalah dari ibu-ibu yang buru-buru mau jemput anak di SSB.'],o:[
   {l:'Buka kelas khusus orang tua',c:-2,f:()=>murid(4),p:[8,-2,5,2],h:'Yang daftar 14 orang tua. Anak-anaknya duduk di pinggir, membawa bekal dan ekspektasi.'},
   {l:'Pajang foto mereka berdua',c:-1,f:()=>nama(4),p:[4,-1,6,2],h:'Satu pegang raket, satu pegang bola. Tulisannya: "Dua-duanya pilihan sendiri."'},
-  {l:'Tantang ibu-ibu klub sebelah',f:()=>nama(3),p:[-2,8,3,-3],h:'Menang 6-3. Anaknya minta bonus kemenangan: sepatu bola baru.'}]},
+  {l:'Tantang ibu-ibu klub sebelah',f:()=>nama(3),p:[-2,8,3,-3],h:'Menang 6-3. Anaknya minta bonus kemenangan: sarung tangan kiper baru.'}]},
  // ----- ulang tahun
  {k:'kejutan',v:3,n:'kejutan ulang tahun',fx:'pesta',t:'SURPRISE! Salah orang',w:['Panitia Kue','Bapak Kompetitif'],s:['SELAMAT ULTAAAH!','Kok kalian tahu?'],b:'Lampu dimatikan, 30 orang jongkok di court 2 sambil pegang kue. Pintu terbuka, semua berteriak. Yang masuk bapak-bapak booking jam 8. Sekarang dia menangis terharu.',km:['Bukan ulang tahun saya, tapi dapat kue. Bintang lima.','Balon masuk court saya. Dihitung in.'],o:[
   {l:'Rayakan dua-duanya',c:-2,p:[4,-4,9,3],h:'Kuenya dibagi dua. Yang ulang tahun asli datang belakangan, dan disuruh antre.'},
@@ -2429,7 +2429,7 @@ T_AWAL.push('eobingung','bounty');
   {l:'Jam 8 ya jam 8, lampu nyala',p:[-1,6,-7,6],h:'Tiup lilin, potong kue, dan pidato selesai dalam 40 detik. Rekor gedung.'},
   {l:'Kue boleh, asal tidak dilempar',p:[3,1,-2,2],h:'Semua tertib. Krimnya dioleskan ke muka pakai sendok, pelan-pelan, sambil antre.'}]},
  // ----- turnamen
- {k:'eobingung',tr:1,n:'EO yang belum paham padel',t:'Panitianya baru cari arti "deuce"',w:['Mas EO','Mantan Tenis'],s:['Yang kalah dapat encore?','Yang kalah pulang, Mas'],b:'Biasanya dia mengurus konser. Sekarang 64 pasang dijadwalkan di dua court, selesai jam 5 sore. Bagannya bulat, "biar semua merasa setara".',km:['EO-nya belajar cepat. Bagannya sudah tidak bulat.','Semifinal saya jam 2 pagi. Lawannya mimpi.'],o:[
+ {k:'eobingung',tr:1,n:'EO yang belum paham padel',t:'Panitianya baru cari arti "deuce"',w:['Mas EO','Mantan Tenis'],s:['Yang kalah dapat encore?','Yang kalah pulang, Mas'],b:'Biasanya dia mengurus konser. Sekarang 64 pasang dijadwalkan di dua court, selesai jam 5 sore. Menurut dia, round robin itu Robin yang muter-muter.',km:['EO-nya belajar cepat. Robin-nya sudah berhenti muter.','Semifinal saya jam 2 pagi. Lawannya mimpi.'],o:[
   {l:'Pindahkan bagannya ke turnamenpadel.com',c:-2,p:[2,6,-1,4],h:'Bagannya rapi, urutan mainnya jelas. Baru kelihatan 64 pasang tidak akan muat, jadi acaranya dibagi dua hari.'},
   {l:'Kamu urus pertandingan, dia urus panggung',c:-4,p:[4,4,5,2],h:'Pertandingannya lancar. Panggungnya punya asap dan lampu sorot, jadi ada dua servis yang hilang.'},
   {l:'Tiap match cukup satu game',p:[-2,-9,4,3],h:'Selesai jam 5 tepat. Finalnya empat menit, sudah termasuk salaman.'},
@@ -4389,7 +4389,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi dibuka, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='42169a2f2444',VB={t:Date.now(),ada:false};
+const VERSI='84e775daa203',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
