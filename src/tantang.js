@@ -113,7 +113,7 @@ function teksLg(){const l=LG.l;if(!l)return'';const m=l.menang;return`${amanT(me
 // ---- menggambar dan memasang tombol
 function gambarLg(atas){const y=!atas&&$('lgM')?$('akun').firstChild.scrollTop:0,buka=[...$('akun').querySelectorAll('details')].map(x=>x.open&&x.querySelector('summary').textContent).filter(Boolean),A=$('akun');
  kotakA(`${LG.v==='atur'?aturT():LG.v==='hasil'?hasilT():LG.v==='andalan'?andalanT():utamaT()}<p class="ak-m" id="lgM" role="alert" hidden></p>${LG.v==='atur'||LG.v==='andalan'||LG.lap?'':'<button class="ak-x" id="akX">Tutup</button>'}`);
- A.querySelectorAll('details').forEach(x=>{if(buka.includes(x.querySelector('summary').textContent))x.open=true});A.firstChild.scrollTop=y;const on=(s,f)=>A.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b)),cari=i=>lagaT().find(l=>l.id===+i);
+ pasangMuka(A);A.querySelectorAll('details').forEach(x=>{if(buka.includes(x.querySelector('summary').textContent))x.open=true});A.firstChild.scrollTop=y;const on=(s,f)=>A.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b)),cari=i=>lagaT().find(l=>l.id===+i);
  if($('akX'))$('akX').onclick=tutupLg;if($('paS'))$('paS').onclick=tutupPA;if($('lgK'))$('lgK').onclick=()=>{snd('pok');LG.lap?tutupLg():keUtama()};if($('lgU'))$('lgU').onclick=()=>LG.gagal==='keluar'?kotakMasuk():bukaLg();
  on('[data-tr]',b=>keAtur({v:G.rival[+b.dataset.tr]}));on('[data-to]',b=>keAtur({c:LG.d.calon.find(c=>c.kode===b.dataset.to)}));on('[data-tj]',b=>keAtur({l:cari(b.dataset.tj)}));on('[data-tu]',b=>keHasil(cari(b.dataset.tu)));
  on('[data-tz]',()=>{snd('pok');delete bukuLg().j;save();gambarLg()});on('[data-tx]',b=>aksiLg({p_aksi:'tolak',p_id:+b.dataset.tx},b));on('[data-tb]',b=>aksiLg({p_aksi:'batal',p_id:+b.dataset.tb},b));

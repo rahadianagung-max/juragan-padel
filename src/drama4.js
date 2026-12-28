@@ -94,7 +94,8 @@ const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman
  {k:'molor',tr:1,n:'jadwal turnamen molor',t:'Final jam 8, sekarang jam 11.40',w:['Bapak Kompetitif','Pasutri'],s:['Kapan mainnya?','Anak sudah tidur'],b:'Panitia bilang "sebentar lagi" sejak jam 7. Finalisnya sudah pemanasan empat kali, sekali di antaranya sambil tertidur.',km:['Jadwalnya dibenahi. Final selesai sebelum mata saya.','Juara jam 1 pagi. Yang menonton cuma tukang bakso.'],o:[
   {l:'Tambah panitia, court dipakai semua',c:-6,p:[4,6,3,6],h:'Tiga match jalan bersamaan. Final mulai 20 menit kemudian, dan penontonnya masih bangun.'},
   {l:'Pindahkan final ke besok pagi',p:[2,-4,-2,-3],h:'Satu finalis datang jam 6. Yang satu lagi datang jam 6 juga, tapi sore.'},
-  {l:'Perpendek final, satu set saja',p:[1,-5,3,2],h:'Setnya berakhir 7-6 lewat tie-break 40 menit. Semua orang menatapmu.'}]},
+  {l:'Perpendek final, satu set saja',p:[1,-5,3,2],h:'Setnya berakhir 7-6 lewat tie-break 40 menit. Semua orang menatapmu.'},
+  {l:'Jadwalkan ulang di turnamenpadel.com',c:-3,p:[3,7,-2,5],h:'Urutan main dan skornya muncul di TV. Peserta berhenti bertanya, dan panitia bingung mau panik soal apa.'}]},
  {k:'pialaburung',tr:1,n:'piala salah cetak',t:'Pialanya "Juara Lomba Burung Kicau"',w:['Geng Arisan','Mas Udin'],s:['Kok ada burungnya?','Sudah bagus, Bu'],b:'Tukang pialanya tertukar kiriman. Penyerahan hadiah 30 menit lagi, dan di kampung sebelah ada murai batu yang menerima piala berbentuk raket.',km:['Pialanya datang tepat waktu, tulisannya juga benar.','Di rumah saya sekarang ada piala burung. Tetangga menitipkan perkutut.'],o:[
   {l:'Tukar ke lomba burung, naik ojek',c:-2,p:[2,4,3,3],h:'Sampai di menit terakhir. Murai batunya sempat tidak mau melepas.'},
   {l:'Serahkan saja apa adanya',p:[-1,-5,8,-2],h:'Juaranya berpidato, lalu diminta berkicau. Dia berkicau. Suaranya lumayan.'},

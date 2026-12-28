@@ -11,7 +11,7 @@ const keLangkah=k=>k==='lap'?gambarLap():k==='rek'?gambarRek():aturBulan(TAB);
 const pasangAlur=e=>e.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;snd('pok');ukur('langkah_bulan',{ke:b.dataset.lk,bulan:G.month});keLangkah(b.dataset.lk)});
 
 // ---------- 1. Laporan
-function gambarLap(){const e=$('report');e.innerHTML=alur('lap')+LAP.h;show('report');e.dataset.di='lap';pasangAlur(e);pasangPamer(e);$('toRek').onclick=()=>{ukur('langkah_bulan',{ke:'rek',bulan:G.month});gambarRek()}}
+function gambarLap(){const e=$('report');e.innerHTML=alur('lap')+LAP.h;show('report');e.dataset.di='lap';pasangAlur(e);pasangPamer(e);pasangMuka(e);$('toRek').onclick=()=>{ukur('langkah_bulan',{ke:'rek',bulan:G.month});gambarRek()}}
 
 // ---------- 2. Rekomendasi: cerita pemain, paling banyak tiga saran, lalu catatan. Hanya untuk dibaca, menerapkannya di Atur strategi
 // S dari sebabBulan, urut dari yang paling mendesak. Topik yang sama tidak diulang di catatan

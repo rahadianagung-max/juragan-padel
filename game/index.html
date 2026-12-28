@@ -284,6 +284,11 @@ body.pita{--pita:26px}body.pita.ktk{--pita:42px}body.pita #awan{border-bottom:2p
 .ml{background:var(--nv);color:#fff;border-radius:16px;padding:13px 14px 14px;margin:0 0 16px}.ml .h{display:flex;gap:12px;align-items:center}.ml .h img{width:54px;height:54px;flex:none}.ml small{display:block;font-size:14px;line-height:1.3;color:#c8d2ea;font-weight:600}.ml h3{margin:0;font-size:20px;line-height:1.2}
 .ml .r{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:11px;font-size:15px;font-weight:700}.ml .r em{font-style:normal;text-align:right}.ml .bar{grid-column:1/-1;height:12px;border-radius:9px;background:#ffffff2e;overflow:hidden}.ml .bar i{display:block;height:100%;background:var(--yel)}.ml .bar i.m{background:#ff7b7b}
 .ml .n{background:#fff8ea;color:var(--ink);border-radius:12px;padding:10px 12px;margin-top:13px}.ml .n small{color:#17663a;font-weight:700}.ml .n b{display:block;font-size:17px;line-height:1.25;margin:1px 0 3px}.ml .n p{margin:0;font-size:14px;line-height:1.35}.ml .n .e{margin-top:5px;font-weight:600;color:var(--mut)}
+.tl{font-family:inherit;display:block;width:100%;text-align:left;font-weight:400;font-size:15px;line-height:1.35;background:var(--tk);color:#fff;border-radius:17px;padding:13px 14px 14px;margin:4px 0 16px;box-shadow:0 0 0 2px var(--orange),0 6px 14px #0b143033}.tl-n{display:block;font-size:14px;font-weight:700;color:#ff8a4d;line-height:1.3}.tl-n.tr2{color:#b83f00;margin:0 0 2px}.tl h3,.tl-h{display:block;margin:0;font-size:20px;font-weight:700;line-height:1.25;color:#fff}.tl p{margin:6px 0 0;font-size:15px;line-height:1.4;color:#dbe2f2}
+.tl-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px}.tl-3>span{text-align:center;min-width:0}.tl-3 img{display:block;margin:0 auto 5px;width:58px;height:58px;border-radius:50%;border:2.5px solid var(--yel)}.tl-3 small{display:block;font-size:13px;font-weight:700;color:var(--volt)}.tl-3 strong{display:block;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.tl-3 i{display:block;font-style:normal;font-size:13px;line-height:1.3;color:#c8d2ea}.tl-k{display:block;margin-top:11px;font-size:14px;color:#dbe2f2}
+.tl .tl-b{display:block;width:100%;margin-top:10px;padding:12px 10px;min-height:46px;border-radius:12px;background:var(--yel);color:#14213d;font-style:normal;font-weight:700;font-size:16px;line-height:1.3;text-align:center}
+#mbox .pn2{grid-template-columns:1fr}.pn2 button{display:flex!important;align-items:center;gap:11px;text-align:left!important;padding:8px 12px!important}.pn2 button span{flex:1;min-width:0}.pn2 img{flex:none;width:44px;height:44px;border-radius:50%}.no1{flex:none;font-style:normal;font-weight:700;font-size:13px;line-height:1.4;background:var(--yel);color:#14213d;border-radius:9px;padding:2px 9px}#akun .pn2{grid-template-columns:1fr}#mbox #paT,#akun #paT{margin:12px 0 20px}#paT:disabled{background:var(--soft);color:#5b5f6b;box-shadow:none}
+@media(max-width:350px){.tl{padding-inline:11px}.tl-3{gap:3px}.tl-3 strong{font-size:14px;letter-spacing:-.35px}.tl-3 i{font-size:12.5px;letter-spacing:-.2px}#paT{font-size:16px;padding-inline:8px}}
 </style></head><body>
 <div id="app" class="home">
  <canvas id="cv"></canvas>
@@ -1030,7 +1035,7 @@ for(const d of DRAMA){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
 const isiD=x=>typeof x==='function'?x():x;
 function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x!==e);const d=DRAMA.find(d=>d.k===e.k);if(!d.when||d.when())return d}
  // aturan yang sudah berlaku mencegah dramanya muncul lagi
- const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const Z=L.filter(d=>d.v===3);if(Z.length&&Math.random()<.4)return one(Z);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
+ const ok=d=>!d.x&&!d.tr&&(!d.when||d.when())&&!d.o.some(o=>o.a&&G.atur[o.a]);let L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k));if(!L.length){G.dseen=G.dseen.slice(-4);L=DRAMA.filter(d=>ok(d)&&!G.dseen.includes(d.k))}const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const Y=L.filter(d=>d.v===4);if(Y.length&&Math.random()<.3)return one(Y);const Z=L.filter(d=>d.v===3);if(Z.length&&Math.random()<.4)return one(Z);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
 // dua drama per turnamen: satu di awal, satu di tengah acara. Daftarnya di drama4.js, dan yang baru muncul tidak langsung terulang
 function dramaTurnamen(T){const S=G.tseen=G.tseen||[],ambil=L=>{L=L.filter(k=>k!==T.d1);return one(L.filter(k=>!S.includes(k)).length?L.filter(k=>!S.includes(k)):L)};
  const a=T.d1?ambil(T_TENGAH):!S.includes('kudahitam')&&Math.random()<(jalan('academy')?.3:.1)?'kudahitam':ambil(T_AWAL);if(!T.d1)T.d1=a;else T.d2=a;
@@ -2222,7 +2227,8 @@ const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman
  {k:'molor',tr:1,n:'jadwal turnamen molor',t:'Final jam 8, sekarang jam 11.40',w:['Bapak Kompetitif','Pasutri'],s:['Kapan mainnya?','Anak sudah tidur'],b:'Panitia bilang "sebentar lagi" sejak jam 7. Finalisnya sudah pemanasan empat kali, sekali di antaranya sambil tertidur.',km:['Jadwalnya dibenahi. Final selesai sebelum mata saya.','Juara jam 1 pagi. Yang menonton cuma tukang bakso.'],o:[
   {l:'Tambah panitia, court dipakai semua',c:-6,p:[4,6,3,6],h:'Tiga match jalan bersamaan. Final mulai 20 menit kemudian, dan penontonnya masih bangun.'},
   {l:'Pindahkan final ke besok pagi',p:[2,-4,-2,-3],h:'Satu finalis datang jam 6. Yang satu lagi datang jam 6 juga, tapi sore.'},
-  {l:'Perpendek final, satu set saja',p:[1,-5,3,2],h:'Setnya berakhir 7-6 lewat tie-break 40 menit. Semua orang menatapmu.'}]},
+  {l:'Perpendek final, satu set saja',p:[1,-5,3,2],h:'Setnya berakhir 7-6 lewat tie-break 40 menit. Semua orang menatapmu.'},
+  {l:'Jadwalkan ulang di turnamenpadel.com',c:-3,p:[3,7,-2,5],h:'Urutan main dan skornya muncul di TV. Peserta berhenti bertanya, dan panitia bingung mau panik soal apa.'}]},
  {k:'pialaburung',tr:1,n:'piala salah cetak',t:'Pialanya "Juara Lomba Burung Kicau"',w:['Geng Arisan','Mas Udin'],s:['Kok ada burungnya?','Sudah bagus, Bu'],b:'Tukang pialanya tertukar kiriman. Penyerahan hadiah 30 menit lagi, dan di kampung sebelah ada murai batu yang menerima piala berbentuk raket.',km:['Pialanya datang tepat waktu, tulisannya juga benar.','Di rumah saya sekarang ada piala burung. Tetangga menitipkan perkutut.'],o:[
   {l:'Tukar ke lomba burung, naik ojek',c:-2,p:[2,4,3,3],h:'Sampai di menit terakhir. Murai batunya sempat tidak mau melepas.'},
   {l:'Serahkan saja apa adanya',p:[-1,-5,8,-2],h:'Juaranya berpidato, lalu diminta berkicau. Dia berkicau. Suaranya lumayan.'},
@@ -2459,6 +2465,53 @@ function alat6(c,k,u,sw){c.rotate(.1+sw*.12);c.strokeStyle='#14213d';c.lineWidth
 // hati melayang (coach dan murid) dan kertas warna-warni (kejutan ulang tahun)
 function hatiF(c,w,h,t){for(let i=0;i<6;i++){const f=(t*.22+i/6)%1,x=w*.5+Math.sin(f*5+i*2)*w*.07,y=h*.8-f*h*.5,s=4+(i%3)*1.6;c.globalAlpha=f<.85?1:(1-f)/.15;c.fillStyle='#ff4f7a';c.beginPath();c.moveTo(x,y+s);c.bezierCurveTo(x-s*1.7,y-s*.2,x-s*.8,y-s*1.4,x,y-s*.4);c.bezierCurveTo(x+s*.8,y-s*1.4,x+s*1.7,y-s*.2,x,y+s);c.fill()}c.globalAlpha=1}
 function kertasF(c,w,h,t){for(let i=0;i<34;i++){const x=(i*47.3+Math.sin(t*2+i)*7)%w,y=(i*29.7+t*(26+i%5*7))%(h+12)-6;c.save();c.translate(x,y);c.rotate(t*2+i);c.fillStyle=['#e3222b','#ffc91f','#2fbf78','#1667c7','#ff8fb0'][i%5];c.fillRect(-2.6,-1.4,5.2,2.8);c.restore()}}
+</script>
+<script>// drama7.js
+// ---------- drama gelombang kelima: fitur Trekkr, Trekkr Academy, dan turnamenpadel.com lewat kejadian lucu, bukan lewat tombol promo
+// Yang disebut di sini harus benar-benar ada di produknya: rapor 12 kemampuan, naik divisi liga, badge Giant Slayer (menang dari pasangan yang ELO-nya 200 lebih tinggi), partner terbaik, Quick Match, jadwal otomatis
+// v:4 = paling baru, didahulukan pilihDrama sampai semuanya pernah muncul
+STAF.push(
+ {n:'Pak Duet',h:'short',hc:'#2a1c14',sk:'#c98d5e',baju:'#1667c7'},{n:'Bu Duet',h:'long',hc:'#3b2a1c',sk:'#dba377',baju:'#e3222b'},
+ {n:'Pelamar Coach',h:'short',hc:'#1d1a1a',sk:'#cf9768',baju:'#f3ead2',kaca:1,alat:'nota'},{n:'Panitia Sebelah',h:'cap',hc:'#e06a00',sk:'#b97a4b',baju:'#e06a00',alat:'toa'});
+{const awal=DRAMA.length,les=()=>!!jalan('academy'),liga=()=>!!jalan('regular'),ukurP=()=>!!G.papan||liga(),murid=n=>{if(les())G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
+ // ----- turnamenpadel.com, sudah bisa muncul sebelum pemain boleh membuat turnamen
+ {k:'bagantisu',v:4,when:()=>!G.pst,n:'turnamen sebelah',t:'Bagan turnamen sebelah ditulis di tisu',w:['Panitia Sebelah','Mantan Tenis'],s:['Lawanmu yang ini','Itu noda soto, Mas'],b:'Bagannya ditulis di tisu warung, lalu ketumpahan kuah. Sekarang tidak ada yang tahu siapa yang lolos semifinal, dan 12 pasang mengungsi ke tempatmu.',km:['Pindah ke sini, tahu main jam berapa. Kemewahan.','Saya juara tiga. Atau juara soto. Tidak jelas.'],o:[
+  {l:'Tampung, atur ulang di turnamenpadel.com',c:-3,f:()=>{G.member+=3;nama(4)},p:[4,6,3,3],h:'Diundi, jadwalnya keluar, selesai jam 5 sore. Baru kali ini pesertanya kalah tanpa menuduh siapa pun. +3 member.'},
+  {l:'Sewakan court, bagan urusan mereka',c:7,p:[-2,-4,2,-1],h:'Semua merasa lolos. Finalnya diikuti enam pasang.'},
+  {l:'Kirim tisu satu pak ke sebelah',p:[-1,-2,6,-2],h:'Lengkap dengan pulpen. Panitianya terharu, lalu menambah satu babak.'}]},
+ // ----- academy
+ {k:'rapormurid',v:4,when:les,n:'rapor academy',t:'Rapor keluar, bandejanya dapat 4',w:['Bapak Kompetitif','Coach'],s:['Saya minta remedial!','Servisnya juga, Pak'],b:'Rapor academy menilai 12 kemampuan. Bandejanya dapat 4. Sekarang dia duduk di parkiran, menyusun kalimat supaya istrinya mau tanda tangan.',km:['Nilai saya naik dua angka. Saya foto, saya kirim ke ibu.','Rapor saya disembunyikan di tas raket. Ketahuan juga.'],o:[
+  {l:'Buka jam remedial',c:-2,f:()=>murid(2),p:[7,3,-1,2],h:'Sebulan kemudian nilainya jadi 6. Rapornya ditempel di kulkas, menutupi rapor anaknya.'},
+  {l:'Tempel semua nilai di dekat kasir',p:[-6,6,3,-5],h:'Yang nilainya bagus mendadak sering beli minum. Yang lain bayar lewat transfer, dari mobil.'},
+  {l:'Jual paket dongkrak nilai',c:6,f:()=>nama(-4),p:[-3,-7,1,-2],h:'Nilainya jadi 9. Bolanya tetap lewat di atas kepala, sekarang dengan percaya diri.'},
+  {l:'Undang istrinya ambil rapor',p:[2,-5,8,1],h:'Istrinya membaca sampai bawah, lalu bertanya ke coach, "Kalau cuci piring, dinilai juga?"'}]},
+ {k:'coachmelamar',v:4,when:les,n:'pelamar coach',t:'CV-nya tujuh halaman, ELO-nya Beginner',w:['Pelamar Coach','Mbak Kasir'],s:['Saya pernah di Madrid','Transit 4 jam, Mas'],b:'Dia melamar jadi coach. Ada fotonya bareng juara dunia, ternyata patung lilin. Di Trekkr levelnya Beginner, dan kalah terakhirnya kemarin sore.',km:['Coach barunya bawa rencana latihan. Bukan bawa map foto.','Pelajaran pertama saya cara pose. Bolanya menyusul.'],o:[
+  {l:'Cari coach lewat Trekkr Academy',c:-5,f:()=>murid(2),p:[7,5,-1,4],h:'Yang datang membawa rencana latihan. Murid pertama pulang sudah bisa bandeja, dan bisa mengejanya.'},
+  {l:'Uji dulu lawan Bocil Akademi',p:[2,4,6,-3],h:'Kalah 2-6. Bocilnya memberi masukan dengan sangat sopan. Itu yang paling sakit.'},
+  {l:'Terima jadi tukang foto',c:-2,p:[1,-1,7,3],h:'Ternyata bakatnya di situ. Sekarang semua member punya foto bareng patung lilin.'},
+  {l:'Terima saja, murah',c:5,p:[-8,-5,2,-3],h:'Pelajaran pertama cara berpose. Pelajaran kedua cara transit.'}]},
+ // ----- Trekkr: liga, badge, partner terbaik, Quick Match
+ {k:'sengajakalah',v:4,when:liga,n:'raja divisi bawah',t:'Sengaja kalah biar tidak naik divisi',w:['Mantan Tenis','Anak Kos'],s:['Aduh, meleset lagi','Itu servis ke parkiran?'],b:'Satu kemenangan lagi dia naik divisi. Malam ini servisnya mendarat di atap, di kantin, dan di mobilnya sendiri. Katanya, "Enakan jadi raja di sini."',km:['Rajanya sudah naik divisi. Kami di bawah mulai bernapas.','Kalah dari orang yang sengaja kalah. Rekor baru.'],o:[
+  {l:'Naikkan, ELO-nya jelas',p:[7,-2,1,3],h:'Malam pertama di atas dia kalah 1-6 sungguhan. Itu pertama kalinya dia pulang keringatan.'},
+  {l:'Bikin piala "Raja Divisi Bawah"',c:-2,p:[-2,2,8,-1],h:'Pialanya setinggi botol kecap. Dia terharu. Baru hari Kamis dia sadar itu sindiran.'},
+  {l:'Kasih hadiah buat yang naik divisi',c:-5,f:()=>nama(3),p:[3,8,3,2],h:'Kopi gratis sebulan. Mendadak semua servisnya masuk, ke kotak yang benar.'},
+  {l:'Biarkan, dia rajin bayar',c:3,p:[-8,-3,2,-2],h:'Lawannya sudah hafal. Kalau dia mulai batuk, berarti sebentar lagi mau kalah.'}]},
+ {k:'giantslayer',v:4,when:ukurP,n:'sang Giant Slayer',t:'Sekali menang, dibahas tiga bulan',w:['Anak Kos','Bapak Kompetitif'],s:['Panggil saya Slayer','Waktu itu saya flu!'],b:'Dia mengalahkan pasangan yang ELO-nya 200 lebih tinggi, lalu dapat badge Giant Slayer di Trekkr. Badge-nya jadi foto profil, jadi kaus, dan jadi salam pembuka tiap rapat.',km:['Saya juga mau badge itu. Tinggal cari raksasa yang lagi flu.','Satu grup WA isinya cerita satu match itu.'],o:[
+  {l:'Adakan tanding ulang, jual tiket',c:5,p:[1,5,5,-4],h:'Penuh. Kali ini dia kalah 2-6, dan kaus badge-nya dibalik.'},
+  {l:'Buat dinding badge member',c:-3,f:()=>nama(3),p:[4,6,5,1],h:'Semua mau namanya di situ. Antrean menantang Bapak Kompetitif sekarang sampai bulan depan.'},
+  {l:'Cerita kemenangan maksimal 5 menit',p:[-2,3,-5,6],h:'Dia selesai dalam 4 menit 50 detik, sudah termasuk bagian gerak lambatnya.'},
+  {l:'Kirim obat flu ke yang kalah',c:-1,p:[1,-6,7,0],h:'Flunya sembuh tiga bulan lalu. Alasannya belum.'}]},
+ {k:'partnerterbaik',v:4,when:ukurP,n:'partner terbaik',t:'Partner terbaiknya bukan istrinya',w:['Pak Duet','Bu Duet'],s:['Itu cuma statistik, Ma','BAYU ITU SIAPA?'],b:'Trekkr menghitung dengan siapa dia paling sering menang. Muncul nama Bayu, 82 persen. Nama istrinya tidak ada. Istrinya sudah membacanya tiga kali, makin lama makin pelan.',km:['Partner terbaik saya sekarang istri. Kata data, bukan kata saya.','Semua orang mengecek partnernya. Parkiran jadi tegang.'],o:[
+  {l:'Kasih mereka latihan berdua',c:-2,p:[4,-2,7,3],h:'Sebulan kemudian angkanya naik. Rahasianya, dia disuruh diam selama main.'},
+  {l:'Daftarkan mereka ke fixmix',c:-1,p:[1,6,4,-2],h:'Menang sekali. Istrinya minta angkanya dicetak, dibingkai, lalu dikirim ke rumah Bayu.'},
+  {l:'Panggil Bayu, duduk bertiga',p:[-1,-4,8,-3],h:'Bayu datang membawa martabak. Setelah satu loyang, istrinya mengakui dia memang partner yang baik.'},
+  {l:'Bilang sistemnya lagi error',p:[2,-7,1,2],h:'Dia memelukmu. Sepuluh menit kemudian Bayu mengunggah angka yang sama, pakai emoji piala.'}]},
+ {k:'sembilanorang',v:4,n:'sembilan orang satu court',t:'Yang bilang "ikut" sembilan orang',w:['Geng Arisan','Anak Kos'],s:['Aku yang bikin grup!','Aku yang bawa bola!'],b:'Court-nya satu, dan tidak ada yang menghitung. Sekarang semua pemanasan bersamaan. Bolanya tidak punya jalan lewat, jadi ikut berdiri.',km:['Giliran mainnya jelas. Yang istirahat juga jelas: saya terus.','Datang bersembilan, main berdua, sisanya jadi komentator.'],o:[
+  {l:'Buat gilirannya di Trekkr Quick Match',p:[5,-2,7,-1],h:'Sekali ketuk, giliran dan skornya beres. Yang tadinya ribut soal giliran sekarang ribut soal peringkat.'},
+  {l:'Buka satu court lagi, separuh harga',c:4,p:[4,2,5,-5],h:'Rombongan jam berikutnya datang tepat waktu dan menemukan arisan. Mereka diajak foto.'},
+  {l:'Siapa cepat dia main',p:[-7,7,-5,1],h:'Yang main empat orang tercepat. Lima sisanya membuat grup WA baru, tanpa mereka.'},
+  {l:'Lima yang sisa jadi penonton berbayar',c:3,p:[-5,1,3,-4],h:'Mereka bayar, lalu menuntut hak penonton: bersorak tiap servis, termasuk servis lawan.'}]});
+ for(const d of DRAMA.slice(awal)){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}}
 </script>
 <script>// eksib.js
 // ---------- match exhibition: di pusat mengundang pemain pro Spanyol, di cabang mengundang artis ibu kota
@@ -4238,7 +4291,7 @@ function teksLg(){const l=LG.l;if(!l)return'';const m=l.menang;return`${amanT(me
 // ---- menggambar dan memasang tombol
 function gambarLg(atas){const y=!atas&&$('lgM')?$('akun').firstChild.scrollTop:0,buka=[...$('akun').querySelectorAll('details')].map(x=>x.open&&x.querySelector('summary').textContent).filter(Boolean),A=$('akun');
  kotakA(`${LG.v==='atur'?aturT():LG.v==='hasil'?hasilT():LG.v==='andalan'?andalanT():utamaT()}<p class="ak-m" id="lgM" role="alert" hidden></p>${LG.v==='atur'||LG.v==='andalan'||LG.lap?'':'<button class="ak-x" id="akX">Tutup</button>'}`);
- A.querySelectorAll('details').forEach(x=>{if(buka.includes(x.querySelector('summary').textContent))x.open=true});A.firstChild.scrollTop=y;const on=(s,f)=>A.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b)),cari=i=>lagaT().find(l=>l.id===+i);
+ pasangMuka(A);A.querySelectorAll('details').forEach(x=>{if(buka.includes(x.querySelector('summary').textContent))x.open=true});A.firstChild.scrollTop=y;const on=(s,f)=>A.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b)),cari=i=>lagaT().find(l=>l.id===+i);
  if($('akX'))$('akX').onclick=tutupLg;if($('paS'))$('paS').onclick=tutupPA;if($('lgK'))$('lgK').onclick=()=>{snd('pok');LG.lap?tutupLg():keUtama()};if($('lgU'))$('lgU').onclick=()=>LG.gagal==='keluar'?kotakMasuk():bukaLg();
  on('[data-tr]',b=>keAtur({v:G.rival[+b.dataset.tr]}));on('[data-to]',b=>keAtur({c:LG.d.calon.find(c=>c.kode===b.dataset.to)}));on('[data-tj]',b=>keAtur({l:cari(b.dataset.tj)}));on('[data-tu]',b=>keHasil(cari(b.dataset.tu)));
  on('[data-tz]',()=>{snd('pok');delete bukuLg().j;save();gambarLg()});on('[data-tx]',b=>aksiLg({p_aksi:'tolak',p_id:+b.dataset.tx},b));on('[data-tb]',b=>aksiLg({p_aksi:'batal',p_id:+b.dataset.tb},b));
@@ -4285,15 +4338,27 @@ const teksA=(t,w)=>t.pl?`<span class="tt-u">${t.pl} ${w?'naik':'turun'} ${NAIKA}
 function pilihA(i,n){const g=bukuLg(),p=[0,1,2].map(j=>(g.pl||[])[j]||'');for(let j=0;j<3;j++)if(n&&p[j]===n)p[j]='';p[i]=n;g.pl=p;save()}
 
 // ---- baris di layar Tantang, dan layar pilihannya
-function barisA(){const T=timKu(),A=T.filter(t=>t.pl).map(t=>t.pl);return papanJalan()?`<button class="lg-l" data-pa="utama"><span><b>Timmu, kekuatan ${rataT(T)}</b>${A.length?'Andalan: '+A.join(', '):'Pilih andalan dari leaderboard supaya lebih kuat'}</span><em>${A.length?'Ganti':'Pilih'}</em></button>`:`<div class="lg-l"><span><b>Timmu, kekuatan ${rataT(T)}</b>Jalankan Trekkr Leaderboard atau Liga Mingguan untuk punya pemain andalan.</span></div>`}
-function andalanT(){const T=timKu(),g=bukuLg(),siapa=n=>[0,1,2].find(j=>(andalan(j)||{}).n===n);
- return`<h2>Pilih pemain andalan</h2><p>Satu pemain leaderboard untuk tiap pasangan. Makin tinggi peringkatnya, makin kuat. Menang, angkanya naik. Kalah, turun.</p>
- ${KAT.map((k,i)=>{const L=G.kl.filter(x=>bolehA(x.n,i)),ini=andalan(i);return`<section class="tt-p"><h3>${k}, kekuatan ${T[i].kuat}</h3>${L.length?`<div class="lg-o tt-o" role="group" aria-label="Andalan ${k}">${L.map(x=>{const j=siapa(x.n),on=ini===x;return`<button data-pn="${i},${x.n}" class="${on?'on':''}" aria-pressed="${on}"><b>${x.n}</b><small>#${klJ(JKP[x.n]).indexOf(x)+1}${i===2?' '+KAT['aix'.indexOf(JKP[x.n])].toLowerCase():''}, kekuatan +${tambahA(x.e)}${!on&&j!=null?`<br>sekarang di ${KAT[j]}`:''}</small></button>`}).join('')}<button data-pn="${i}," class="${ini?'':'on'}" aria-pressed="${!ini}"><b>Tanpa andalan</b><small>${amanH(g.tim[i].nama)}</small></button></div>`:`<p class="note">Belum ada pemain ${k.toLowerCase()} di leaderboard. ${amanH(g.tim[i].nama)} tetap turun.</p>`}</section>`}).join('')}
+// wajah kecil dari tokoh yang sama dengan di lapangan; dipasang belakangan supaya simpanan Laporan tidak membawa gambar
+const MUKAP={},mukaP=n=>{if(MUKAP[n])return MUKAP[n];const c=document.createElement('canvas'),x=c.getContext('2d'),f=pemeran(n);c.width=c.height=112;x.fillStyle='#bfe3f7';x.fillRect(0,0,112,112);if(f)person(x,56,196,180,f,f.baju||'#1667c7',0,1);return MUKAP[n]=c.toDataURL()};
+const pasangMuka=e=>e.querySelectorAll('img[data-mk]').forEach(i=>i.src=mukaP(i.dataset.mk)),imgMuka=n=>`<img data-mk="${n}" alt="" width="46" height="46">`;
+// tim terkuat yang bisa disusun: peringkat 1 putra dan putri, lalu yang tertinggi dari sisanya untuk fixmix
+const timTop=()=>{const a=klJ('a')[0],i=klJ('i')[0],x=[...G.kl].sort((p,q)=>q.e-p.e).find(k=>k!==a&&k!==i&&bolehA(k.n,2));return[a,i,x].map(k=>k?k.n:'')};
+const sudahTop=()=>timTop().every((n,i)=>n===((andalan(i)||{}).n||''));
+// kartu Trekkr Leaderboard: siapa pemain terbaik, dan yang sedang diturunkan. dari: papan (Laporan), utama (layar Tantang), tanding (tab Tanding)
+function kartuTop(dari){if(G.pst||dari==='papan'&&!papanJalan())return'';
+ if(!papanJalan())return`<div class="tl"><b class="tl-n">Trekkr Leaderboard</b><h3>Siapa pemain terbaikmu?</h3><p>Belum ketahuan. Jalankan Trekkr Leaderboard atau Liga Mingguan, lalu pemain teratasnya bisa kamu turunkan melawan lapangan lain.</p>${dari==='tanding'?`<button class="tl-b" data-tab="program">Pasang di tab Program</button>`:''}</div>`;
+ klIsi();const T=timKu(),A=T.filter(t=>t.pl).map(t=>t.pl);
+ return`<button class="tl" data-pa="${dari}"><b class="tl-n">Trekkr Leaderboard</b><span class="tl-h">Pemain terbaikmu</span><span class="tl-3">${['a','i','x'].map((t,i)=>{const x=klJ(t)[0];return x?`<span>${imgMuka(x.n)}<small>#1 ${KAT[i]}</small><strong>${x.n}</strong><i>${TIERE(x.e)}<br>ELO ${x.e}</i></span>`:''}).join('')}</span><span class="tl-k">${A.length?`Andalanmu: ${A.join(', ')}.`:'Belum ada yang kamu turunkan.'} Kekuatan tim ${rataT(T)}.</span><em class="tl-b">${A.length?'Ganti andalan':'Pilih andalan untuk diadu'}</em></button>`}
+const barisA=()=>`${kartuTop('utama')}${papanJalan()?'':`<div class="lg-l"><span><b>Timmu, kekuatan ${rataT(timKu())}</b></span></div>`}`;
+function andalanT(){const T=timKu(),g=bukuLg(),siapa=n=>[0,1,2].find(j=>(andalan(j)||{}).n===n),top=sudahTop(),TT=timTop();
+ return`<b class="tl-n tr2">Trekkr Leaderboard</b><h2>Pilih pemain terbaik</h2><p>Satu pemain untuk tiap pasangan. Makin tinggi peringkatnya, makin kuat timmu. Menang, angkanya naik. Kalah, turun.</p>
+ <button class="btn alt" id="paT"${top?' disabled':''}>${top?'Sudah pakai yang terbaik':'Pakai yang terbaik semua'}</button>
+ ${KAT.map((k,i)=>{const L=G.kl.filter(x=>bolehA(x.n,i)),ini=andalan(i);return`<section class="tt-p"><h3>${k}, kekuatan ${T[i].kuat}</h3>${L.length?`<div class="lg-o tt-o pn2" role="group" aria-label="Andalan ${k}">${L.map(x=>{const j=siapa(x.n),on=ini===x,no=klJ(JKP[x.n]).indexOf(x)+1;return`<button data-pn="${i},${x.n}" class="${on?'on':''}" aria-pressed="${on}">${imgMuka(x.n)}<span><b>${x.n}</b><small>#${no}${i===2?' '+KAT['aix'.indexOf(JKP[x.n])].toLowerCase():''}, ${TIERE(x.e)}</small><small>Kekuatan +${tambahA(x.e)}${!on&&j!=null?`, sekarang di ${KAT[j]}`:''}</small></span>${x.n===TT[i]?'<i class="no1">Terbaik</i>':''}</button>`}).join('')}<button data-pn="${i}," class="${ini?'':'on'}" aria-pressed="${!ini}"><span><b>Tanpa andalan</b><small>${amanH(g.tim[i].nama)}</small></span></button></div>`:`<p class="note">Belum ada pemain ${k.toLowerCase()} di leaderboard. ${amanH(g.tim[i].nama)} tetap turun.</p>`}</section>`}).join('')}
  <button class="btn" id="paS">Selesai</button>`}
-// dari: papan (Laporan), utama (layar Tantang), atur (layar strategi)
+// dari: papan (Laporan), utama (layar Tantang), tanding (tab Tanding), atur (layar strategi)
 function bukaA(dari){snd('pok');ukur('andalan',{aksi:'buka',tempat:dari});if(!papanJalan())return;klIsi();LG.dr=dari;LG.v='andalan';gambarLg(1)}
-function tutupPA(){snd('pok');const d=LG.dr;LG.dr='';if(d==='papan')tutupLg();else if(d==='atur'&&LG.t){LG.v='atur';gambarLg(1)}else keUtama()}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pa]'),b=e.target.closest('[data-pn]');if(a)bukaA(a.dataset.pa);else if(b){const s=b.dataset.pn,i=+s[0];pilihA(i,s.slice(2));if(s.slice(2))ukur('andalan',{aksi:'pilih',tempat:LG.dr});snd('pok');gambarLg();const f=document.querySelector(`[data-pn="${s}"]`);if(f)f.focus({preventScroll:true})}});
+function tutupPA(){snd('pok');const d=LG.dr;LG.dr='';if(d==='papan'||d==='tanding')tutupLg();else if(d==='atur'&&LG.t){LG.v='atur';gambarLg(1)}else keUtama()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pa]'),b=e.target.closest('[data-pn]');if(e.target.closest('#paT')){bukuLg().pl=timTop();save();ukur('andalan',{aksi:'terbaik',tempat:LG.dr});snd('seru');gambarLg(1);$('paS').focus({preventScroll:true})}else if(a)bukaA(a.dataset.pa);else if(b){const s=b.dataset.pn,i=+s[0];pilihA(i,s.slice(2));if(s.slice(2))ukur('andalan',{aksi:'pilih',tempat:LG.dr});snd('pok');gambarLg();const f=document.querySelector(`[data-pn="${s}"]`);if(f)f.focus({preventScroll:true})}});
 </script>
 <script>// laga.js
 // ---------- laga lawan pesaing area di tengah bulan: lawan dan taruhan dipilih di Atur strategi, strateginya ditanya selagi mengurus court, hasilnya keluar di Laporan
@@ -4410,7 +4475,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi dibuka, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='a7df0b06dbbf',VB={t:Date.now(),ada:false};
+const VERSI='f99fa6e9b57c',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
@@ -4522,8 +4587,8 @@ function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.
  <div class="tiga"><div>Terisi<b class="${R.occ<R.be?'mrh':''}">${Math.round(R.occ*100)}%</b>impas ${Math.round(R.be*100)}%</div><div>Pemain puas<b class="${K<50?'mrh':''}">${K}%</b>${dK?(dK>0?'naik ':'turun ')+Math.abs(dK):'dari 100'}</div><div>Peringkat<b>#${R.nomA||nomorA()}</b>dari ${totalA()}${dN?dN>0?', naik '+dN:', turun '+-dN:''}</div></div>
  ${R.buka?`<div class="goal hsl"><h3>${R.buka.n}!</h3><p>${R.buka.d}</p><p class="hd">Nama ${R.buka.f>0?'+':''}${R.buka.f}${R.buka.m?`, member +${R.buka.m}`:''}${R.buka.r?`, kepuasan ${R.buka.r>0?'+':''}${Math.round(R.buka.r*30)}`:''}</p></div>`:''}${hasilTakhta(R.tkh)}${puasS?`<div class="goal hsl">${puasS}</div>`:''}${kabarRaya()}${kartuTg()}
  <h3 class="jl">Jam ramai dan sepi</h3><p class="note">Court terisi ${Math.round(R.occ*100)}% waktu buka. Paling sepi ${['pagi','siang','sore','malam'][b.indexOf(Math.min(...b))]}.</p><div class="occ"><i data-t="Kamu" style="left:${lim(R.occ*100,5,96)}%"></i><i class="be" data-t="Impas ${Math.round(R.be*100)}%" style="left:${lim(R.be*100,10,90)}%"></i></div><div class="blok">${['Pagi','Siang','Sore','Malam'].map((t,i)=>`<span><div><i class="${b[i]<.35?'lo':''}" style="height:${b[i]*100}%"></i><em>${Math.round(b[i]*100)}%</em></div>${t}</span>`).join('')}</div>${teksIsi(rataPuas())}
- <div class="lps0"> ${lipat('orang','Kata pemain',`${kb?`${kb} pemain berhenti. `:''}${biangK()}`,'Lihat',`${daftarPuas(1)}${kartuPergi()}${kartuAcL(b)}`)}
- ${lb?lipat('papan','Trekkr Leaderboard',`Putra, putri, fixmix${G.pst?'':'. Pilih yang mau diadu'}`,'Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${G.pst?'':'<button class="btn" data-pa="papan">Pilih pemain untuk diadu</button>'}${tautP('papan','laporan')}</div>`):''}</div>
+ ${lb?kartuTop('papan'):''}<div class="lps0"> ${lipat('orang','Kata pemain',`${kb?`${kb} pemain berhenti. `:''}${biangK()}`,'Lihat',`${daftarPuas(1)}${kartuPergi()}${kartuAcL(b)}`)}
+ ${lb?lipat('papan',G.pst?'Trekkr Leaderboard':'Peringkat lengkap','Putra, putri, dan fixmix','Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${tautP('papan','laporan')}</div>`):''}</div>
  <h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
  <div class="foot"><button class="btn" id="toRek">Lihat rekomendasi</button></div>`;
  const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);G.rkP=Object.fromEntries([...Object.entries(G.rkP||{}).filter(x=>G.month-x[1]<6),...rek.map(x=>[x.l,G.month])]);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
@@ -4603,7 +4668,7 @@ function tabBangun(L,be){if(G.pst)return bangunCab();const F=UPS.filter(u=>!u.lv
  ${G.atap&&G.izin?'':lipat('leng','Atap dan izin',[G.atap?'':'belum beratap',G.izin?'':'belum berizin'].filter(Boolean).map((x,i)=>i?x:kapital(x)).join(', '),'Buka',[['atap','Atap semua court','Bebas drama hujan. Court baru nanti ikut beratap.',CFG.atap*G.courts],['izin','Izin PBG + SLF','Tidak ada lagi alasan disegel.',CFG.izin]].filter(x=>!G[x[0]]).map(([k,n,d,c])=>`<div class="it"><div><b>${n}</b><p>${d}</p></div><button data-lg="${k}" ${G.cash<c?'disabled':''}>${rp(c)}</button></div>`).join(''))}
  ${G.babak===2?lipat('babak','Court, tanah, dan Court-porasi',`Kondisi court ${Math.round(G.kondisi)}%${G.tanah?', tanah milikmu':''}`,'Buka',kartuBabak()):''}
  ${G.cab.length?'':lipat('cab','Cabang kota lain',terbuka('cabang')?`${SYARAT().filter(x=>x[1]).length} dari ${SYARAT().length} syarat terpenuhi`:`Terbuka di level ${FITUR.cabang}`,'Lihat',bagianCab())}</div>${G.cab.length?bagianCab():''}`}
-function tabTanding(L){const main=G.month>1;return`<div class="lps0">${WAJIB?`<button class="bsr" data-liga><b>Tantang lapangan sebelah${bukuLg().l?'':'<i class="bru">Baru</i>'}</b><em class="pn">Buka</em><span id="lgP">${posLg()}</span></button>${baris('data-klas','Klasemen Juragan',`<span id="kpP">${posKla()}</span>`,'Lihat')}`:main?baris('data-liga','Tantang lapangan sebelah','Rebut kas pesaing di areamu','Buka'):''}</div><div id="lgB">${WAJIB?tawarBN():''}</div>
+function tabTanding(L){const main=G.month>1;return`${main?kartuTop('tanding'):''}<div class="lps0">${WAJIB?`<button class="bsr" data-liga><b>Tantang lapangan sebelah${bukuLg().l?'':'<i class="bru">Baru</i>'}</b><em class="pn">Buka</em><span id="lgP">${posLg()}</span></button>${baris('data-klas','Klasemen Juragan',`<span id="kpP">${posKla()}</span>`,'Lihat')}`:main?baris('data-liga','Tantang lapangan sebelah','Rebut kas pesaing di areamu','Buka'):''}</div><div id="lgB">${WAJIB?tawarBN():''}</div>
  ${kartuTim()}${kartuSir(kartuProg(L))}${kartuRadar()}${petaA()}`}
 function tabKlub(L,ra){const t=diPusat(totalUtang),bh=diPusat(bagiHasil),v=cabKu()||vAsal(),ks=kartuS();
  return`${kartuTarget()}${kartuKabarB()}${G.pst?'':kartuPangkat()+kartuAntar()}${kartuKunci(L,G.hsK,ra.loyal)}${kartuKt()}${kartuKt(1)}<div class="lps0">
@@ -4625,7 +4690,7 @@ function gambarRencana(){snap(gambarRencana);const M1=G.month===1;if(M1)TAB='pro
  <button class="btn" id="buka" style="margin:0"${M1&&!L.length?' disabled':''}>${M1?L.length?'Gunting pita':'Pilih 1 program dulu':'Buka bulan '+G.month+(L.length?`, ${L.length} program`:' tanpa program')}</button>${M1&&!L.length?'<button class="tnp" id="bukaT">Buka tanpa program, siap-siap sepi</button>':''}</div>`;
  keep('plan');hud();save();intipLg();if(!M1)cekVersi();pasangAtur(L)}
 function pasangAtur(L){const P=$('plan'),q=(s,f)=>P.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b.dataset,b)),lagi=t=>{HSL=null;LEPAS='';snd(t||'pok');rencana()},pilih=k=>{G.siap=G.month===1?satuP(L,k):L.includes(k)?L.filter(x=>x!==k):[...L,k];lagi()};
- pasangTab(P);pasangAlur(P);q('[data-b]',d=>pilih(d.b));q('[data-pg]',d=>pilih(d.pg));q('[data-ur]',d=>{const k='u:'+d.ur;BKA[k]=BKA[k]?0:1;gambarRencana()});q('[data-rv]',bukaRv);q('[data-at]',d=>{G.atur[d.at]=G.atur[d.at]?0:1;lagi()});
+ pasangTab(P);pasangMuka(P);pasangAlur(P);q('[data-b]',d=>pilih(d.b));q('[data-pg]',d=>pilih(d.pg));q('[data-ur]',d=>{const k='u:'+d.ur;BKA[k]=BKA[k]?0:1;gambarRencana()});q('[data-rv]',bukaRv);q('[data-at]',d=>{G.atur[d.at]=G.atur[d.at]?0:1;lagi()});
  pasangTolong(L);pasangKeb();pasangSir();pasangKt();pasangTim();pasangMasalah(L);pasangCab();pasangBabak();pasangPamer(P);pasangB();pasangUtang(P);
  q('[data-p]',d=>{G.parkir=+d.p;lagi()});q('[data-u]',d=>{const u=UPS.find(x=>x.k===d.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;lagi('cash')});
  if($('bc'))$('bc').onclick=()=>{const cc=courtCost();if(G.cash<cc)return;G.cash-=cc;G.kondisi=(G.kondisi*G.courts+100)/(G.courts+1);G.courts++;nama(6);lagi('seru')};
@@ -4755,7 +4820,7 @@ const keLangkah=k=>k==='lap'?gambarLap():k==='rek'?gambarRek():aturBulan(TAB);
 const pasangAlur=e=>e.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;snd('pok');ukur('langkah_bulan',{ke:b.dataset.lk,bulan:G.month});keLangkah(b.dataset.lk)});
 
 // ---------- 1. Laporan
-function gambarLap(){const e=$('report');e.innerHTML=alur('lap')+LAP.h;show('report');e.dataset.di='lap';pasangAlur(e);pasangPamer(e);$('toRek').onclick=()=>{ukur('langkah_bulan',{ke:'rek',bulan:G.month});gambarRek()}}
+function gambarLap(){const e=$('report');e.innerHTML=alur('lap')+LAP.h;show('report');e.dataset.di='lap';pasangAlur(e);pasangPamer(e);pasangMuka(e);$('toRek').onclick=()=>{ukur('langkah_bulan',{ke:'rek',bulan:G.month});gambarRek()}}
 
 // ---------- 2. Rekomendasi: cerita pemain, paling banyak tiga saran, lalu catatan. Hanya untuk dibaca, menerapkannya di Atur strategi
 // S dari sebabBulan, urut dari yang paling mendesak. Topik yang sama tidak diulang di catatan
