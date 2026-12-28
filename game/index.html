@@ -2501,11 +2501,11 @@ STAF.push(
   {l:'Buat dinding badge member',c:-3,f:()=>nama(3),p:[4,6,5,1],h:'Semua mau namanya di situ. Antrean menantang Bapak Kompetitif sekarang sampai bulan depan.'},
   {l:'Cerita kemenangan maksimal 5 menit',p:[-2,3,-5,6],h:'Dia selesai dalam 4 menit 50 detik, sudah termasuk bagian gerak lambatnya.'},
   {l:'Kirim obat flu ke yang kalah',c:-1,p:[1,-6,7,0],h:'Flunya sembuh tiga bulan lalu. Alasannya belum.'}]},
- {k:'partnerterbaik',v:4,when:ukurP,n:'partner terbaik',t:'Partner terbaiknya bukan istrinya',w:['Pak Duet','Bu Duet'],s:['Itu cuma statistik, Ma','BAYU ITU SIAPA?'],b:'Trekkr menghitung dengan siapa dia paling sering menang. Muncul nama Bayu, 82 persen. Nama istrinya tidak ada. Istrinya sudah membacanya tiga kali, makin lama makin pelan.',km:['Partner terbaik saya sekarang istri. Kata data, bukan kata saya.','Semua orang mengecek partnernya. Parkiran jadi tegang.'],o:[
-  {l:'Kasih mereka latihan berdua',c:-2,p:[4,-2,7,3],h:'Sebulan kemudian angkanya naik. Rahasianya, dia disuruh diam selama main.'},
-  {l:'Daftarkan mereka ke fixmix',c:-1,p:[1,6,4,-2],h:'Menang sekali. Istrinya minta angkanya dicetak, dibingkai, lalu dikirim ke rumah Bayu.'},
-  {l:'Panggil Bayu, duduk bertiga',p:[-1,-4,8,-3],h:'Bayu datang membawa martabak. Setelah satu loyang, istrinya mengakui dia memang partner yang baik.'},
-  {l:'Bilang sistemnya lagi error',p:[2,-7,1,2],h:'Dia memelukmu. Sepuluh menit kemudian Bayu mengunggah angka yang sama, pakai emoji piala.'}]},
+ {k:'partnerterbaik',v:4,when:ukurP,n:'partner terbaik',t:'Partner terbaiknya bukan istrinya',w:['Pak Duet','Bu Duet'],s:['Itu cuma statistik, Ma','SISCA ITU SIAPA?'],b:'Trekkr menghitung dengan siapa dia paling sering menang. Muncul nama Sisca, 82 persen. Nama istrinya tidak ada. Istrinya sudah membacanya tiga kali, makin lama makin pelan.',km:['Partner terbaik saya sekarang istri. Kata data, bukan kata saya.','Semua orang mengecek partnernya. Parkiran jadi tegang.'],o:[
+  {l:'Kasih dia latihan sama istrinya',c:-2,p:[4,-2,7,3],h:'Sebulan kemudian angkanya naik. Rahasianya, suaminya disuruh diam selama main.'},
+  {l:'Daftarkan suami istri ke fixmix',c:-1,p:[1,6,4,-2],h:'Menang sekali. Istrinya minta angkanya dicetak, dibingkai, lalu dikirim ke rumah Sisca.'},
+  {l:'Panggil Sisca, duduk bertiga',p:[-1,-4,8,-3],h:'Sisca datang membawa suaminya. Ternyata suaminya juga baru tahu. Sekarang yang bertanya ada dua orang.'},
+  {l:'Bilang sistemnya lagi error',p:[2,-7,1,2],h:'Suaminya memelukmu. Sepuluh menit kemudian Sisca mengunggah angka yang sama, pakai emoji hati.'}]},
  {k:'sembilanorang',v:4,n:'sembilan orang satu court',t:'Yang bilang "ikut" sembilan orang',w:['Geng Arisan','Anak Kos'],s:['Aku yang bikin grup!','Aku yang bawa bola!'],b:'Court-nya satu, dan tidak ada yang menghitung. Sekarang semua pemanasan bersamaan. Bolanya tidak punya jalan lewat, jadi ikut berdiri.',km:['Giliran mainnya jelas. Yang istirahat juga jelas: saya terus.','Datang bersembilan, main berdua, sisanya jadi komentator.'],o:[
   {l:'Buat gilirannya di Trekkr Quick Match',p:[5,-2,7,-1],h:'Sekali ketuk, giliran dan skornya beres. Yang tadinya ribut soal giliran sekarang ribut soal peringkat.'},
   {l:'Buka satu court lagi, separuh harga',c:4,p:[4,2,5,-5],h:'Rombongan jam berikutnya datang tepat waktu dan menemukan arisan. Mereka diajak foto.'},
@@ -4476,7 +4476,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi atau home dibuka (paling sering tiap 5 menit) dan saat game dilihat lagi setelah ditinggal.
 // Di home langsung muat ulang sendiri, sekali per versi. Di Atur strategi pemain yang mengetuk. Saat bulan berjalan tidak diganggu.
-const VERSI='77a67e49946a',VB={t:Date.now(),ada:false};
+const VERSI='9edd05de3f32',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 const diJudul=()=>mode==='title'&&!$('title').hidden&&$('modal').hidden&&$('akun').hidden&&!document.hidden;
