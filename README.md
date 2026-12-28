@@ -19,7 +19,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/drama.js`: kejadian lucu di lapangan
 - `src/kunci.js`: loyalitas dan empat kuncinya (Academy, Leaderboard, Liga Trekkr, turnamen), plus dramanya
 - `src/sponsor.js`: sponsor plesetan, tawaran dan nego, kontrak, logo, plus dramanya
-- `src/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil
+- `src/rintangan.js`: kabar bulanan, court macet yang harus diketuk, upah naik, pesaing usil Tombol 2x dan 3x kembali ke 1x selama ada yang harus diketuk (`laju`), supaya hasilnya sama dengan main 1x.
 - `src/masalah.js`: masalah pemilik lapangan yang menetap sampai dibereskan
 - `src/pamer.js`: badge pangkat dan gambar siap unggah untuk medsos
 - `src/klub.js`: angle utama (klub olahraga, bukan kos-kosan): nasihat mertua, cerita pemain

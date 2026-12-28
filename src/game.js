@@ -97,7 +97,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
   else if((c.t-=dt)<=0)c.st='open'});
  const lebih=full?0:Math.max(0,D-G.courts);R.log.tolak+=lebih*dt*H/2/R.end;R.crowd+=((full?11:jalan('eksib')?7:jalan('komunitas')?5:1)+Math.min(8,D*1.2+lebih*4)-1-R.crowd)*Math.min(1,dt*1.5);R.lb+=lebih*dt;R.lt+=dt;
  for(const w of R.walk)w.t+=dt*1.5;R.walk=R.walk.filter(w=>w.t<1);
- if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;snd('klakson');hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
+ if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;R.vanT=R.t;snd('klakson');hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return undi(pakRT)}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return undi(()=>tandingJr(R.jrQ.shift()));if(R.tg&&R.t>R.tg.at[0])return undi(tanyaT);
@@ -221,7 +221,7 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='play'||!R||paused)return;const 
  if(G.papan){const[a,b]=PAPAN(),p=P(a+2.8,b,4.5);if(Math.abs(x-p[0])<30&&Math.abs(y-p[1])<U*4+14)return bukaPapan()}
  if(i===G.courts&&!c)hint('Kavling dijual. Beli di tab Bangun akhir bulan',2.5)});
 const tarif=v=>{G.price=lim(G.price+v,100,700);hud();pasar();snd('pok')};$('tm').onclick=()=>tarif(-10);$('tp').onclick=()=>tarif(10);
-$('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('spd').textContent=speed+'x'};
+$('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;R?tombolLaju():$('spd').textContent=speed+'x'};
 $('mute').onclick=gantiSu;mulaiSu();
 function jeda(v){if(mode!=='play')return;beku=v;lapisJeda()}
 // lapisan transparan saat dijeda; tarif tetap di atasnya supaya bisa diatur
@@ -236,7 +236,7 @@ $('cont').onclick=()=>JALAN?lanjutJalan():G.habis?bukaHabis():G.month===1&&!G.bu
 $('new').onclick=()=>{if(tahanAkun())return;if(!$('cont').hidden&&!sure){sure=true;const ak=WAJIB&&AKUN.st==='masuk';if(ak)kirimA();$('new').innerHTML='Yakin? Ketuk lagi untuk hapus progres'+(ak?'<small>Rekor klasemenmu tidak ikut terhapus</small>':'');$('new').classList.add('ykn');return}const s=G.dseen,kb=G.kbr,lg=G.lg;JALAN=null;G=fresh(G.runs);G.dseen=s;G.kbr=kb;G.lg=lg;D=null;buildPage()};
 mulaiAkun();
 let last=0,hudT=0;function loop(t){const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
- if(mode==='play'&&R&&!paused){if(!beku)for(let i=0;i<speed&&mode==='play'&&!paused;i++)step(dt);if(hintT>0&&(hintT-=dt)<=0)hint('');
+ if(mode==='play'&&R&&!paused){if(!beku){for(let i=0;i<laju()&&mode==='play'&&!paused;i++)step(dt);if(mode==='play')tombolLaju()}if(hintT>0&&(hintT-=dt)<=0)hint('');
   if(mode==='play'){const h=Math.floor(R.hour);$('when').textContent=`${diMana()}, mgg ${R.week+1}, ${String(h).padStart(2,'0')}.00`;$('day').firstElementChild.style.transform=`scaleX(${Math.min(1,R.t/R.end)})`;
    detakJ(dt);if((hudT+=dt)>.4){hudT=0;hud();pasar();if(kunci()!==trayKey)tray();arusKas()}}}
  if(mode==='play'||mode==='title'||mode==='lihat')adegan(beku||paused?0:dt||.016);requestAnimationFrame(loop)}

@@ -280,6 +280,7 @@ body.pita{--pita:26px}body.pita.ktk{--pita:42px}body.pita #awan{border-bottom:2p
 .tk .klj{margin:12px 0 0;font-size:15px;color:#fff}.tk .klj+.kl{margin:6px 0 0}.tk .klx{margin:5px 0 0!important;font-size:13px!important;color:#aab3c3}.tk .klx+p{margin-top:14px}
 .onl{display:inline-block;margin-left:1px;padding:1px 8px 1px 7px;border-radius:9px;background:#0b7a43;color:#fff;font:600 13px/1.45 Lexend,system-ui,sans-serif;vertical-align:1px;white-space:nowrap}.onl::before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#7dffb4;vertical-align:1px}.onl.br{background:#efe6cf;color:#4a5470}.onl.br::before{background:#9aa3b5}h2 .onl{font-size:14px;vertical-align:5px}
 .smb{margin:14px 0 16px;padding:13px 15px 12px;border-radius:14px;background:#fff;border:1.5px solid #ecdfc6}.smb h3{margin:0 0 4px;font-size:16px}.smb ul{list-style:none;margin:0;padding:0}.smb li{padding:8px 0 7px}.smb li+li{border-top:1.5px solid #f1e7d2}.smb li div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.smb li strong{min-width:0;overflow-wrap:anywhere}.smb li b{flex:none;color:#0b7a43}.smb li.rg b{color:var(--red)}.smb li.bg b{color:var(--mut);font-weight:500;font-size:14px}.smb li i{display:block;height:7px;margin:5px 0 4px;border-radius:4px;background:#0b7a43}.smb li.rg i{background:var(--red)}.smb li small{color:var(--mut);font-size:14px}.smb p{margin:6px 0 0;font-size:15px}
+#ktl #spd.tahan{background:#fff;color:#14213d;box-shadow:0 0 0 2px var(--yel),0 3px 0 2px #a4650a}
 </style></head><body>
 <div id="app" class="home">
  <canvas id="cv"></canvas>
@@ -1923,6 +1924,11 @@ const GANGGU=[
 const peluangG=g=>.065+Math.min(.05,g.month*.006),lamaG=g=>g.up.resep?3.6:7;
 function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd(g.b||'bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
 function ketukG(c,i){snd('pel');if(--c.tap>0)return;c.st='open';c.t=.15;R.log.beres++;semuaPuas(.3);say(c.gg.y);float(i,'Beres!','#b9f6ca',18)}
+// ---------- 2x dan 3x hanya mempercepat waktu menunggu. Selama ada yang harus diketuk (court macet, court rusak, parkir liar), waktunya kembali 1x,
+// supaya kesempatan menjawabnya sama dan hasil bulannya tidak lebih buruk daripada main 1x
+const perluKetuk=()=>!!R&&(R.courts.some(c=>c.st==='gg'||c.st==='fix'&&!G.up.udin)||R.van>0&&R.t<R.vanT+7);
+const laju=()=>speed>1&&perluKetuk()?1:speed;
+function tombolLaju(){const l=laju(),b=$('spd'),t=l+'x';if(b.textContent!==t)b.textContent=t;b.classList.toggle('tahan',l<speed);if(l<speed&&!G.kenal.laju){G.kenal.laju=1;hint(`Dilambatkan dulu. Beres diketuk, lanjut ${speed}x`,5)}}
 // tulisan di atas court juga bisa diketuk, tidak hanya court-nya
 function kenaBalon(x,y){let k=-1,d=1e9;R.courts.forEach((c,i)=>{if(c.st!=='gg'&&c.st!=='fix')return;const[a,b]=lot(i),p=P(a+5,b+10,5.4),j=Math.abs(y-p[1])*2.5+Math.abs(x-Math.max(60,Math.min(W-60,p[0])));if(Math.abs(y-p[1])<19&&j<95&&j<d){d=j;k=i}});return k}
 function jalanG(c,dt){R.log.macet+=dt;if((c.t-=dt)>0)return;c.st='open';c.t=.2;semuaPuas(-.7);if(!G.up.resep)say(c.gg.x)}
@@ -4300,7 +4306,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 <script>// versi.js
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi dibuka, paling sering tiap 5 menit; di sana progres sudah tersimpan.
-const VERSI='030bede35246',VB={t:Date.now(),ada:false};
+const VERSI='4f85d0be4597',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 async function cekVersi(){if(!WAJIB)return;if(VB.ada)return pitaVersi();if(Date.now()-VB.t<3e5)return;VB.t=Date.now();
@@ -4766,7 +4772,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
   else if((c.t-=dt)<=0)c.st='open'});
  const lebih=full?0:Math.max(0,D-G.courts);R.log.tolak+=lebih*dt*H/2/R.end;R.crowd+=((full?11:jalan('eksib')?7:jalan('komunitas')?5:1)+Math.min(8,D*1.2+lebih*4)-1-R.crowd)*Math.min(1,dt*1.5);R.lb+=lebih*dt;R.lt+=dt;
  for(const w of R.walk)w.t+=dt*1.5;R.walk=R.walk.filter(w=>w.t<1);
- if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;snd('klakson');hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
+ if(R.t>R.vanAt){R.vanAt=1e9;R.van=4;R.vanT=R.t;snd('klakson');hint('Tukang parkir liar balik lagi! Ketuk orangnya',4)}
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return undi(pakRT)}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return undi(()=>tandingJr(R.jrQ.shift()));if(R.tg&&R.t>R.tg.at[0])return undi(tanyaT);
@@ -4890,7 +4896,7 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='play'||!R||paused)return;const 
  if(G.papan){const[a,b]=PAPAN(),p=P(a+2.8,b,4.5);if(Math.abs(x-p[0])<30&&Math.abs(y-p[1])<U*4+14)return bukaPapan()}
  if(i===G.courts&&!c)hint('Kavling dijual. Beli di tab Bangun akhir bulan',2.5)});
 const tarif=v=>{G.price=lim(G.price+v,100,700);hud();pasar();snd('pok')};$('tm').onclick=()=>tarif(-10);$('tp').onclick=()=>tarif(10);
-$('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('spd').textContent=speed+'x'};
+$('puas').onclick=bukaPuas;$('tgt').onclick=()=>bukaTujuan();$('dompet').onclick=()=>{if(mode==='play')bukaUtang()};$('spd').onclick=()=>{speed=speed===1?2:speed===2?3:1;R?tombolLaju():$('spd').textContent=speed+'x'};
 $('mute').onclick=gantiSu;mulaiSu();
 function jeda(v){if(mode!=='play')return;beku=v;lapisJeda()}
 // lapisan transparan saat dijeda; tarif tetap di atasnya supaya bisa diatur
@@ -4905,7 +4911,7 @@ $('cont').onclick=()=>JALAN?lanjutJalan():G.habis?bukaHabis():G.month===1&&!G.bu
 $('new').onclick=()=>{if(tahanAkun())return;if(!$('cont').hidden&&!sure){sure=true;const ak=WAJIB&&AKUN.st==='masuk';if(ak)kirimA();$('new').innerHTML='Yakin? Ketuk lagi untuk hapus progres'+(ak?'<small>Rekor klasemenmu tidak ikut terhapus</small>':'');$('new').classList.add('ykn');return}const s=G.dseen,kb=G.kbr,lg=G.lg;JALAN=null;G=fresh(G.runs);G.dseen=s;G.kbr=kb;G.lg=lg;D=null;buildPage()};
 mulaiAkun();
 let last=0,hudT=0;function loop(t){const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
- if(mode==='play'&&R&&!paused){if(!beku)for(let i=0;i<speed&&mode==='play'&&!paused;i++)step(dt);if(hintT>0&&(hintT-=dt)<=0)hint('');
+ if(mode==='play'&&R&&!paused){if(!beku){for(let i=0;i<laju()&&mode==='play'&&!paused;i++)step(dt);if(mode==='play')tombolLaju()}if(hintT>0&&(hintT-=dt)<=0)hint('');
   if(mode==='play'){const h=Math.floor(R.hour);$('when').textContent=`${diMana()}, mgg ${R.week+1}, ${String(h).padStart(2,'0')}.00`;$('day').firstElementChild.style.transform=`scaleX(${Math.min(1,R.t/R.end)})`;
    detakJ(dt);if((hudT+=dt)>.4){hudT=0;hud();pasar();if(kunci()!==trayKey)tray();arusKas()}}}
  if(mode==='play'||mode==='title'||mode==='lihat')adegan(beku||paused?0:dt||.016);requestAnimationFrame(loop)}

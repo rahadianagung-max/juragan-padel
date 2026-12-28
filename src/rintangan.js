@@ -33,6 +33,11 @@ const GANGGU=[
 const peluangG=g=>.065+Math.min(.05,g.month*.006),lamaG=g=>g.up.resep?3.6:7;
 function ganggu(c){const L=GANGGU.filter(x=>!x.w||x.w()),g=one(L);c.st='gg';c.players=[];c.gg=g;c.tap=g.k;c.t=lamaG(G);R.log.nGg++;snd(g.b||'bad');say(g.a);if(!G.kenal.gg){G.kenal.gg=1;hint('Court macet! Ketuk court-nya sampai beres',5)}}
 function ketukG(c,i){snd('pel');if(--c.tap>0)return;c.st='open';c.t=.15;R.log.beres++;semuaPuas(.3);say(c.gg.y);float(i,'Beres!','#b9f6ca',18)}
+// ---------- 2x dan 3x hanya mempercepat waktu menunggu. Selama ada yang harus diketuk (court macet, court rusak, parkir liar), waktunya kembali 1x,
+// supaya kesempatan menjawabnya sama dan hasil bulannya tidak lebih buruk daripada main 1x
+const perluKetuk=()=>!!R&&(R.courts.some(c=>c.st==='gg'||c.st==='fix'&&!G.up.udin)||R.van>0&&R.t<R.vanT+7);
+const laju=()=>speed>1&&perluKetuk()?1:speed;
+function tombolLaju(){const l=laju(),b=$('spd'),t=l+'x';if(b.textContent!==t)b.textContent=t;b.classList.toggle('tahan',l<speed);if(l<speed&&!G.kenal.laju){G.kenal.laju=1;hint(`Dilambatkan dulu. Beres diketuk, lanjut ${speed}x`,5)}}
 // tulisan di atas court juga bisa diketuk, tidak hanya court-nya
 function kenaBalon(x,y){let k=-1,d=1e9;R.courts.forEach((c,i)=>{if(c.st!=='gg'&&c.st!=='fix')return;const[a,b]=lot(i),p=P(a+5,b+10,5.4),j=Math.abs(y-p[1])*2.5+Math.abs(x-Math.max(60,Math.min(W-60,p[0])));if(Math.abs(y-p[1])<19&&j<95&&j<d){d=j;k=i}});return k}
 function jalanG(c,dt){R.log.macet+=dt;if((c.t-=dt)>0)return;c.st='open';c.t=.2;semuaPuas(-.7);if(!G.up.resep)say(c.gg.x)}
