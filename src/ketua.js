@@ -214,4 +214,4 @@ const INTRIK=[
   ['Biarkan saja',0,-5,12,[-1,-8,2,-2],'Semua bola timmu masuk, termasuk yang mendarat di parkiran.']]}];
 // babak lanjutan program bulan ini (R.ktE) didahulukan; kalau tidak ada, satu intrik yang belum pernah muncul di masa jabatan ini
 function intrikKt(){const k=ktG(),e=R&&R.ktE;if(e&&AGENDA[e]){R.ktE='';return adeganPd(AGENDA[e],e)}
- const sah=d=>(!d.l||d.l===k.l)&&(!d.when||d.when());let P=INTRIK.filter(d=>sah(d)&&!k.seen.includes(d.k));if(!P.length){k.seen=[];P=INTRIK.filter(sah)}const d=P.find(x=>x.when)||one(P);k.seen.push(d.k);return adeganPd(d)}
+ const sah=d=>(!d.l||d.l===k.l)&&(!d.when||d.when());let P=INTRIK.filter(d=>sah(d)&&!k.seen.includes(d.k));if(!P.length)P=[...INTRIK.filter(sah)].sort((a,b)=>k.seen.lastIndexOf(a.k)-k.seen.lastIndexOf(b.k)).slice(0,3);const d=P.find(x=>x.when&&!k.seen.includes(x.k))||one(P);k.seen=k.seen.filter(x=>x!==d.k);k.seen.push(d.k);return adeganPd(d)}

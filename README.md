@@ -53,6 +53,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/drama4.js`: drama karyawan, sponsor, dan turnamen
 - `src/drama6.js`: drama dari masukan pemilik game (coach dan murid, pencari sultan, cedera, EO bingung, ibu ambisius, kejutan ulang tahun, pemburu hadiah)
 - `src/drama7.js`: drama yang mengenalkan fitur Trekkr, Academy, dan turnamenpadel.com lewat kejadian lucu. Fitur yang disebut harus benar-benar ada
+- `src/putar.js`: satu daftar putaran (`G.dseen`) untuk semua cerita: yang belum pernah keluar didahulukan, lalu yang paling lama tidak muncul. Juga berisi ragam teks boikot, penggemar, kas cabang, Court-porasi Raya, dan delapan drama turnamen tambahan. Cerita baru cukup lewat `pilihP`/`ragam`, jangan membuat catatan terpisah
 - `src/daerah.js`: komentar pemain cabang dalam bahasa daerah beserta artinya
 - `src/turun.js`: pemain memegang cabang sendiri sementara, pusat dijaga manajer
 - `src/tujuan.js`: target pemain

@@ -11,8 +11,8 @@ const bisaSidak=v=>!G.pst&&!v.buka&&G.sdk!==G.month&&G.cash>=RW.c&&rawatC(v)<RW.
 const SIDAK=['Kamu datang tanpa kabar. Manajernya mendadak menyapu, sapunya masih berlabel harga.','Kamu menyamar jadi pelanggan. Ketahuan, karena cuma kamu yang membaca papan aturan.','Rapat 20 menit, ngopi 2 jam. Anehnya semua langsung bekerja.','Kamu menemukan laci berisi 40 kunci loker. Lokernya cuma 12.'];
 function sidakC(i){const v=G.cab[i];if(!bisaSidak(v))return;const a=rawatC(v);money(-RW.c);G.sdk=G.month;v.rw=Math.min(RW.mentok,a+RW.sidak);v.rwA=0;ukur('sidak',{kota:v.k});snd('seru');gambarRencana();ask(`Sidak di ${KOTA[v.k].n}`,one(SIDAK),[['Pulang sebelum macet',()=>`Perhatian owner naik dari ${persenC(a)} ke ${persenC(v.rw)}. Sidak cuma bisa sampai ${persenC(RW.mentok)}. Lebih dari itu, kamu harus ambil alih sendiri.`]])}
 // kabar sekali saat perhatian jatuh; true kalau dialognya muncul
-function kabarLalai(){const v=G.cab.find(v=>!v.buka&&v.umur&&v!==cabKu()&&!v.rwA&&rawatC(v)<RW.lalai);if(!v||G.pst)return false;v.rwA=1;const K=KOTA[v.k],M=MGR[v.m];
- ask(`${M.n} mulai mengaku owner`,`Bio Instagram-nya: "Founder & CEO, Padel ${K.n}". Court kosong tetap menyala, bola hilang dicatat sebagai "sedekah", dan pemain mulai lupa siapa kamu.`,[
-  [`Sidak besok pagi (${rp(RW.c)})`,()=>{money(-RW.c);G.sdk=G.month;v.rw=Math.min(RW.mentok,rawatC(v)+RW.sidak);v.rwA=0;return`Bio-nya diganti jadi "Tim Padel ${K.n}". Perhatian owner naik ke ${persenC(v.rw)}, tapi luntur lagi kalau kamu tidak pernah ke sana.`}],
-  ['Telepon dan marahi',()=>{v.rw=Math.min(1,rawatC(v)+.04);return'Dia menjawab "siap" sebelas kali. Kamu tidak yakin dia mendengar satu pun.'}],
-  ['Percayakan saja, sudah digaji',()=>`Dia terharu, lalu mencetak kartu nama baru. Kalau mau diselamatkan, ambil alih ${K.n} dari tab Bangun.`]],{w:['Tim HRD','Mas Udin'],s:['Saya founder-nya','Lho, Bos siapa?']});return true}
+function kabarLalai(){const v=G.cab.find(v=>!v.buka&&v.umur&&v!==cabKu()&&!v.rwA&&rawatC(v)<RW.lalai);if(!v||G.pst||G.month-(G.lalM??-9)<4)return false;v.rwA=1;G.lalM=G.month;const K=KOTA[v.k],M=MGR[v.m],Q=ragam('ow',LALAI)(K.n,M.n);
+ ask(Q.t,Q.b,[
+  [`Sidak besok pagi (${rp(RW.c)})`,()=>{money(-RW.c);G.sdk=G.month;v.rw=Math.min(RW.mentok,rawatC(v)+RW.sidak);v.rwA=0;return`${Q.h[0]} Perhatian owner naik ke ${persenC(v.rw)}, tapi luntur lagi kalau kamu tidak pernah ke sana.`}],
+  ['Telepon dan marahi',()=>{v.rw=Math.min(1,rawatC(v)+.04);return Q.h[1]}],
+  ['Percayakan saja, sudah digaji',()=>`${Q.h[2]} Kalau mau diselamatkan, ambil alih ${K.n} dari tab Bangun.`]],{w:['Tim HRD','Mas Udin'],s:Q.s});return true}

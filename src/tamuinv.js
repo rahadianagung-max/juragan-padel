@@ -87,5 +87,5 @@ const TAMUI=[
 // dipanggil dari event(): true kalau beliau datang. Cerita yang sama libur setahun, dan sebab yang terakhir dihindari kalau ada sebab lain
 function tamuInv(){if(G.pst||G.month<3||!G.invT||!(G.pinjam&&G.pinjam.inv)||sultanK()||G.month-G.invK<TMI.jeda)return false;
  const S=G.invS=(G.invS||[]).filter(x=>G.month-x.m<TMI.ulang),ada=TAMUI.filter(x=>!S.some(y=>y.k===x.k)&&SEBAB[x.s].ya()&&(!x.when||x.when())),sg=ada.filter(x=>SEBAB[x.s].sg);
- if(!ada.length||!sg.length&&Math.random()>TMI.biasa)return false;const L=sg.length?sg:ada,akhir=S.length?TAMUI.find(x=>x.k===S.at(-1).k).s:'',lain=L.filter(x=>x.s!==akhir),x=one(lain.length?lain:L),d=x.buat();
+ if(!ada.length||!sg.length&&Math.random()>TMI.biasa)return false;const L=sg.length?sg:ada,akhir=S.length?TAMUI.find(x=>x.k===S.at(-1).k).s:'',lain=L.filter(x=>x.s!==akhir),x=pilihP(lain.length?lain:L,x=>'i:'+x.k),d=x.buat();catatP('i:'+x.k);
  S.push({k:x.k,m:G.month});G.invK=G.month;ukur('investor',{aksi:'tamu',sebab:x.s,cerita:x.k});ask(d.t,d.b,d.o.map(([l,f])=>[l.replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt'),f]),{w:d.w,s:d.s});return true}
