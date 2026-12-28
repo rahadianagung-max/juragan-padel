@@ -6,7 +6,7 @@ const tanpaHarga=s=>s.replace(/\s*\((aturan tetap|\+?Rp)[^)]*\)$/,'');
 // pilih: pilihan yang sudah diambil, atau kosong kalau pemain minta pendapat dulu. Batas postingan Threads 500 huruf, link dihitung terpisah
 function teksT(d,t,b,opsi,pilih){const A='POV: kamu punya lapangan padel.\n\n',i=`${t}${/[.!?"]$/.test(t)?'':'.'}\n${b}\n\n`;
  const L=opsi.map((o,n)=>`${n+1}. ${tanpaHarga(o)}`).join('\n'),z=pilih?`Aku pilih: ${tanpaHarga(pilih)}.\nKalau kamu?`:`${L}\n\nKamu pilih yang mana?`,s=(A+i+z).replace(/\u00a0/g,' ');return s.length<=440?s:(i+'Kamu bakal gimana?').replace(/\u00a0/g,' ')}
-const linkT=(d,s)=>`https://www.threads.com/intent/post?text=${encodeURIComponent(s)}&url=${encodeURIComponent(ALAMAT+'d/'+d.k)}&tag=padel`;
+const linkT=(d,s)=>linkThr(s,ALAMAT+'d/'+d.k);
 function tombolT(m,d,t,b,opsi,pilih,tempat){const a=document.createElement('a');a.className=pilih?'btn thr':'ak-x thr-t';a.textContent=pilih?'Share drama ini ke Threads':'Tanya warga Threads dulu';a.href=linkT(d,teksT(d,t,b,opsi,pilih));a.target='_blank';a.rel='noopener';a.onclick=()=>ukur('bagikan',{cara:'threads',tempat,drama:d.k});m.append(a)}
 
 // ---- yang datang dari link: satu drama utuh, tanpa menyentuh progres siapa pun

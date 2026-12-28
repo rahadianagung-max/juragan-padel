@@ -118,7 +118,7 @@ function gambarLg(atas){const y=!atas&&$('lgM')?$('akun').firstChild.scrollTop:0
  on('[data-tr]',b=>keAtur({v:G.rival[+b.dataset.tr]}));on('[data-to]',b=>keAtur({c:LG.d.calon.find(c=>c.kode===b.dataset.to)}));on('[data-tj]',b=>keAtur({l:cari(b.dataset.tj)}));on('[data-tu]',b=>keHasil(cari(b.dataset.tu)));
  on('[data-tz]',()=>{snd('pok');delete bukuLg().j;save();gambarLg()});on('[data-tx]',b=>aksiLg({p_aksi:'tolak',p_id:+b.dataset.tx},b));on('[data-tb]',b=>aksiLg({p_aksi:'batal',p_id:+b.dataset.tb},b));
  const pilih=q=>{snd('pok');gambarLg();const f=A.querySelector(q);if(f)f.focus({preventScroll:true})};on('[data-ts]',b=>{const[i,j]=b.dataset.ts.split(',');LG.p.a[+i]=j;pilih(`[data-ts="${b.dataset.ts}"]`)});on('[data-tt]',b=>{LG.p.t=+b.dataset.tt;pilih(`[data-tt="${b.dataset.tt}"]`)});
- if($('lgS'))$('lgS').onclick=e=>kirimT(e.currentTarget);if($('lgT')){$('lgT').href=`https://www.threads.com/intent/post?text=${encodeURIComponent(teksLg())}&url=${encodeURIComponent(ALAMAT+'?dari=threads')}&tag=padel`;$('lgT').onclick=()=>ukur('bagikan',{cara:'threads',tempat:'tantang'})}}
+ if($('lgS'))$('lgS').onclick=e=>kirimT(e.currentTarget);if($('lgT')){$('lgT').href=linkThr(teksLg(),ALAMAT+'?dari=threads');$('lgT').onclick=()=>ukur('bagikan',{cara:'threads',tempat:'tantang'})}}
 function keUtama(){Object.assign(LG,{v:'utama',t:null,p:null,l:null,h:null,ket:''});if(LG.d)catatT(1);else gambarLg(1)}
 function keAtur(t){snd('pok');Object.assign(LG,{v:'atur',t,p:{a:['','',''],t:null},h:null,ket:''});gambarLg(1)}
 function keHasil(l,h){Object.assign(LG,{v:'hasil',l,t:null,p:null,h:h||null,ket:''});gambarLg(1)}
