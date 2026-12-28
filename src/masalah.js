@@ -50,6 +50,3 @@ function efekM(x,L){const p=MASALAH[x.k],v=n=>Math.round(n*kuatM(x,L)*100),o=[];
 const sisaKas=L=>G.cash-L.reduce((s,k)=>s+hargaBuka(k),0);
 function pasangMasalah(L){$('plan').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.ms.split('.').map(Number),x=G.mas[i],[,c,f,h,t]=MASALAH[x.k].o[j],v=c();if(v>sisaKas(L)||t&&x.a)return;
  money(-v);f();if(t){x.a=1;x.m=G.month}else G.mas.splice(i,1);HSL={n:`${MASALAH[x.k].n}: ${v>0?rp(-v):v<0?'+'+rp(-v):t?'ditunda':'beres'}`,h};BKA['u:m'+x.k]=0;snd(t?'pok':'seru');gambarRencana()})}
-// investor yang menghitung balik modal di kertas tisu
-EVENTS.push({k:'roi',t:'Investor hitung balik modal',b:'"Dua tahun balik modal, kan?" Hitungannya ditulis di tisu. Di situ tidak ada listrik, gaji, perawatan, atau hujan.',when:()=>G.inv>0&&!G.owe,
- o:[['Tunjukkan hitungan yang jujur',()=>{nama(-2);return'Dia diam lama, lalu minta tisu baru. Setidaknya sekarang listrik sudah ditulis.'}],['Janji dua tahun, minta tambahan (+Rp30 jt)',()=>{talang(30,8);return'Kas +Rp30 jt. Lima bulan ke depan dipotong Rp8 jt per bulan, dan tisunya dilaminating.'}]]});

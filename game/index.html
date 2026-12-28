@@ -445,14 +445,12 @@ const EVENTS=[ // when: syarat muncul; tiap pilihan mengembalikan kalimat hasil
   o:[['Bayar ekstra Rp20 jt',()=>{const b=Math.min(20,G.mertua);G.mertua-=b;money(-b);return'Kamu dibolehkan nambah rendang.'}],['Alihkan ke topik cucu',()=>{rate(-.03);return'Salah topik. Makan malamnya jadi tiga jam.'}]]},
  {k:'bank',t:'Orang bank mampir',b:'Dia bilang cuma mau ngopi. Dia juga memotret court dari empat sudut, seperti mau dijual.',when:()=>G.bank>0,
   o:[['Traktir kopi dan tunjukkan laporan',()=>{money(-1);if(G.rating>=4)return'"Bagus, Pak/Bu. Mau tambah limit?" Kamu lari pelan-pelan.';return'Dia mengangguk sambil mencatat. Catatannya panjang.'}],['Pura-pura jadi pelanggan',()=>'Dia tetap manggil nama lengkapmu. Dengan gelar.']]},
- {k:'invmtg',t:'Investor minta rapat dadakan',b:'"Aku lihat di TikTok, padel sebelah pakai robot. Kita kapan? Oh iya, nama tempatnya ganti jadi Padel Verse ya."',when:()=>G.inv>0&&G.merek!=='Padel Verse',
-  o:[['Ganti nama demi modal',()=>{const o=merek();G.merek='Padel Verse';rate(-.08);money(25);return`${o} resmi jadi Padel Verse. Investor senang dan nambah Rp25 jt, pelanggan nyasar. Namanya bisa diganti lagi di tab Klub.`}],['Kirim grafik yang naik',()=>'Sumbu Y-nya tidak ditulis. Dia puas sekali.']]},
  {k:'stok',t:'Stok raket nyangkut',b:'40 raket warna salmon belum laku. Katanya bulan lalu salmon lagi tren.',when:()=>G.up.toko,
   o:[['Obral',()=>{money(-8);rate(.05);return'Habis dalam sehari. Sekarang semua orang nanya warna salmon.'}],['Sebut "limited edition"',()=>{money(18);return'Harganya naik 30% dan langsung diantre reseller.'}]]},
  {k:'refund',t:'Kalah, minta refund',b:'Seorang bapak kalah 0-6 dan yakin penyebabnya adalah angin. Ini lapangan berkaca.',
   o:[['Refund setengah',()=>{money(-5);rate(.06);return'Bintang lima: "Anginnya masih salah, tapi adminnya ramah."'}],['Kasih kaca buat ngaca',()=>{rate(-.08);return'Dia nulis ulasan 14 paragraf. Ada daftar pustakanya.'}]]},
  {k:'investor',t:'Pinjaman dari grup WA',b:'"Bro, padel itu nggak akan pernah jenuh. Aku pinjemin 50 juta, kamu balikin 70 kapan-kapan."',
-  o:[['Ambil duitnya',()=>{talang(50,14);return'Kas +Rp50 jt. Lima bulan ke depan dipotong Rp14 jt per bulan.'}],['Tolak halus',()=>'Dia akhirnya buka kedai mochi. Tutup hari Kamis.']],when:()=>!G.owe},
+  o:[['Ambil duitnya',()=>{talang(50,14);return'Kas +Rp50 jt. Lima bulan ke depan dipotong Rp14 jt per bulan.'}],['Tolak halus',()=>'Dia akhirnya buka kedai mochi. Tutup hari Kamis.']],when:()=>!G.owe&&G.cash<2*biayaTetap()},
  {k:'pejabat',t:'Rombongan pejabat mau main',b:'Ajudan: "Bapak mau main sore ini. Gratis ya, nanti Bapak foto di sini. Kuitansinya tetap dibuat, ditulis dua kali lipat."',
   o:[['Bayar sesuai tarif, kuitansi asli',()=>{money(9);rate(.05);return'Mereka bayar. Ajudannya kaget sendiri.'}],['Kasih gratis, tanpa kuitansi',()=>{money(-9);warga(-15);return'Fotonya dipajang. Warga mendadak sungkan protes.'}]]},
  {k:'tujuhbelas',t:'Proposal dari karang taruna',b:'Isinya: lomba balap karung, konsumsi, dan pos "dan lain-lain" sebesar 80 persen.',
@@ -1497,8 +1495,11 @@ const SABAR={tegur:3,kudeta:6};
 function hitungInv(setor){if(!G.invW||G.invT!=='bagi'||sultanK())return;G.invR=setor>0?0:(G.invR||0)+1;if(setor>0)G.invJ=0}
 const marahInv=()=>G.invW&&G.invT==='bagi'&&!balikW(G)&&!sultanK()?G.invR||0:0;
 const sisaSabar=()=>SABAR.kudeta-marahInv();
-function cekInv(){if(G.invC===G.month)return false;const n=marahInv();if(n<SABAR.tegur)return false;G.invC=G.month;if(n>=SABAR.kudeta)return kudetaInv();if(n!==SABAR.tegur||G.invJ)return false;G.invJ=1;ukur('investor',{aksi:'ditegur',bulan:G.month});snd('bad');
- ask('Om Investor minta ketemu',`"Sudah ${n} bulan saya tidak terima setoran. Saya buka laporanmu, isinya foto senja di court 1." Beliau tidak marah. Beliau cuma menaruh proposal dari orang yang mau membeli tempat ini.\n\nKalau ${SABAR.kudeta} bulan beruntun tanpa setoran, kamu diganti.`,[
+const TEGUR=[n=>`"Sudah ${n} bulan saya tidak terima setoran. Istri saya mengira saya bohong soal punya lapangan padel." Beliau minta dibuatkan surat keterangan, lengkap dengan stempel.`,
+ n=>`"Sudah ${n} bulan saya tidak terima setoran. Saya buka laporanmu, isinya foto senja di court 1." Beliau tidak marah. Beliau cuma menaruh proposal dari orang yang mau membeli tempat ini.`,
+ n=>`Om Investor datang membawa kalkulator dan kursi lipat sendiri. "${n} bulan tanpa setoran. Saya duduk di sini sampai ada yang masuk." Sejauh ini yang masuk baru kucing.`];
+function cekInv(){if(G.invC===G.month)return false;const n=marahInv();if(n<SABAR.tegur)return false;G.invC=G.month;if(n>=SABAR.kudeta)return kudetaInv();if(n!==SABAR.tegur||G.invJ)return false;G.invJ=1;G.invK=G.month;ukur('investor',{aksi:'ditegur',bulan:G.month});snd('bad');
+ ask('Om Investor minta ketemu',`${TEGUR[(G.invV=(G.invV||0)+1)%TEGUR.length](n)}\n\nKalau ${SABAR.kudeta} bulan beruntun tanpa setoran, kamu diganti.`,[
   ['Tunjukkan rencana program bulan ini',()=>{G.invR=n-1;semuaPuas(1);return'Untuk pertama kalinya beliau mengangguk. "Nah, ini baru klub olahraga. Yang kemarin itu kos-kosan pakai kaca." Kamu dapat tambahan waktu sebulan. Sekarang programnya harus benar-benar jalan.'}],
   ['Ajak beliau main, biar jatuh cinta lagi (Rp5 jt)',()=>{money(-5);if(Math.random()<.5){G.invR=n-1;return'Beliau menang 6-4 dan pulang dengan senang. Kamu dapat tambahan waktu sebulan. Lawannya sudah kamu titipi pesan.'}return'Beliau kalah 6-0, lalu bertanya berapa biaya court ini per jam, berapa yang kosong, dan kenapa. Kesabarannya tidak bertambah.'}],
   ['Bilang pasar lagi lesu',()=>'"Lapangan sebelah penuh." Kalian berdua menoleh ke jendela. Memang penuh.']],{w:['Om Investor','Juragan'],s:['Setoran saya mana?','Lagi otw, Om']});return true}
@@ -2007,9 +2008,99 @@ function efekM(x,L){const p=MASALAH[x.k],v=n=>Math.round(n*kuatM(x,L)*100),o=[];
 const sisaKas=L=>G.cash-L.reduce((s,k)=>s+hargaBuka(k),0);
 function pasangMasalah(L){$('plan').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.ms.split('.').map(Number),x=G.mas[i],[,c,f,h,t]=MASALAH[x.k].o[j],v=c();if(v>sisaKas(L)||t&&x.a)return;
  money(-v);f();if(t){x.a=1;x.m=G.month}else G.mas.splice(i,1);HSL={n:`${MASALAH[x.k].n}: ${v>0?rp(-v):v<0?'+'+rp(-v):t?'ditunda':'beres'}`,h};BKA['u:m'+x.k]=0;snd(t?'pok':'seru');gambarRencana()})}
-// investor yang menghitung balik modal di kertas tisu
-EVENTS.push({k:'roi',t:'Investor hitung balik modal',b:'"Dua tahun balik modal, kan?" Hitungannya ditulis di tisu. Di situ tidak ada listrik, gaji, perawatan, atau hujan.',when:()=>G.inv>0&&!G.owe,
- o:[['Tunjukkan hitungan yang jujur',()=>{nama(-2);return'Dia diam lama, lalu minta tisu baru. Setidaknya sekarang listrik sudah ditulis.'}],['Janji dua tahun, minta tambahan (+Rp30 jt)',()=>{talang(30,8);return'Kas +Rp30 jt. Lima bulan ke depan dipotong Rp8 jt per bulan, dan tisunya dilaminating.'}]]});
+</script>
+<script>// tamuinv.js
+// ---------- kunjungan Om Investor: datang karena ada sebabnya, dan ucapannya menyebut angka bulan lalu
+// Hanya untuk modal bagi hasil. G.invK bulan kunjungan terakhir, G.invS cerita yang sudah keluar [{k,m}], G.upB fasilitas yang baru dibeli {k,m}, G.invL kekalahan tanding terakhir {n,m}
+const TMI={jeda:4,ulang:12,biasa:.45},rgL=()=>rp(Math.abs(Math.round(G.netL||0))),isiL=()=>Math.round((G.occL||0)*100)+'%';
+const puasI=(...v)=>{const p=puasG();GK.forEach((g,i)=>p[g]=lim(p[g]+v[i],3,99));sinkron()},kasI=j=>{G.cash+=j;hud()}; // uang investor bukan laba
+const untungI=()=>Math.max(40,12*G.courts),barengI=x=>!!x&&G.month-x.m<=1;
+// sebab: sg 1 = segera disampaikan, selain itu menunggu kebetulan supaya tidak datang tiap jeda habis
+const SEBAB={
+ kalah:{sg:1,ya:()=>barengI(G.invL)},mewah:{sg:1,ya:()=>barengI(G.upB)&&!!UPS.find(u=>u.k===G.upB.k)},
+ hampir:{sg:1,ya:()=>G.invT==='bagi'&&!!G.invW&&sisaW(G)>0&&G.pinjam.bagi>=.85*G.pinjam.inv},
+ tekor:{ya:()=>G.netL<-5},sepi:{ya:()=>G.occL<.4},tipis:{ya:()=>G.netL>0&&G.netL<untungI()},untung:{ya:()=>G.netL>=untungI()}};
+const ALASK={makassar:'Sekalian makan coto.',bandung:'Istri saya sudah pesan jaket.',jakarta:'Saya butuh alasan pakai jas.',surabaya:'Saya kuat rawonnya, belum tentu panasnya.',bali:'Istri saya sudah pesan vila.'};
+// kota yang belum dibuka; kalau semuanya sudah, beliau mulai melirik luar negeri
+function kotaI(){const L=Object.keys(KOTA).filter(k=>k!==kotaAsal()&&!G.cab.some(v=>v.k===k)),k=one(L);return k?[KOTA[k].n,ALASK[k]]:['Madrid','Kota sini sudah habis kita buka.']}
+const kecilI=s=>s[0].toLowerCase()+s.slice(1),fasI=()=>UPS.find(u=>u.k===G.upB.k);
+const TAMUI=[
+ {k:'kota',s:'untung',buat(){const[K,a]=kotaI();return{t:`"Kapan kita buka di ${K}?"`,b:`Bulan lalu untung ${rgL()}. Om Investor belum duduk, tapi sudah menggambar peta di tisu. "Kapan kita buka di ${K}? ${a}"`,w:['Om Investor','Juragan'],s:[`${K}, kapan?`,'Duduk dulu, Om'],o:[
+  ['Buatkan hitungannya (Rp4 jt)',()=>{money(-4);nama(3);return`Kesimpulannya: ${K} itu jauh. Beliau puas sekali, karena kesimpulannya dijilid. ${siapCabang()?'Syarat cabangmu sudah lengkap.':'Syarat cabangmu belum lengkap.'}`}],
+  ['Ajak beliau main dulu di sini',()=>{puasI(1,-4,5,-1);return`Beliau main 20 menit. Bolanya sampai di ${K} duluan.`}],
+  ['"Kalau court di sini sudah penuh"',()=>{puasI(1,3,-1,-4);return'Beliau mengangguk, lalu menghitung kursi kosong satu per satu. Keras-keras, di depan member.'}]]}}},
+ {k:'patung',s:'untung',buat:()=>({t:'Om Investor minta patung',b:`Untung ${rgL()} bulan lalu. "Menurut saya lobi ini masih kurang satu hal." Kamu menebak dispenser. Ternyata maksudnya beliau sendiri, ukuran asli.`,w:['Om Investor','Mas Udin'],s:['Dari perunggu, ya','Saya punya semen, Om'],o:[
+  ['Bikin, ukuran kecil saja (Rp6 jt)',()=>{money(-6);nama(2);puasI(2,-1,7,1);return'Jadi titik kumpul. "Ketemu di Om, ya." Beliau mengira itu bentuk hormat.'}],
+  ['Mas Udin yang bikin',()=>{puasI(1,2,5,-3);nama(-2);return'Hasilnya mirip Mas Udin. Om Investor tetap berfoto di sebelahnya, agak jauh.'}],
+  ['Pasang fotonya di pintu toilet',()=>{puasI(3,1,2,-2);nama(-1);return'Beliau bangga. Sekarang beliau orang yang paling sering dicari di gedung ini.'}]]})},
+ {k:'keponakan',s:'untung',buat:()=>({t:'Titipan: satu keponakan',b:`"Bulan lalu untung ${rgL()}. Tempat yang untung butuh direktur. Kebetulan keponakan saya sedang tidak sibuk." Dia sudah tidak sibuk selama empat tahun.`,w:['Om Investor','Mbak Kasir'],s:['Dia bisa Excel','Buka atau tutup?'],o:[
+  ['Terima jadi direktur (Rp5 jt)',()=>{money(-5);puasI(2,-2,4,-3);if(G.invR)G.invR--;return'Hari pertama dia rapat dengan dirinya sendiri. Notulennya rapi, dan ada yang tidak setuju.'}],
+  ['Suruh mulai dari parkiran',()=>{puasI(4,1,2,-2);return'Sebulan kemudian kartu namanya jadi: Direktur Kiri, Kanan, Op.'}],
+  ['Tolak halus',()=>{puasI(-1,3,-1,1);nama(-2);return'Beliau paham. Besoknya datang keponakan yang lain.'}]]})},
+ {k:'roi',s:'tipis',when:()=>!G.owe,buat:()=>({t:'Investor hitung balik modal',b:`"Bulan lalu untung ${rgL()}. Dua tahun balik modal, kan?" Hitungannya ditulis di tisu. Di situ tidak ada listrik, gaji, perawatan, atau hujan.`,w:['Om Investor','Juragan'],s:['Sudah saya hitung','Tisunya kurang, Om'],o:[
+  ['Tunjukkan hitungan yang jujur',()=>{nama(-2);puasI(0,2,0,2);return'Dia diam lama, lalu minta tisu baru. Setidaknya sekarang listrik sudah ditulis.'}],
+  ['Janji dua tahun, minta tambahan (+Rp30 jt)',()=>{talang(30,8);return'Kas +Rp30 jt. Lima bulan ke depan dipotong Rp8 jt per bulan, dan tisunya dilaminating.'}]]})},
+ {k:'bensin',s:'tipis',buat:()=>({t:'"Untungnya habis buat bensin saya"',b:`Laba bulan lalu ${rgL()}. Om Investor memegang struk bensin di tangan kiri dan laporanmu di tangan kanan. Beliau belum bilang mana yang lebih tebal.`,w:['Om Investor','Mbak Kasir'],s:['Ini untungnya saja?','Itu sudah semuanya, Om'],o:[
+  ['Ganti bensinnya (Rp2 jt)',()=>{money(-2);if(G.invR)G.invR--;puasI(0,-1,2,1);return'Beliau terharu, lalu pulang lewat jalan yang lebih jauh.'}],
+  ['Tunjukkan jam yang masih kosong',()=>{puasI(3,2,-1,-3);return'"Jadi siang itu kosong karena tidak ada acaranya, bukan karena panas?" Beliau baru saja mengerti bisnis ini. Tahun keempat.'}],
+  ['Tawari naik sepeda',()=>{puasI(2,3,4,-4);nama(-1);return'Minggu depannya beliau datang naik sepeda. Sepedanya 90 juta.'}]]})},
+ {k:'pivot',s:'tipis',buat:()=>({t:'"Kita pivot"',b:`Untung ${rgL()} bulan lalu. Om Investor baru pulang seminar dan sekarang bicaranya lain. "Kita pivot, scale up, lalu synergy." Mas Udin mengira itu nama tiga pukulan baru.`,w:['Om Investor','Mas Udin'],s:['Pivot dulu','Kaki kiri atau kanan?'],o:[
+  ['Kirim beliau ke seminar lagi (Rp3 jt)',()=>{money(-3);puasI(2,2,2,2);return'Tiga hari tanpa telepon. Produktivitas semua orang naik, termasuk kucing court.'}],
+  ['Biarkan beliau rapat dengan member',()=>{puasI(-3,-2,5,3);nama(1);return'Member kantoran mencatat serius. Dua orang memasukkannya ke presentasi mereka sendiri.'}],
+  ['Terjemahkan: "Jadi, tambah program?"',()=>{puasI(2,4,-1,-3);return'"Nah, itu maksud saya." Butuh 40 menit untuk sampai ke satu kalimat itu.'}]]})},
+ {k:'kosan',s:'sepi',buat:()=>({t:'"Ini klub atau kos-kosan?"',b:`Court terisi ${isiL()} bulan lalu. Om Investor berdiri di pinggir court kosong, mendengar gemanya sendiri. "Ini klub olahraga, atau kos-kosan pakai kaca?"${!G.prog.length&&!G.papan?' Bulan ini kebetulan juga tidak ada program.':''}`,w:['Om Investor','Mas Udin'],s:['Halo? Haloo?','Itu saya, Om'],o:[
+  ['Bikin malam kenalan member (Rp5 jt)',()=>{money(-5);G.member+=4;puasI(6,-1,5,1);return'Empat orang daftar jadi member. Dua di antaranya sekarang pacaran, jadi pasti balik lagi.'}],
+  ['Suruh beliau isi court kosongnya (+Rp4 jt)',()=>{money(4);puasI(-2,-5,4,-1);return'Beliau datang membawa tiga teman. Court terisi sejam, keluhannya terisi dua halaman.'}],
+  ['Salahkan cuaca',()=>{puasI(-1,-3,1,-1);nama(-1);return G.atap?'Beliau menunjuk ke atas. Court-mu beratap.':'Beliau menunjuk ke atas. Langitnya cerah sekali.'}]]})},
+ {k:'invmtg',s:'sepi',when:()=>G.merek!=='Padel Verse',buat:()=>({t:'Investor minta rapat dadakan',b:`"Terisi ${isiL()}. Aku lihat di TikTok, padel sebelah pakai robot. Kita kapan? Oh iya, nama tempatnya ganti jadi Padel Verse ya."`,w:['Om Investor','Juragan'],s:['Robotnya bisa smash','Kita sepinya di sini, Om'],o:[
+  ['Ganti nama demi modal (+Rp25 jt)',()=>{const o=merek();G.merek='Padel Verse';rate(-.08);kasI(25);return`${o} resmi jadi Padel Verse. Investor senang dan nambah Rp25 jt, pelanggan nyasar. Namanya bisa diganti lagi di tab Klub.`}],
+  ['Kirim grafik yang naik',()=>{puasI(0,-2,1,1);return'Sumbu Y-nya tidak ditulis. Dia puas sekali.'}],
+  ['Mas Udin pakai kostum robot (Rp2 jt)',()=>{money(-2);puasI(3,-2,7,-1);return'Pengunjung antre foto. Robotnya minta istirahat makan siang.'}]]})},
+ {k:'eskepal',s:'sepi',buat:()=>({t:'"Banting harga saja"',b:`Court terisi ${isiL()}. Om Investor punya resep. "Potong setengah. Dulu waktu usaha es kepal saya sepi, saya juga begitu."`,w:['Om Investor','Juragan'],s:['Pasti ramai','Es kepalnya mana, Om?'],o:[
+  ['Turunkan tarif 15%',()=>{G.price=Math.max(100,Math.round(G.price*.85/5)*5);puasI(4,-1,2,3);return`Tarif jadi Rp${G.price} ribu. Pesaing ikut turun sebelum beliau selesai minum.`}],
+  ['Kasih alasan balik, bukan diskon (Rp3 jt)',()=>{money(-3);puasI(2,5,2,-1);return'Beliau mencatat: orang balik karena ada yang dikejar. Lalu beliau bertanya, "Dikejar siapa?"'}],
+  ['Tanya kabar es kepalnya',()=>{puasI(-1,1,3,-2);return'Hening 20 detik. Beliau mendadak ingin melihat court 1.'}]]})},
+ {k:'telepon',s:'tekor',buat:()=>({t:'Tiga telepon sebelum sarapan',b:`Bulan lalu rugi ${rgL()}. "Saya tidak panik," kata Om Investor, di telepon ketiga, jam 05.40. Suaranya sangat tenang, seperti orang yang latihan dulu.`,w:['Om Investor','Juragan'],s:['Saya tenang, lho','Ini jam berapa, Om?'],o:[
+  ['Kirim rencana perbaikan (Rp3 jt)',()=>{money(-3);G.invR=Math.max(0,(G.invR||0)-1);return'Beliau membaca semuanya, lalu membalas satu jempol. Kesabarannya kembali sebulan.'}],
+  ['Titipkan HP ke Mbak Kasir',()=>{puasI(2,1,3,-3);return'Beliau curhat 40 menit, lalu booking court untuk Sabtu. Mbak Kasir minta naik gaji.'}],
+  ['Matikan HP sampai jam 9',()=>{puasI(-1,2,-2,1);nama(-2);return'Jam 9 lewat satu detik ada telepon keempat. Masih tenang.'}]]})},
+ {k:'hemat',s:'tekor',buat:()=>({t:'Om Investor turun tangan berhemat',b:`Rugi ${rgL()} bulan lalu, jadi beliau mulai berhemat sendiri. Lampu court 2 dimatikan. "Ada empat orang di dalam, tapi mereka diam saja." Mereka sedang match point.`,w:['Om Investor','Bapak Kompetitif'],s:['Hemat Rp300, lumayan','ITU MATCH POINT!'],o:[
+  ['Nyalakan, ganti minumnya (Rp2 jt)',()=>{money(-2);puasI(2,5,1,2);return'Poinnya diulang. Yang tadi hampir kalah berterima kasih ke Om Investor.'}],
+  ['Sebut "Padel Gelap", jual tiket (+Rp6 jt)',()=>{money(6);puasI(-5,-6,7,-2);return'Laris. Skornya tidak ada yang tahu, begitu juga letak bolanya.'}],
+  ['Kasih beliau tugas menghitung handuk',()=>{puasI(1,2,2,-2);return'Hilang tiga. Beliau menyusun daftar tersangka. Kamu nomor dua.'}]]})},
+ {k:'aura',s:'tekor',buat:()=>({t:'Om Investor bawa ahli energi ruangan',b:`Rugi ${rgL()} bulan lalu, dan beliau yakin sebabnya bukan jadwal kosong. "Auranya tertutup." Ahlinya menunjuk ke pojok court 1. Memang tertutup. Itu terpal.`,w:['Om Investor','Mas Udin'],s:['Auranya gelap','Itu terpal, Om'],o:[
+  ['Buka terpalnya sambil hormat (Rp2 jt)',()=>{money(-2);puasI(3,3,2,1);return'Ternyata di baliknya ada 40 bola dan satu payung. Beliau menganggap auranya langsung keluar.'}],
+  ['Geser meja kasir sesuai petunjuk',()=>{puasI(-2,-1,4,-2);return'Mejanya sekarang menghadap tembok. Rezekinya dari depan, Mbak Kasir menghadap ke belakang.'}],
+  ['Kasih ahlinya kelas gratis',()=>{puasI(4,-3,1,-1);nama(1);return'Dia langsung daftar bulan depan. Katanya energi di court 2 cocok untuk backhand.'}]]})},
+ {k:'uangsaya',s:'mewah',buat(){const u=fasI();return{t:`${u.n}, ${rp(u.c)}`,b:`Om Investor mengelilingi ${kecilI(u.n)} tiga kali sambil memegang nota. "Yang keringatan kok cuma saya?"`,w:['Om Investor','Juragan'],s:['Ini uang saya, kan?','Uang kita, Om'],o:[
+  ['Beri akses gratis seumur hidup',()=>{puasI(1,-1,3,-3);if(G.invR)G.invR--;return'Beliau datang tiap hari jam 6, membawa keluarga, dan pulang waktu tutup.'}],
+  ['Tempel nama beliau di pintunya (Rp3 jt)',()=>{money(-3);nama(2);puasI(1,0,3,2);return'Beliau memegang papan namanya lama sekali. Notanya dilipat, masuk saku.'}],
+  ['Jelaskan dengan grafik',()=>{puasI(0,3,-2,3);nama(-1);return'22 halaman. Beliau tertidur di halaman 4, dan bangun sambil bilang setuju.'}]]}}},
+ {k:'resmi',s:'mewah',buat(){const u=fasI();return{t:'Beliau mau menggunting pita',b:`Om Investor datang pakai jas untuk meresmikan ${kecilI(u.n)}. Sudah bawa gunting dan pidato enam halaman. Padahal sudah dibuka duluan, dan tidak ada pitanya.`,w:['Om Investor','Mbak Kasir'],s:['Pitanya mana?','Sudah buka, Om'],o:[
+  ['Tutup sebentar, resmikan ulang (Rp3 jt)',()=>{money(-3);nama(4);puasI(1,-4,6,-1);return'Pidatonya 40 menit. Pitanya digunting dua kali, karena fotografernya telat.'}],
+  ['Kasih net bekas untuk digunting',()=>{puasI(3,2,4,-1);nama(-1);return'Fotonya bagus. Net-nya ternyata yang masih dipakai.'}],
+  ['Biarkan beliau pidato ke kasir',()=>{puasI(2,3,1,0);nama(-3);return'Mbak Kasir tepuk tangan sendirian, lalu menagih minumnya.'}]]}}},
+ {k:'mulaisuka',s:'hampir',buat(){const s=sisaW(G);return{t:'"Saya mulai suka padel"',b:`Modal beliau tinggal ${rp(s)} lagi kembali. Mendadak Om Investor ramah. Beliau hafal nama semua karyawan, kecuali kamu.`,w:['Om Investor','Mas Udin'],s:['Udin, apa kabar?','Siapa ini?'],o:[
+  ...(G.cash-s>=2*biayaTetap()?[[`Lunasi sisanya sekarang (${rp(s)})`,()=>{kasI(-s);G.pinjam.bagi=G.pinjam.inv;G.invR=0;return'Beliau menghitung dua kali, lalu memeluk ATM. Mulai sekarang bagian labanya mengecil.'}]]:[]),
+  ['Ajak ikut kelas pemula (Rp1 jt)',()=>{money(-1);puasI(6,-3,3,0);return'Beliau paling rajin. Bandejanya dinamai "Balik Modal".'}],
+  ['Tanya, "Nama saya siapa, Om?"',()=>{puasI(1,2,4,-2);return'"Kamu... yang di court itu." Hampir benar.'}]]}}},
+ {k:'raketbaru',s:'hampir',buat:()=>({t:'Raket 7 juta, dipakai menunjuk grafik',b:`Modalnya sudah kembali ${Math.floor(G.pinjam.bagi/G.pinjam.inv*100)}%. Om Investor merayakannya dengan raket baru, dan sejauh ini raket itu baru dipakai untuk menunjuk layar proyektor.`,w:['Om Investor','Coach'],s:['Lihat garis ini naik','Itu dipukul, Om'],o:[
+  ['Carikan coach sabar (Rp3 jt)',()=>{money(-3);puasI(5,1,2,1);return'Pelajaran pertama: bagian mana yang dipegang. Pelajaran kedua minggu depan.'}],
+  ['Tandingkan lawan Bocil Akademi',()=>{puasI(3,5,2,-4);nama(1);return'Kalah 0-6. Beliau bertanya apakah bocilnya bisa dibeli.'}],
+  ['Biarkan, memang cocok buat rapat',()=>{puasI(-2,-1,2,4);return'Sekarang semua peserta rapat membawa raket. Rapatnya jadi lebih cepat selesai.'}]]})},
+ {k:'arisan',s:'kalah',buat:()=>({t:'Om Investor malu di arisan',b:`Kabar kalah dari ${G.invL.n} sampai ke arisan lebih cepat daripada ke kamu. "Yang menang itu temannya teman saya. Saya sampai tidak ambil lauk."`,w:['Om Investor','Coach'],s:['Saya ditanya terus','Saya juga, Om'],o:[
+  ['Tambah latihan tim (Rp4 jt)',()=>{money(-4);puasI(1,7,1,1);return'Timnya latihan sampai malam. Om Investor menonton sambil makan lauk.'}],
+  ['Bilang itu strategi jangka panjang',()=>{puasI(0,-4,4,-1);return'Beliau menyebarkannya di arisan. Sekarang tujuh orang percaya kamu kalah dengan sengaja.'}],
+  ['Titipkan rendang ke arisannya (Rp1 jt)',()=>{money(-1);nama(3);puasI(0,-2,3,0);return'Topiknya langsung berganti. Resepnya sekarang lebih terkenal daripada timmu.'}]]})},
+ {k:'pelatih',s:'kalah',buat:()=>({t:'"Mulai besok saya yang melatih"',b:`Setelah kalah dari ${G.invL.n}, Om Investor menonton 40 video padel dalam semalam. Pagi ini beliau datang membawa peluit, papan taktik, dan mata merah.`,w:['Om Investor','Coach'],s:['Formasi 4-3-3!','Kita cuma berdua'],o:[
+  ['Kasih satu sesi, biar puas',()=>{puasI(2,-5,6,-1);return'Isinya yel-yel 45 menit dan foto bersama. Semangat naik, bolanya tidak sempat keluar.'}],
+  ['Angkat jadi "Penasihat Teknis" (Rp2 jt)',()=>{money(-2);puasI(1,3,2,1);if(G.invR)G.invR--;return'Kursinya paling empuk dan paling jauh dari lapangan. Beliau menasihati lewat peluit.'}],
+  ['Sita peluitnya',()=>{puasI(1,4,-2,2);nama(-1);return'Beliau punya cadangan. Dua.'}]]})}];
+// dipanggil dari event(): true kalau beliau datang. Cerita yang sama libur setahun, dan sebab yang terakhir dihindari kalau ada sebab lain
+function tamuInv(){if(G.pst||G.month<3||!G.invT||!(G.pinjam&&G.pinjam.inv)||sultanK()||G.month-G.invK<TMI.jeda)return false;
+ const S=G.invS=(G.invS||[]).filter(x=>G.month-x.m<TMI.ulang),ada=TAMUI.filter(x=>!S.some(y=>y.k===x.k)&&SEBAB[x.s].ya()&&(!x.when||x.when())),sg=ada.filter(x=>SEBAB[x.s].sg);
+ if(!ada.length||!sg.length&&Math.random()>TMI.biasa)return false;const L=sg.length?sg:ada,akhir=S.length?TAMUI.find(x=>x.k===S.at(-1).k).s:'',lain=L.filter(x=>x.s!==akhir),x=one(lain.length?lain:L),d=x.buat();
+ S.push({k:x.k,m:G.month});G.invK=G.month;ukur('investor',{aksi:'tamu',sebab:x.s,cerita:x.k});ask(d.t,d.b,d.o.map(([l,f])=>[l.replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt'),f]),{w:d.w,s:d.s});return true}
 </script>
 <script>// drama2.js
 // ---------- drama hasil riset obrolan pemain padel di Threads: situasinya umum, tokoh dan kalimatnya karangan sendiri
@@ -4409,7 +4500,7 @@ function hitungTg(T){const v=G.rival.find(x=>x.n===T.n),hasil=T.tim.map((a,i)=>{
  return{menang:m,wo:false,taruhan:T.t,hasil,tim:T.tim,atur:T.a,lw:{nama:T.n,tim:T.lw,atur:T.u.map(x=>x[0])},kas:T.k==null?null:[T.k,bkr?0:Math.max(0,m?T.k-T.t:T.k+T.t)],bkr,ef:h}}
 function usaiTg(l){const g=bukuLg(),p=g.t[l.id]||0,n=l.wo?0:l.menang?+l.taruhan:-l.taruhan,m=l.menang;g.t[l.id]=0;G.cash+=n+p;return{...l,ef:{u:n,f:l.wo?m?2:-2:m?3:-1,p:l.wo?+m:m?3:0,y:!l.wo&&m?.02:0,balik:l.wo?p:0}}}
 function tutupTg(){const g=bukuLg(),T=R.tg,H=[];if(G.pst)return;if(T&&!T.c&&T.a.length===3)H.push(hitungTg(T));for(const l of Object.values(g.s||{}))if(g.t[l.id]!==0)H.push(usaiTg(l));g.s={};
- for(const l of H){const h=l.ef;R.log.tg=(R.log.tg||0)+h.u;nama(h.f);if(h.p)semuaPuas(h.p);if(h.y)G.loyal=lim(loyalG()+h.y,0,1);if(!l.wo&&l.tim)gerakA(l.tim,l.hasil)}
+ for(const l of H){const h=l.ef;R.log.tg=(R.log.tg||0)+h.u;nama(h.f);if(h.p)semuaPuas(h.p);if(h.y)G.loyal=lim(loyalG()+h.y,0,1);if(!l.wo&&l.tim)gerakA(l.tim,l.hasil);if(!l.wo&&!l.menang)G.invL={n:l.lw.nama,m:G.month}}
  R.tdN=keluarT().filter(l=>g.t[l.id]).map(l=>l.lw.nama).join(' dan ');R.tdH=H.length;if(H.length)g.hs=H}
 function kartuTg(){const H=R.tdH?(bukuLg().hs||[]):[];if(!H.length&&!R.tdN)return'';
  return`<h3 class="jl">Hasil tanding</h3>${H.map((l,i)=>`<div class="lg-h ${l.menang?'ya':''}"><h3>${l.menang?'Menang':'Kalah'}${l.wo?' WO':' '+skorT(l)} lawan ${amanH(l.lw.nama)}</h3>${l.wo?`<p>${l.menang?'Mereka tidak menjawab dalam 6 jam.':'Kamu tidak menjawab dalam 6 jam.'}</p>`:l.hasil.map(([w,s],k)=>`<div class="lg-r"><b class="${w?'ps':'mn'}">${KAT[k]}: ${w?'menang':'kalah'} ${balikS(s,w)}</b></div>`).join('')}<p>${kapital(efekT(l.ef))}.${l.ef.balik?` Taruhan ${rp(l.ef.balik)} kembali.`:''}${l.bkr?` <b>${amanH(l.lw.nama)} bangkrut!</b>`:''}</p>${l.wo?'':`<button class="btn alt" data-ul="${i}">Lihat ulasan coach</button>`}</div>`).join('')}${R.tdN?`<p class="note">Tantanganmu ke ${amanH(R.tdN)} belum dijawab, jadi laganya belum main. Hasilnya menyusul di Laporan sesudah mereka menjawab.</p>`:''}`}
@@ -4476,7 +4567,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi atau home dibuka (paling sering tiap 5 menit) dan saat game dilihat lagi setelah ditinggal.
 // Di home langsung muat ulang sendiri, sekali per versi. Di Atur strategi pemain yang mengetuk. Saat bulan berjalan tidak diganggu.
-const VERSI='9edd05de3f32',VB={t:Date.now(),ada:false};
+const VERSI='aba934906bde',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 const diJudul=()=>mode==='title'&&!$('title').hidden&&$('modal').hidden&&$('akun').hidden&&!document.hidden;
@@ -4698,7 +4789,7 @@ function gambarRencana(){snap(gambarRencana);const M1=G.month===1;if(M1)TAB='pro
 function pasangAtur(L){const P=$('plan'),q=(s,f)=>P.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b.dataset,b)),lagi=t=>{HSL=null;LEPAS='';snd(t||'pok');rencana()},pilih=k=>{G.siap=G.month===1?satuP(L,k):L.includes(k)?L.filter(x=>x!==k):[...L,k];lagi()};
  pasangTab(P);pasangMuka(P);pasangAlur(P);q('[data-b]',d=>pilih(d.b));q('[data-pg]',d=>pilih(d.pg));q('[data-ur]',d=>{const k='u:'+d.ur;BKA[k]=BKA[k]?0:1;gambarRencana()});q('[data-rv]',bukaRv);q('[data-at]',d=>{G.atur[d.at]=G.atur[d.at]?0:1;lagi()});
  pasangTolong(L);pasangKeb();pasangSir();pasangKt();pasangTim();pasangMasalah(L);pasangCab();pasangBabak();pasangPamer(P);pasangB();pasangUtang(P);
- q('[data-p]',d=>{G.parkir=+d.p;lagi()});q('[data-u]',d=>{const u=UPS.find(x=>x.k===d.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;lagi('cash')});
+ q('[data-p]',d=>{G.parkir=+d.p;lagi()});q('[data-u]',d=>{const u=UPS.find(x=>x.k===d.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;if(u.c>=100)G.upB={k:u.k,m:G.month};lagi('cash')});
  if($('bc'))$('bc').onclick=()=>{const cc=courtCost();if(G.cash<cc)return;G.cash-=cc;G.kondisi=(G.kondisi*G.courts+100)/(G.courts+1);G.courts++;nama(6);lagi('seru')};
  q('[data-lg]',d=>{const c=d.lg==='atap'?CFG.atap*G.courts:CFG.izin;if(G[d.lg]||G.cash<c)return;G.cash-=c;G[d.lg]=1;ukur('fasilitas_pusat',{jenis:d.lg});lagi('seru')});if($('gn'))$('gn').onclick=gantiNama;if($('plg'))$('plg').onclick=pulang;
  const yakin=(id,f)=>{if($(id))$(id).onclick=()=>{const b=$(id);if(!b.dataset.y){b.dataset.y=1;b.querySelector('b').textContent='Yakin? Ketuk lagi';return}f();lagi('bad')}};
@@ -4854,7 +4945,7 @@ function rp(j){const s=j<0?'-':'';j=Math.abs(j);return s+'Rp'+(j>=1000?num(j/100
 const KEY='juragan-padel-v3',store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 const JEDAP=12; // drama piala paling cepat setahun sekali, seberapa sering pun turnamennya
 const fresh=(runs=0)=>({kbr:0,lg:{i:0,k:0,l:0},pst:null,pk:-1,mewah:0,month:0,cash:0,price:250,rating:3.8,warga:10,courts:2,loc:'ruko',asal:'jakarta',asM:null,jenis:'tiongkok',atap:0,izin:0,parkir:0,up:{},papan:0,kl:[],siapL:[],newsM:0,newsC:0,cab:[],untung:0,raja:0,puas:null,atur:{},progB:{},bosan:{},antre:0,puasM:0,kenang:[],kenal:{},ekor:[],dseen:[],siluman:0,target:0,courtAwal:0,babak:1,babakM:0,newsB:0,kondisi:100,sewaX:1,sewaM:0,tanah:0,megaK:0,megaM:0,megaN:0,megaA:'',merek:'',spon:null,sponM:0,sponU:'',sponL:[],newsS:0,kabar:'',kabM:0,kabL:[],mas:[],masL:[],masB:[],masM:0,pohon:0,opsX:1,upah:0,loyal:null,turM:-9,tv:2,pinjam:null,invW:null,invR:0,invJ:0,invC:0,habis:0,tlM:0,bank2:0,bank2A:0,bank2P:0,bunga2:0,fasL:null,saran:null,blokL:null,occL:0,netL:0,buzz:0,owe:0,pra:0,oweLeft:0,bangun:0,bep:null,bepL:0,bepM:0,bepNo:0,bepD:0,bepR:null,bepS:0,early:0,runs,life:0,best:0,seen:[],sound:true,bank:0,bankP:0,mertua:0,inv:0,invT:'',invLeft:0,modal:0,liar:'',
- fame:13,member:6,buka:0,siap:[],bukaH:'',murid:0,anak:0,atlet:0,jr:null,jrB:50,jrE:null,jrS:0,jrF:0,jrPl:0,prog:[],cd:{},pernah:{},influN:0,eksN:0,gaung:0,sir:null,rival:[],area:0,nomA:0,rivN:0,rivNext:3,lamaF:{},pjM:0,pjL:0,tkh:null,tkR:0,tkB:0,newsT:0,nas:'',nas2:0,kis:null,pialM:-99});
+ fame:13,member:6,buka:0,siap:[],bukaH:'',murid:0,anak:0,atlet:0,jr:null,jrB:50,jrE:null,jrS:0,jrF:0,jrPl:0,prog:[],cd:{},pernah:{},influN:0,eksN:0,gaung:0,sir:null,rival:[],area:0,nomA:0,rivN:0,rivNext:3,lamaF:{},pjM:0,pjL:0,tkh:null,tkR:0,tkB:0,newsT:0,nas:'',nas2:0,kis:null,pialM:-99,invK:-9,invS:[],invL:null,upB:null,invV:0});
 let G,R=null,paused=false,beku=false,mode='title',speed=1;
 function muatG(o){JALAN=o&&o.jalan||null;if(JALAN){o={...o};delete o.jalan}G=Object.assign(fresh(),o||{});
  // simpanan lama yang sudah pernah turnamen: anggap drama pialanya baru saja dilihat
@@ -5015,7 +5106,7 @@ function juara(){const T=[...TIM].sort(()=>Math.random()-.5).slice(0,4),a=one([0
  <p>${ngibul?'Si siluman juara kelas Beginner. Pidatonya: "Jujur, saya juga kaget."':judul?`Selamat datang di ${judul} Open. Pialanya bentuk logo, dan hadiah utamanya foto bareng spanduk.`:spon?'Sponsor puas, spanduknya masuk semua foto. Termasuk foto toilet.':'Seru, tapi sponsor belum tertarik. Naikkan nama tempatmu dulu.'}</p><p>${dd}</p>${promoBox(['Mau bikin turnamen beneran?',ngibul?'Ya pakai turnamenpadel.com. Mau tahu level asli pemain sebelum kena siluman? Cek di Trekkr.':'Ya pakai turnamenpadel.com. Undian, jadwal, dan skor live beres. Goodie bag tetap urusanmu.'],tautP('turnamen','juara')+(ngibul?tautP('papan','juara').replace('<a ','<a class="dua" '):''))}<div class="struk" style="margin:0 0 14px"><div><span>Pendaftaran ${ps} pasangan</span><b>${rp(daftar)}</b></div><div><span>Sponsor${judul?' '+judul:''}</span><b>${spon?rp(spon):'-'}</b></div></div><button class="btn" id="bt">Tutup acara</button>`;$('mbox').scrollTop=0;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0;tray()}}
 // ---------- kejadian
 function ask(t,b,opts,ad){paused=true;const m=$('mbox'),bagi=ad&&DRAMA.includes(ad),opsi=opts.map(o=>o[0]);m.innerHTML=(ad?'<canvas class="ad" aria-hidden="true"></canvas>':'')+'<h2></h2><p></p>';m.querySelector('h2').textContent=t;{const p=m.querySelector('p');p.textContent=b;p.style.whiteSpace='pre-line'}opts.forEach(([l,f],i)=>{const e=document.createElement('button');e.className='btn ch'+(i?' alt':'');e.textContent=l;e.onclick=()=>{const c0=G.cash,p0={...puasG()},kt0=ktSnap(),res=f();if(res==null)return;simpanJalan();const d=G.cash-c0;m.innerHTML='<h2></h2><p></p>'+hasilPuas(p0)+hasilKt(kt0)+'<button class="btn">Lanjut</button>';m.children[0].textContent=d>.01?'+'+rp(d):d<-.01?rp(d):'Oke, Juragan';m.children[1].textContent=res;m.querySelector('.btn').onclick=()=>{$('modal').hidden=true;paused=false;last=0;pasar();tray();if(mode==='plan')rencana();if(R&&R.t>=R.end)endRound()};if(bagi)tombolT(m,ad,t,b,opsi,l,'hasil')};m.append(e)});if(bagi)tombolT(m,ad,t,b,opsi,'','tanya');$('modal').hidden=false;if(ad)panggung(m.firstChild,ad)}
-function event(){if(G.month===1){const e=one(BUKA_EV);return ask(e.t,e.b,e.o)}if(dramaPuas())return;const f=EVENTS.find(e=>e.first&&e.when());if(f&&Math.random()<.75)return ask(f.t,f.b,f.o);if(!G.izin&&G.month>=3&&Math.random()<.45)return sidak();let p=EVENTS.filter(e=>!e.first&&!G.seen.includes(e.k)&&(!e.when||e.when()));if(!p.length){G.seen=[];p=EVENTS.filter(e=>!e.first&&(!e.when||e.when()))}const e=one(p);G.seen.push(e.k);ask(e.t,e.b,e.o)}
+function event(){if(G.month===1){const e=one(BUKA_EV);return ask(e.t,e.b,e.o)}if(tamuInv()||dramaPuas())return;const f=EVENTS.find(e=>e.first&&e.when());if(f&&Math.random()<.75)return ask(f.t,f.b,f.o);if(!G.izin&&G.month>=3&&Math.random()<.45)return sidak();let p=EVENTS.filter(e=>!e.first&&!G.seen.includes(e.k)&&(!e.when||e.when()));if(!p.length){G.seen=G.seen.slice(-4);p=EVENTS.filter(e=>!e.first&&!G.seen.includes(e.k)&&(!e.when||e.when()))}const e=one(p);G.seen.push(e.k);ask(e.t,e.b,e.o)}
 function sidak(){const c=CFG.izin;ask('Sidak! Mana izinnya?','Petugas datang bawa stiker segel ukuran jumbo. Kamu bawa senyum. Senyum tidak termasuk dokumen PBG.',[[`Urus izin sekarang (${rp(c+25)}, termasuk denda)`,()=>{if(G.cash<c+25)return'Uangmu kurang, jadi petugasnya menunggu. '+seal(7);money(-c-25);G.izin=1;return'Izin beres. Kamu sekarang spesies langka: lapangan yang berizin.'}],['Pasrah disegel sementara',()=>seal(11)]])}
 function seal(s){R.courts.forEach(c=>{c.st='seal';c.t=s;c.players=[]});rate(-.1);nama(-6);return'Semua court disegel hampir seminggu. Stikernya lumayan estetik.'}
 function pakRT(){const n=10+G.courts*6;ask('Pak RT datang, bawa 11 warga','"Bunyi pok-pok-pok itu masuk ke mimpi istri saya. Di mimpinya pun dia kalah."',[[`Kompensasi + bingkisan (${rp(n)})`,()=>{money(-n);G.warga=25;return'Warga pulang bawa bingkisan. Dua orang malah daftar member.'}],['Janji tutup jam 20.00 bulan depan',()=>{G.early=1;G.warga=30;return'Warga tenang. Jam paling ramai kamu juga ikut tenang.'}]])}

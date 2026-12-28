@@ -18,8 +18,11 @@ const SABAR={tegur:3,kudeta:6};
 function hitungInv(setor){if(!G.invW||G.invT!=='bagi'||sultanK())return;G.invR=setor>0?0:(G.invR||0)+1;if(setor>0)G.invJ=0}
 const marahInv=()=>G.invW&&G.invT==='bagi'&&!balikW(G)&&!sultanK()?G.invR||0:0;
 const sisaSabar=()=>SABAR.kudeta-marahInv();
-function cekInv(){if(G.invC===G.month)return false;const n=marahInv();if(n<SABAR.tegur)return false;G.invC=G.month;if(n>=SABAR.kudeta)return kudetaInv();if(n!==SABAR.tegur||G.invJ)return false;G.invJ=1;ukur('investor',{aksi:'ditegur',bulan:G.month});snd('bad');
- ask('Om Investor minta ketemu',`"Sudah ${n} bulan saya tidak terima setoran. Saya buka laporanmu, isinya foto senja di court 1." Beliau tidak marah. Beliau cuma menaruh proposal dari orang yang mau membeli tempat ini.\n\nKalau ${SABAR.kudeta} bulan beruntun tanpa setoran, kamu diganti.`,[
+const TEGUR=[n=>`"Sudah ${n} bulan saya tidak terima setoran. Istri saya mengira saya bohong soal punya lapangan padel." Beliau minta dibuatkan surat keterangan, lengkap dengan stempel.`,
+ n=>`"Sudah ${n} bulan saya tidak terima setoran. Saya buka laporanmu, isinya foto senja di court 1." Beliau tidak marah. Beliau cuma menaruh proposal dari orang yang mau membeli tempat ini.`,
+ n=>`Om Investor datang membawa kalkulator dan kursi lipat sendiri. "${n} bulan tanpa setoran. Saya duduk di sini sampai ada yang masuk." Sejauh ini yang masuk baru kucing.`];
+function cekInv(){if(G.invC===G.month)return false;const n=marahInv();if(n<SABAR.tegur)return false;G.invC=G.month;if(n>=SABAR.kudeta)return kudetaInv();if(n!==SABAR.tegur||G.invJ)return false;G.invJ=1;G.invK=G.month;ukur('investor',{aksi:'ditegur',bulan:G.month});snd('bad');
+ ask('Om Investor minta ketemu',`${TEGUR[(G.invV=(G.invV||0)+1)%TEGUR.length](n)}\n\nKalau ${SABAR.kudeta} bulan beruntun tanpa setoran, kamu diganti.`,[
   ['Tunjukkan rencana program bulan ini',()=>{G.invR=n-1;semuaPuas(1);return'Untuk pertama kalinya beliau mengangguk. "Nah, ini baru klub olahraga. Yang kemarin itu kos-kosan pakai kaca." Kamu dapat tambahan waktu sebulan. Sekarang programnya harus benar-benar jalan.'}],
   ['Ajak beliau main, biar jatuh cinta lagi (Rp5 jt)',()=>{money(-5);if(Math.random()<.5){G.invR=n-1;return'Beliau menang 6-4 dan pulang dengan senang. Kamu dapat tambahan waktu sebulan. Lawannya sudah kamu titipi pesan.'}return'Beliau kalah 6-0, lalu bertanya berapa biaya court ini per jam, berapa yang kosong, dan kenapa. Kesabarannya tidak bertambah.'}],
   ['Bilang pasar lagi lesu',()=>'"Lapangan sebelah penuh." Kalian berdua menoleh ke jendela. Memang penuh.']],{w:['Om Investor','Juragan'],s:['Setoran saya mana?','Lagi otw, Om']});return true}

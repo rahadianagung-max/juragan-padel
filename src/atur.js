@@ -175,7 +175,7 @@ function gambarRencana(){snap(gambarRencana);const M1=G.month===1;if(M1)TAB='pro
 function pasangAtur(L){const P=$('plan'),q=(s,f)=>P.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b.dataset,b)),lagi=t=>{HSL=null;LEPAS='';snd(t||'pok');rencana()},pilih=k=>{G.siap=G.month===1?satuP(L,k):L.includes(k)?L.filter(x=>x!==k):[...L,k];lagi()};
  pasangTab(P);pasangMuka(P);pasangAlur(P);q('[data-b]',d=>pilih(d.b));q('[data-pg]',d=>pilih(d.pg));q('[data-ur]',d=>{const k='u:'+d.ur;BKA[k]=BKA[k]?0:1;gambarRencana()});q('[data-rv]',bukaRv);q('[data-at]',d=>{G.atur[d.at]=G.atur[d.at]?0:1;lagi()});
  pasangTolong(L);pasangKeb();pasangSir();pasangKt();pasangTim();pasangMasalah(L);pasangCab();pasangBabak();pasangPamer(P);pasangB();pasangUtang(P);
- q('[data-p]',d=>{G.parkir=+d.p;lagi()});q('[data-u]',d=>{const u=UPS.find(x=>x.k===d.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;lagi('cash')});
+ q('[data-p]',d=>{G.parkir=+d.p;lagi()});q('[data-u]',d=>{const u=UPS.find(x=>x.k===d.u);if(G.up[u.k]||G.cash<u.c||u.lv&&!terbuka('mewah'))return;G.cash-=u.c;G.up[u.k]=1;if(u.c>=100)G.upB={k:u.k,m:G.month};lagi('cash')});
  if($('bc'))$('bc').onclick=()=>{const cc=courtCost();if(G.cash<cc)return;G.cash-=cc;G.kondisi=(G.kondisi*G.courts+100)/(G.courts+1);G.courts++;nama(6);lagi('seru')};
  q('[data-lg]',d=>{const c=d.lg==='atap'?CFG.atap*G.courts:CFG.izin;if(G[d.lg]||G.cash<c)return;G.cash-=c;G[d.lg]=1;ukur('fasilitas_pusat',{jenis:d.lg});lagi('seru')});if($('gn'))$('gn').onclick=gantiNama;if($('plg'))$('plg').onclick=pulang;
  const yakin=(id,f)=>{if($(id))$(id).onclick=()=>{const b=$(id);if(!b.dataset.y){b.dataset.y=1;b.querySelector('b').textContent='Yakin? Ketuk lagi';return}f();lagi('bad')}};
