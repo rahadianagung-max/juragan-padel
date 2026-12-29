@@ -40,10 +40,10 @@ function bukaRv(){const c=cariRv();if(!c)return;const[z,v,x]=c;ask(z.n(v,x),z.b(
 function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;return z.abai?z.abai(v,x):z.o(v,x).length?z.o(v,x)[z.d][1]():''}
 function rivalMove(){G.rvN=null;jagaA();const vt=G.rival.find(v=>v.tutup);if(!vt&&(radar()||lanjutT()))return; // yang dibangkrutkan lewat tantangan tutup lebih dulu
  if(!vt&&G.rival.length<AREA.maks&&G.month>=G.rivNext){const p=namaA(G.rival,x=>G.rivN%2===0?x.q<1:x.q>=1),v={...(tipeBaru()||pesA(one(p.length?p:namaA(G.rival)))),promo:G.rivN===0?0:1};G.rival.push(v);G.rivN++;G.rivNext=G.month+Math.floor(rnd(...AREA.jeda));pasar();ukur('pesaing',{jumlah:G.rival.length});return kabarBaruRv('baru',v,v.j?{j:v.j,u:acakT(3)}:{})}
- const kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
+ const dm=G.damai>G.month,kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&!dm&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
  const v0=vt||G.rival.find(v=>v.hp<=0);if(v0){const c=Math.round(70+40*v0.q),mm=Math.round(18+16*v0.q);G.rival=G.rival.filter(x=>x!==v0);G.rivNext=Math.max(G.rivNext,G.month+2);pasar();return kabarBaruRv('gulung',v0,{c,mm,j:one(JADI),t:v0.tutup?1:0,g:gulungT()})}
  const kecil=G.rival.filter(v=>!v.mega);if(!kecil.length||Math.random()>.65)return;const v=one(kecil),k=Math.random();if(lvl()>=2&&Math.random()<.35)return usil(v);
- if(k<.5){v.promo=2;pasar();return kabarBaruRv('harga',v)}
+ if(k<.5&&dm)return;if(k<.5){v.promo=2;pasar();return kabarBaruRv('harga',v)}
  if(k<.8){v.fas++;v.q+=.05;pasar();return kabarBaruRv('fas',v,{f:one(['kolam es','sauna','kafe tiga lantai','robot pelempar bola','mushola ber-AC paling dingin se-kota'])})}
  if(jalan('academy'))kabarBaruRv('coach',v)}
 // bilah pengunjung: kamu dulu, lalu semua pesaing. Angkanya hanya ditulis kalau muat

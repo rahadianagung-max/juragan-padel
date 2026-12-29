@@ -289,6 +289,8 @@ body.pita{--pita:26px}body.pita.ktk{--pita:42px}body.pita #awan{border-bottom:2p
 .tl .tl-b{display:block;width:100%;margin-top:10px;padding:12px 10px;min-height:46px;border-radius:12px;background:var(--yel);color:#14213d;font-style:normal;font-weight:700;font-size:16px;line-height:1.3;text-align:center}
 #mbox .pn2{grid-template-columns:1fr}.pn2 button{display:flex!important;align-items:center;gap:11px;text-align:left!important;padding:8px 12px!important}.pn2 button span{flex:1;min-width:0}.pn2 img{flex:none;width:44px;height:44px;border-radius:50%}.no1{flex:none;font-style:normal;font-weight:700;font-size:13px;line-height:1.4;background:var(--yel);color:#14213d;border-radius:9px;padding:2px 9px}#akun .pn2{grid-template-columns:1fr}#mbox #paT,#akun #paT{margin:12px 0 20px}#paT:disabled{background:var(--soft);color:#5b5f6b;box-shadow:none}
 @media(max-width:350px){.tl{padding-inline:11px}.tl-3{gap:3px}.tl-3 strong{font-size:14px;letter-spacing:-.35px}.tl-3 i{font-size:12.5px;letter-spacing:-.2px}#paT{font-size:16px;padding-inline:8px}}
+.msb{margin:18px 0;padding:13px 15px;border-radius:14px;background:#14213d;color:#fff;box-shadow:var(--by)}.msb small{font-size:13px;font-weight:700;color:var(--yel)}.msb ol{margin:7px 0 0;padding-left:20px;font-size:14px;line-height:1.45;color:#dbe2f2}.msb .gt{margin:7px 0 0;font-size:16px;line-height:1.4;font-weight:600}
+#mbox .btn.org3{display:flex;align-items:center;gap:11px;text-align:left;padding:9px 12px;height:auto}#mbox .org3 img{flex:none;width:46px;height:46px;border-radius:50%}.org3 span{flex:1;min-width:0}.org3 b{display:block;font-size:16px}.org3 small{display:block;font-size:13px;font-weight:400;line-height:1.35;margin-top:2px}
 </style></head><body>
 <div id="app" class="home">
  <canvas id="cv"></canvas>
@@ -1033,14 +1035,14 @@ for(const d of DRAMA){NAMA['d_'+d.k]='urusan '+d.n;KOMEN['d_'+d.k]=d.km}
 const isiD=x=>typeof x==='function'?x():x;
 function pilihDrama(){G.ekor=G.ekor.filter(e=>DRAMA.some(d=>d.k===e.k));const e=G.ekor.find(e=>e.m<=G.month);if(e){G.ekor=G.ekor.filter(x=>x.k!==e.k);const d=DRAMA.find(d=>d.k===e.k);if((!d.when||d.when())&&G.month-((G.exM||{})[d.k]??-99)>=10)return d}
  // aturan yang sudah berlaku mencegah dramanya muncul lagi
- let L=DRAMA.filter(d=>drUmum(d)&&baruP(d.k));if(!L.length)L=tuaP(DRAMA.filter(drUmum),d=>d.k);const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const Y=L.filter(d=>d.v===4);if(Y.length&&Math.random()<.3)return one(Y);const Z=L.filter(d=>d.v===3);if(Z.length&&Math.random()<.4)return one(Z);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
+ let L=DRAMA.filter(d=>drUmum(d)&&baruP(d.k));if(!L.length)L=tuaP(DRAMA.filter(drUmum),d=>d.k);const H=G.pst?[]:DRAMA.filter(d=>BTK.has(d.k)&&drUmum(d)&&lamaP(d.k)<Math.max(0,G.dseen.length-BTN.jauh));if(H.length&&Math.random()<BTN.duluan)return one(H);const K=L.filter(d=>d.kota);if(K.length&&Math.random()<.65)return one(K);const S=L.filter(d=>d.sp);if(S.length&&Math.random()<.22)return one(S);const J=L.filter(d=>d.j);if(J.length&&Math.random()<.4)return one(J);const W=G.loc==='permukiman'?L.filter(d=>d.tg):[];if(W.length&&Math.random()<.25)return one(W);const Y=L.filter(d=>d.v===4);if(Y.length&&Math.random()<.3)return one(Y);const Z=L.filter(d=>d.v===3);if(Z.length&&Math.random()<.4)return one(Z);const N=L.filter(d=>d.v===2);if(N.length&&Math.random()<.5)return one(N);const B=L.filter(d=>d.v);return L.length?one(B.length&&Math.random()<.3?B:L):null}
 // dua drama per turnamen: satu di awal, satu di tengah acara. Daftarnya di drama4.js, dan yang baru muncul tidak langsung terulang
 function dramaTurnamen(T){const ambil=L=>pilihP(L.filter(k=>k!==T.d1)),jarak=baruP('kudahitam')?99:G.dseen.slice(lamaP('kudahitam')+1).filter(k=>(DRAMA.find(d=>d.k===k)||{}).tr).length,
  a=T.d1?ambil(T_TENGAH):jarak>=20&&Math.random()<(jalan('academy')?.3:.1)?'kudahitam':ambil(T_AWAL);if(!T.d1)T.d1=a;else T.d2=a;
  R.drAt=R.dr2At=1e9;return dramaPemain(DRAMA.find(d=>d.k===a))}
 function dramaPemain(d=pilihDrama()){if(!d)return false;if(d.x)(G.exM=G.exM||{})[d.k]=G.month;else catatP(d.k);
- ask(isiD(d.t),isiD(d.b),d.o.map(o=>{const c=o.c||0,a=o.a&&ATURAN[o.a];return[isiD(o.l)+((a?` (aturan tetap, ${a.b(G)?rp(a.b(G))+'/bln':'gratis'})`:c?` (${c>0?'+':''}${rp(Math.abs(c))})`:'').replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt')),()=>{const v=isiD(o.p),p=puasG();if(c)money(c);if(o.a){G.atur[o.a]=1;G.kenal[o.a]=1}if(o.e)G.ekor.push({k:o.e,m:G.month+1});if(o.f)o.f();
-  GK.forEach((g,i)=>p[g]=lim(p[g]+v[i],3,99));sinkron();G.kenang=G.kenang.filter(x=>x.k!==d.k);G.kenang.push({k:d.k,d:v.map(x=>x*.5),n:2});hud();return isiD(o.h)}]}),d);return true}
+ ask(isiD(d.t),isiD(d.b),d.o.map((o,no)=>{const c=o.c||0,a=o.a&&ATURAN[o.a];return[isiD(o.l)+((a?` (aturan tetap, ${a.b(G)?rp(a.b(G))+'/bln':'gratis'})`:c?` (${c>0?'+':''}${rp(Math.abs(c))})`:'').replace(/(Rp[\d.,]+) jt/,'$1\u00a0jt')),()=>{const v=isiD(o.p),p=puasG();if(c)money(c);if(o.a){G.atur[o.a]=1;G.kenal[o.a]=1}if(o.e)G.ekor.push({k:o.e,m:G.month+1});if(o.f)o.f();
+  GK.forEach((g,i)=>p[g]=lim(p[g]+v[i],3,99));sinkron();G.kenang=G.kenang.filter(x=>x.k!==d.k);G.kenang.push({k:d.k,d:v.map(x=>x*.5),n:2});hud();return isiD(o.h)+catatBt(d.k,no)}]}),d);return true}
 // perubahan kepuasan setelah satu keputusan
 const hasilPuas=p0=>{const p=puasG(),D=GK.map(g=>Math.round(p[g])-Math.round(p0[g]));return D.some(d=>d)?`<div class="rp hs">${GK.map((g,i)=>`<div>${wajah(p[g],34)}<b class="${D[i]<0?'mn':D[i]>0?'ps':''}">${D[i]>0?'+':''}${D[i]||'0'}</b><small>${GRUP[g].n}</small></div>`).join('')}</div>`:''};
 // ---------- panggung kecil di atas kartu drama
@@ -1890,10 +1892,10 @@ function bukaRv(){const c=cariRv();if(!c)return;const[z,v,x]=c;ask(z.n(v,x),z.b(
 function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;return z.abai?z.abai(v,x):z.o(v,x).length?z.o(v,x)[z.d][1]():''}
 function rivalMove(){G.rvN=null;jagaA();const vt=G.rival.find(v=>v.tutup);if(!vt&&(radar()||lanjutT()))return; // yang dibangkrutkan lewat tantangan tutup lebih dulu
  if(!vt&&G.rival.length<AREA.maks&&G.month>=G.rivNext){const p=namaA(G.rival,x=>G.rivN%2===0?x.q<1:x.q>=1),v={...(tipeBaru()||pesA(one(p.length?p:namaA(G.rival)))),promo:G.rivN===0?0:1};G.rival.push(v);G.rivN++;G.rivNext=G.month+Math.floor(rnd(...AREA.jeda));pasar();ukur('pesaing',{jumlah:G.rival.length});return kabarBaruRv('baru',v,v.j?{j:v.j,u:acakT(3)}:{})}
- const kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
+ const dm=G.damai>G.month,kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&!dm&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
  const v0=vt||G.rival.find(v=>v.hp<=0);if(v0){const c=Math.round(70+40*v0.q),mm=Math.round(18+16*v0.q);G.rival=G.rival.filter(x=>x!==v0);G.rivNext=Math.max(G.rivNext,G.month+2);pasar();return kabarBaruRv('gulung',v0,{c,mm,j:one(JADI),t:v0.tutup?1:0,g:gulungT()})}
  const kecil=G.rival.filter(v=>!v.mega);if(!kecil.length||Math.random()>.65)return;const v=one(kecil),k=Math.random();if(lvl()>=2&&Math.random()<.35)return usil(v);
- if(k<.5){v.promo=2;pasar();return kabarBaruRv('harga',v)}
+ if(k<.5&&dm)return;if(k<.5){v.promo=2;pasar();return kabarBaruRv('harga',v)}
  if(k<.8){v.fas++;v.q+=.05;pasar();return kabarBaruRv('fas',v,{f:one(['kolam es','sauna','kafe tiga lantai','robot pelempar bola','mushola ber-AC paling dingin se-kota'])})}
  if(jalan('academy'))kabarBaruRv('coach',v)}
 // bilah pengunjung: kamu dulu, lalu semua pesaing. Angkanya hanya ditulis kalau muat
@@ -3434,6 +3436,159 @@ function latarT(c,k,w,h,t){const y=h*.68,F=(s,a,b,p,q)=>{c.fillStyle=s;c.fillRec
  if(k==='pesta'){F('#2c2f63',0,0,w,y);for(let i=0;i<w/18;i++)O(['#ffc91f','#ff5a7a','#5fd3ff','#7ee08a'][(i+Math.floor(t*3))%4],i*18+6,y*.36+Math.sin(i*.8)*5,3);court();for(const[a,s,i]of[[.05,'#ff5a7a',0],[.13,'#ffc91f',1],[.5,'#5fd3ff',2],[.88,'#7ee08a',3],[.96,'#ff8a00',4]]){const b=y*.62+Math.sin(t*1.5+i)*5;G1('#ffffff88',1);c.beginPath();c.moveTo(w*a,b+10);c.lineTo(w*a,y);c.stroke();c.fillStyle=s;c.beginPath();c.ellipse(w*a,b,9,11,0,0,7);c.fill()}return}
  if(k==='kos'){F('#cfe7f5',0,0,w,y);F('#f1e3c4',w*.03,y*.36,w*.94,y*.64);for(let i=0;i<7;i++){const a=w*(.06+i*.13);F('#8a5a34',a,y*.62,w*.075,y*.38);O('#ffc91f',a+w*.06,y*.82,1.6);X(String(i+1),a+w*.037,y*.7,8.5,'#fff')}F('#1667c7',0,y,w,h);F('#fff',0,h*.8,w,2.5);F('#e3222b',m-57,y*.4,114,18);X('KOS 14 KAMAR',m,y*.4+9.5,11.5,'#fff');G1('#14213d',1);c.beginPath();c.moveTo(m-34,y*.9);c.lineTo(m+34,y*.9);c.stroke();[['#ff8a00',-22],['#5aa9d6',0],['#d9487d',22]].forEach(([s,a],i)=>F(s,m+a-6,y*.9,12,11+Math.sin(t*3+i)))}}
 </script>
+<script>// buntut.js
+// ---------- keputusan berbuntut: pilihan di drama lama ditagih beberapa bulan kemudian
+// BUNTUT: k drama asalnya, i nomor pilihannya, j [paling cepat, paling lama] bulan, y isyarat halus di layar hasil, lalu isi adegannya.
+// o: {l tulisan, c uang (juta, minus = bayar), p kepuasan [pemula, kompetitif, sosial, kantoran], f dampak lain, h hasil}
+// Menunggu di G.bt [{k,i,m,d bulan dipilih}]; satu cerita tidak terulang dalam BTN.ulang bulan (G.btU). Hanya di pusat.
+// duluan: peluang drama yang punya buntut dipilih lebih dulu; jauh: boleh muncul lagi setelah sekian cerita lain (sekitar 20 bulan)
+const BTN={ulang:24,duluan:.55,jauh:60};
+STAF.push({n:'Polisi Siber',h:'cap',hc:'#22304f',sk:'#c98d5e',baju:'#22304f',alat:'nota'},{n:'Pemilik Sebelah',h:'short',hc:'#8a8f98',sk:'#cf9768',baju:'#7c3aed',kumis:1},{n:'Mantan Calo',h:'cap',hc:'#1b2a4a',sk:'#b97a4b',baju:'#b3151d',kaca:1},{n:'Pak Dewan',h:'peci',hc:'#14213d',sk:'#c08452',baju:'#f4f4f0',kumis:1,alat:'nota'});
+const untungan=(a,b)=>Math.random()<.5?a():b();
+const BUNTUT=[
+ {k:'bocil',i:1,j:[4,6],y:'Bocilnya mencatat sesuatu di buku PR.',t:'Bocil yang kamu suruh diam masuk TV',w:['Bocil Akademi','Bapak Kompetitif'],s:['Makasih, Om!','Jangan sebut saya'],
+  b:'Dia juara nasional. "Terima kasih buat lapangan yang menyuruh saya diam, biar Om-nya nggak malu." Om-nya sekarang terkenal se-Indonesia.',o:[
+  {l:'Undang dia latihan di sini',c:-8,p:[6,-4,3,0],f:()=>nama(6),h:'Dia datang bawa tiga piala dan satu surat dari Om-nya. Isinya somasi.'},
+  {l:'Minta maaf di media sosial',p:[2,-7,6,1],f:()=>nama(3),h:'Permintaan maafmu ditonton 900 ribu orang. Om-nya ikut ditandai.'},
+  {l:'Bela Om-nya',p:[-5,7,-3,2],f:()=>{G.member+=2},h:'Om-nya langsung bayar member untuk dua temannya. Syaratnya satu, TV di kantin dimatikan.'}]},
+ {k:'bocil',i:0,j:[4,6],y:'Bocilnya menyimpan tangkapan layarnya.',t:'30 bapak-bapak menyerbu kasir',w:['Bapak Kompetitif','Bocil Akademi'],s:['Ajari saya bandeja!','Om lagi?'],
+  b:'Bocil di foto itu juara, lalu menyebut lapanganmu di TV. Besoknya 30 bapak-bapak datang mendaftar. Motivasinya bukan prestasi, tapi dendam ke anak SD.',o:[
+  {l:'Buka kelas "Balas Dendam"',c:8,p:[-3,8,-2,2],f:()=>{if(jalan('academy'))G.murid=lim(G.murid+6,0,16*G.courts)},h:'Penuh sampai akhir tahun. Materi pertama: menerima kenyataan.'},
+  {l:'Tanding ulang, jual tiket',c:5,p:[3,-7,7,0],f:()=>nama(4),h:'Tiga puluh lawan satu, bergiliran. Bocilnya masih sempat mengerjakan PR.'},
+  {l:'Masukkan ke kelas pemula',c:-2,p:[-4,2,1,4],f:()=>{G.member+=6},h:'Mereka satu kelas dengan bocil lain. Kalah lagi, tapi sekarang lebih merata.'}]},
+ {k:'nunggak',i:1,j:[3,5],y:'Dia mencatat namamu baik-baik.',t:'Cicilan ke-10 lunas, orangnya sudah naik jabatan',w:['Anak Kos','Mbak Kasir'],s:['Sewa setahun, ya','Ini Mas Nunggak?'],
+  b:'Dia sekarang memegang anggaran kantor 400 orang, dan ingat siapa yang dulu sabar. Langsung mau sewa setahun. Lalu dia berbisik, "Kuitansinya dilebihkan dikit, ya."',o:[
+  {l:'Boleh sewa, kuitansinya asli',c:12,p:[-3,-5,-1,8],f:()=>{G.member+=4},h:'Dia menghela napas, lalu setuju. Jam 7 malam sekarang isinya rapat sambil pegang raket.'},
+  {l:'Bisa diatur',p:[-2,-3,-2,1],f:()=>untungan(()=>money(28),()=>{money(-22);nama(-6);R.bt=1}),h:()=>R.bt?'Auditor kantornya ikut mendaftar member. Uangnya dikembalikan, plus denda, plus rompi buat dia.':'Uangnya masuk dua kali lipat. Kamu sekarang kaget tiap ada orang bawa map.'},
+  {l:'Tolak, masih trauma menagih',p:[3,4,1,-7],h:'Dia sewa di lapangan sebelah. Setahun, bayar di muka, tunai.'}]},
+ {k:'nunggak',i:0,j:[3,5],y:'Fotonya lupa diberi tanggal turun.',t:'Foto penunggak itu masih di kasir',w:['Anak Kos','Bapak Kompetitif'],s:['Om, saya bisa jelaskan','Ini kamu, kan?'],
+  b:'Utangnya sudah lama lunas, fotonya lupa diturunkan. Bapak calon istrinya ternyata main di sini. "Court Rp3 juta saja nunggak, apalagi anak saya."',o:[
+  {l:'Jelaskan ke bapaknya',c:-4,p:[5,-2,5,2],h:'Bapaknya luluh. Kamu diundang ke resepsinya, dan isi amplopmu sudah ditentukan.'},
+  {l:'"Itu foto member teladan, Pak"',p:[2,-2,6,-3],f:()=>untungan(()=>nama(3),()=>{nama(-5);R.bt=1}),h:()=>R.bt?'Bapaknya membaca tulisan kecil di bawahnya: "NUNGGAK". Sekarang kamu ikut tidak direstui.':'Bapaknya percaya, dan minta fotonya sendiri dipajang di sebelahnya.'},
+  {l:'Utang ya utang',c:4,p:[-7,6,-4,3],h:'Pernikahannya batal, kasirmu jadi disiplin. Semua tunggakan lunas sore itu juga.'}]},
+ {k:'jamempat',i:1,j:[2,4],y:'Kuncinya dikembalikan. Rasanya agak hangat.',t:'Satu kunci, sekarang jadi tujuh',w:['Founder Startup','Mas Udin'],s:['Iurannya sudah lunas','Lunas ke siapa?'],
+  b:'Diam-diam ada komunitas subuh 22 orang, lengkap dengan ketua, seragam, dan bendahara. Bendaharanya galak soal iuran. Setornya bukan ke kamu.',o:[
+  {l:'Resmikan, iurannya lewat kasir',c:7,p:[-2,-5,2,3],f:()=>{G.member+=6;warga(8)},h:'Bendaharanya menangis waktu serah terima. Kasnya ternyata lebih sehat dari kasmu.'},
+  {l:'Ganti semua gembok',c:-5,p:[3,4,-6,-5],f:()=>warga(-10),h:'Besoknya mereka main di depan gerbang, net-nya jemuran. Satu RT tidur nyenyak, kecuali yang punya jemuran.'},
+  {l:'Daftar jadi anggotanya',c:-2,p:[2,-3,7,4],f:()=>nama(3),h:'Kamu bayar iuran untuk main di lapanganmu sendiri. Bulan pertama sudah ditegur karena telat.'}]},
+ {k:'salahgrup',i:1,j:[2,3],y:'Satu member menawarkan bantuan. Foto profilnya berseragam.',t:'Kasus "HP kasir dibajak" terpecahkan',w:['Polisi Siber','Mbak Kasir'],s:['Ketemu, cuma 4 menit','Saya diam saja, Bos'],
+  b:'Satu member ternyata polisi siber, dan dengan senang hati menyelidiki. Hasilnya: tidak ada pembajak. Yang ada kasir yang kesal dan bos yang mengarang. Grup member ganti nama jadi "Korban Bos Pelit".',o:[
+  {l:'Mengaku, traktir satu grup',c:-6,p:[4,1,7,2],f:()=>nama(4),h:'Traktirannya tisu, satu orang satu gulung. Kali ini tidak kamu hitung.'},
+  {l:'Naikkan bonus kasir',c:-3,p:[1,2,-2,3],h:'Mbak Kasir langsung lupa semuanya. Ternyata ingatannya ada tarifnya.'},
+  {l:'Tuduh polisinya yang membajak',p:[-3,-4,4,-6],f:()=>nama(-5),h:'Dia tersenyum, lalu mencatat pelat nomormu.'}]},
+ {k:'coachsebelah',i:2,j:[3,5],y:'Kata Mas Udin, yang menerima buburnya bukan Coach.',t:'Buburmu dimakan pemilik sebelah',w:['Pemilik Sebelah','Juragan'],s:['Cuma kamu yang jenguk','Itu buat Coach...'],
+  b:'Hari itu dia memang sakit. "Karyawan saya 12, investor saya 3. Yang jenguk cuma musuh." Dia mengajak damai. Coach-mu ketahuan sehat walafiat.',o:[
+  {l:'Damai, 6 bulan tanpa perang harga',p:[-4,-1,-3,-2],f:()=>{G.damai=G.month+6;for(const v of G.rival)v.promo=0;pasar()},h:'Kalian salaman, dan satu area ikut berhenti banting harga. Pemain yang hobinya mengadu harga kalian mendadak kehilangan pekerjaan.'},
+  {l:'Minta Coach-nya saja',c:-6,p:[7,5,-2,2],f:()=>{if(jalan('academy'))G.murid=lim(G.murid+4,0,16*G.courts)},h:'Coach kembali penuh waktu. Dia minta tunjangan bubur.'},
+  {l:'Kirim tagihan buburnya',c:1,p:[-1,4,-4,-1],f:()=>{nama(-3);const v=G.rival.find(v=>!v.mega);if(v){v.promo=2;pasar()}},h:'Rp18 ribu, dibayar lunas. Besoknya tarif di sana turun lagi.'}]},
+ {k:'handuk',i:2,j:[2,4],y:'Satu handuk dibawa orang yang kopernya berstiker bandara.',t:'Handuk "HASIL CURIAN" sampai ke luar negeri',w:['Selebgram','Mbak Kasir'],s:['Beli di mana, Kak?','Itu nggak dijual'],
+  b:'Handukmu dipakai anak pejabat yang sedang liburan, dan fotonya viral. Komentar teratas: "Akhirnya ada yang jujur."',o:[
+  {l:'Jual versi resminya',c:10,p:[-3,-1,6,-4],f:()=>nama(2),h:'Laku 200 lembar. Yang asli tetap lebih dicari, karena harus dicuri.'},
+  {l:'Minta handuknya dikembalikan',p:[3,5,-4,4],f:()=>nama(-3),h:'Dikembalikan lewat ajudan, sudah dicuci dan disetrika. Katanya itu pengembalian pertama tahun ini.'},
+  {l:'Pura-pura tidak kenal',p:[-1,-2,-3,2],f:()=>nama(7),h:'Logomu memenuhi separuh foto. Kamu tetap bilang itu lapangan lain.'}]},
+ {k:'calo',i:1,j:[5,7],y:'Dia juga minta nomor tukang kacamu.',t:'Mantan calomu buka lapangan sendiri',w:['Mantan Calo','Juragan'],s:['Dari yang terbaik!','Kok nunjuk saya?'],
+  b:'Enam court, dibayar tunai. Di pidatonya dia bilang, "Saya belajar memeras dari yang terbaik," lalu menunjuk kamu. Semua tepuk tangan.',
+  aw:()=>{if(G.rival.length<AREA.maks&&!G.rival.some(v=>v.n==='Padel Jam Tujuh')){G.rival.push(pesA({n:'Padel Jam Tujuh',x:1.25,q:1.05,col:'#7c2d12',d:'Slotnya habis dalam 4 detik. Yang membeli mereka, yang menjual lagi juga mereka.'}));pasar()}},o:[
+  {l:'Naik panggung, tagih royalti',c:7,p:[-4,-3,1,-1],f:()=>nama(-4),h:'Dibayar di tempat, difoto wartawan. Judul beritanya bukan "Royalti".'},
+  {l:'Bikin aturan anti-calo sekarang',c:-6,p:[6,3,3,6],h:'Telat setengah tahun, tapi pemainmu tepuk tangan. Lebih pelan dari yang di sana.'},
+  {l:'Rekrut dia jadi admin booking',c:-3,p:[-4,-2,-3,3],f:()=>{G.member+=8},h:'Slotmu sekarang selalu habis dalam 4 detik. Kamu memutuskan tidak bertanya.'}]},
+ {k:'caleg',i:1,j:[5,7],y:'Dia bertanya pajaknya dihitung dari mana, lalu mencatat.',t:'Yang balihonya kamu pajaki, menang sungguhan',w:['Pak Dewan','Juragan'],s:['Program 100 hari!','Itu kan bercanda'],
+  b:'Dia keterusan nyaleg, dan menang. Program 100 hari pertamanya: pajak padel. Kamu protes, dia senyum. "Lho, kan Juragan yang ngajarin."',o:[
+  {l:'Bayar, minta kuitansi',c:-9,p:[2,1,-1,4],f:()=>nama(2),h:'Kuitansinya keluar tiga bulan lagi, lengkap dengan fotonya ukuran baliho.'},
+  {l:'Tawari main gratis tiap Rabu',c:-2,p:[-5,-6,0,3],f:()=>nama(-3),h:'Pajaknya ditunda. Yang datang 19 orang, yang main cuma ajudannya.'},
+  {l:'Ajak pemain protes bareng',p:[3,4,6,-6],f:()=>untungan(()=>nama(5),()=>{money(-14);R.bt=1}),h:()=>R.bt?'Protesnya berhasil, pajaknya dihapus dan diganti retribusi. Angkanya sama.':'Protesnya viral, pajaknya batal. Dia mengaku itu usulnya sejak awal.'}]},
+ {k:'kurang',i:0,j:[4,6],y:'Malamnya terdengar bunyi "pok" dari court yang sudah tutup.',t:()=>G.papan?'Peringkat 3 Trekkr Leaderboard: Udin':'Yang ditakuti satu grup WA: Udin',w:['Mas Udin','Bapak Kompetitif'],s:['Permisi, mau menang','Audit ELO-nya!'],
+  b:'Gajinya UMR, backhand-nya tidak. Tiap malam dia latihan lawan tembok, pakai raket sewaan. Bapak Kompetitif, yang raketnya Rp7 juta, baru saja kalah 6-1 dan minta ELO-nya diaudit.',o:[
+  {l:'Sponsori dia ke turnamen',c:-6,p:[5,-3,6,2],f:()=>nama(6),h:'Dia juara. Pidatonya singkat: "Maaf, lantainya belum sempat saya pel."'},
+  {l:'Jadikan lawan latihan berbayar',c:7,p:[-3,6,1,-4],h:'Antrenya dua minggu. Yang kalah wajib mengepel, jadi lantainya tetap bersih.'},
+  {l:'Audit, demi Bapak Kompetitif',c:-1,p:[-5,5,-4,1],h:'Hasilnya keluar. ELO Mas Udin memang salah, seharusnya lebih tinggi.'}]},
+ {k:'bintanglima',i:2,j:[3,5],y:'BudiAsli bertanya, masih mau paket berikutnya?',t:'Semua bintang limamu dihapus',w:['Tim HRD','Mbak Kasir'],s:['BudiAsli itu siapa?','Saya cuma bantu, Bos'],
+  b:'BudiAsli juga memberi bintang 5 ke klinik sunat, tukang tambal ban, dan mantannya. Kalimatnya sama semua: "Pelayanan ramah, pasti balik lagi." Ulasanmu dihapus semua, termasuk yang asli.',aw:()=>nama(-5),o:[
+  {l:'Minta member menulis ulang',c:-3,p:[3,2,4,3],f:()=>nama(3),h:'Masuk 40 ulasan jujur, rata-ratanya 3,9. Semuanya membahas tisu.'},
+  {l:'Sewa BudiAsli lagi',c:-1,p:[-4,-5,1,-5],f:()=>untungan(()=>nama(10),()=>{nama(-6);R.bt=1}),h:()=>R.bt?'Ketahuan dalam sehari. BudiAsli sekarang membuka kelas etika digital.':'Bintangnya balik dalam semalam. Kalimatnya sudah beda: "Pelayanan ramah, PASTI balik lagi."'},
+  {l:'Biarkan kosong, apa adanya',p:[2,5,-4,4],f:()=>{nama(-2);G.member+=2},h:'Yang datang malah bertambah. Mereka penasaran seburuk apa.'}]}];
+const BTK=new Set(BUNTUT.map(x=>x.k)),cariBt=(k,i)=>BUNTUT.find(x=>x.k===k&&x.i===i);
+// dipanggil saat pilihan drama diambil; mengembalikan isyarat untuk ditempel di kalimat hasil
+function catatBt(k,i){const x=!G.pst&&cariBt(k,i);if(!x||G.month-((G.btU||{})[k+i]??-99)<BTN.ulang||(G.bt||[]).some(y=>y.k===k))return'';
+ (G.bt=G.bt||[]).push({k,i,d:G.month,m:G.month+x.j[0]+Math.floor(Math.random()*(x.j[1]-x.j[0]+1))});return' '+x.y}
+const siapBt=()=>(G.bt||[]).filter(y=>y.m<=G.month&&cariBt(y.k,y.i)&&DRAMA.some(d=>d.k===y.k)).sort((a,b)=>a.m-b.m)[0];
+// di tengah bulan, menempati giliran drama. true kalau tampil; paling banyak satu tiap bulan
+function buntutT(){const y=!G.pst&&G.btM!==G.month&&siapBt();if(!y)return false;const x=cariBt(y.k,y.i),d=DRAMA.find(d=>d.k===y.k),n=G.month-y.d;G.btM=G.month;G.bt=G.bt.filter(z=>z!==y);(G.btU=G.btU||{})[y.k+y.i]=G.month;R.bt=0;if(x.aw)x.aw();
+ ask(isiD(x.t),`Ingat ini? ${n} bulan lalu: ${isiD(d.t)}. Kamu memilih "${isiD(d.o[y.i].l).replace(/["“”]/g,'')}".\n\n${isiD(x.b)}`,x.o.map((o,i)=>[o.l+(o.c?` (${o.c>0?'+':''}${rp(Math.abs(o.c)).replace(/ /g,'\u00a0')})`:''),()=>{if(o.c)money(o.c);if(o.f)o.f();puasI(...o.p);ukur('buntut',{cerita:y.k+y.i,pilihan:i+1,jeda:n});hud();return isiD(o.h)}]),{w:x.w,s:x.s});return true}
+// kalimat menggantung di Laporan, sebulan sebelum tagihannya datang
+const NANTI=['Ada yang menelepon kasir. Katanya dia masih ingat kamu.','Mas Udin bilang ada yang mencarimu. Orangnya tidak meninggalkan nama.','Satu keputusan lamamu sedang dalam perjalanan ke sini.'];
+const kartuBt=()=>!G.pst&&siapBt()?`<div class="msb"><small>Bulan depan</small><p class="gt">${NANTI[G.month%NANTI.length]}</p></div>`:'';
+</script>
+<script>// misteri.js
+// ---------- misteri "Siapa pengkhianatnya?": lima bab, satu bab tiap bulan, pelakunya beda tiap permainan
+// Tiga petunjuk (wkt malam/ramai, isi uang/jadwal, tls rapi/berantakan) selalu menunjuk tepat satu orang. "kamu" tidak ada di daftar tersangka:
+// kalau pelakunya kamu, jawaban yang benar adalah "Tidak ada yang cocok".
+// G.ms: {x pelaku, n lapangan sebelah, b bab terakhir yang tampil, m bulan bab berikutnya, hl member yang hilang, s [salah tuduh], z 1 = ditutup, ep/epM kabar terakhir di Laporan, ag kabar lanjutan}
+const MSR={mulai:3,rugi:.02,ulang:.6};
+STAF.push({n:'Satpam Sebelah',h:'cap',hc:'#5b6478',sk:'#b97a4b',baju:'#5b6478',kumis:1});
+const ORANG={
+ udin:{n:'Mas Udin',wkt:0,isi:1,tls:1,d:'Pulang paling malam. Hafal jam kosong, karena harus mengepel. Daftar belanjanya tidak terbaca siapa pun.',a:'Dia dibayar gorengan, totalnya Rp42 ribu. "Masih lebih besar dari bonus Juragan."',p:'Pecat',j:'manajer'},
+ kasir:{n:'Mbak Kasir',wkt:0,isi:0,tls:0,d:'Menutup kasir tiap malam. Tahu semua angka. Notanya bisa masuk pameran.',a:'Pacarnya kasir sebelah. Kamu kira mereka pacaran, ternyata audit.',p:'Pecat',j:'manajer'},
+ coach:{n:'Coach',wkt:1,isi:1,tls:1,d:'Adanya cuma di jam ramai. Hafal jam les semua murid. Rapornya seperti resep dokter.',a:'Dia kerja di dua lapangan, dan mengaku setia di dua-duanya. Kata istrinya, memang begitu polanya.',p:'Pecat',j:'manajer'},
+ bapak:{n:'Bapak Kompetitif',wkt:1,isi:1,tls:0,d:'Datang saat ramai, karena butuh penonton. Hafal jadwal main semua lawannya. Rekap skornya dijilid.',a:'Dia mau sebelah lebih kuat, biar menangnya berarti. Musim ini: menang 2, kalah 41, alasan 41.',p:'Coret dari member',j:'duta klub'},
+ om:{n:'Om Investor',wkt:1,isi:0,tls:0,d:'Datang saat ramai, buat menghitung kepala. Yang dibaca cuma laba. Laporannya selalu pakai sampul.',a:'Dia modali kamu, dia modali sebelah. Kalian perang harga, dia makan malam dari dua-duanya.',p:'Blokir nomornya',j:'komisaris'},
+ bank:{n:'Mas Bank',wkt:1,isi:0,tls:0,d:'Datang saat ramai, buat menghitung kepala. Yang dibaca cuma laba. Laporannya selalu pakai sampul.',a:'Dia menawari kamu pinjaman, dia menawari sebelah pinjaman. Kalian perang harga, dia makan bunga dari dua-duanya.',p:'Blokir nomornya',j:'komisaris'},
+ kamu:{n:'Juragan',wkt:0,isi:0,tls:1}};
+const BUKTI={wkt:['Bocornya selalu setelah lampu mati. Pantas ada yang rajin lembur tanpa minta uang lembur.','Bocornya siang bolong, di depan semua orang. Di negeri ini, itu justru paling aman.'],
+ isi:['Dia tahu labamu sampai ke rupiahnya. Orang pajak saja belum.','Dia hafal jadwalmu seminggu penuh. Kamu sendiri masih tanya kasir.'],
+ tls:['Tulisannya rapi, ada daftar isinya. Kerjaan orang ini di sini tidak pernah seniat itu.','Tulisannya "jatwal bulan ini, rahsia". Tiga hari kamu kira itu sandi.']};
+const RINGKAS={wkt:['Bocornya malam, setelah lampu mati','Bocornya saat court ramai'],isi:['Yang bocor angka laba','Yang bocor jadwal'],tls:['Tulisannya rapi dan niat','Tulisannya cakar ayam']};
+const tersangkaAwal=()=>['udin','kasir','coach','bapak',G.ms&&G.ms.o||(G.invT||G.pinjam&&G.pinjam.inv?'om':'bank')],tersangka=()=>tersangkaAwal().filter(k=>!G.ms.s.includes(k)),sblh=()=>(G.ms.n&&G.rival.some(v=>v.n===G.ms.n)?G.ms.n:'lapangan sebelah');
+const petunjuk=k=>BUKTI[k][ORANG[G.ms.x][k]],PTJ=['wkt','isi','tls'],sudahPt=()=>PTJ.slice(0,Math.max(0,Math.min(3,G.ms.b-1))).map(k=>RINGKAS[k][ORANG[G.ms.x][k]]);
+// member yang ikut bocor tiap bab; kembali kalau kasusnya terpecahkan
+const bocorM=()=>Math.max(1,Math.round(G.member*MSR.rugi)),hilangMs=()=>{const n=Math.min(Math.floor(G.member),bocorM());G.member-=n;G.ms.hl+=n;return n?` ${n} member pindah ke ${sblh()}.`:''};
+const BAB=[null,
+ {t:'Promomu sudah tayang. Di sebelah.',w:['Mbak Kasir','Mas Udin'],s:['Itu promo kita, Bos!','Typo-nya juga sama'],b:()=>`Promomu baru tayang besok. Di ${sblh()} sudah tayang hari ini, lengkap dengan typo-nya.\n\nYang tahu cuma lima orang: ${tersangka().map(k=>ORANG[k].n).join(', ').replace(/, ([^,]+)$/,', dan $1')}.`,
+  o:[['Kumpulkan semua orang',[2,3,-3,2],()=>'Lima orang duduk melingkar. Semuanya kaget. Kagetnya kompak, seperti sudah latihan.'],['Diam, pasang telinga',[-2,-1,2,1],()=>'Kamu pura-pura tidak tahu. Seisi lapangan juga pura-pura tidak tahu. Suasananya jadi sopan sekali.']],
+  g:'Empat orang bilang "bukan saya". Satu bilang "bukan saya" sebelum ditanya.'},
+ {t:'CCTV-nya merekam kucing',w:['Juragan','oren'],s:['Kamu lihat siapa?','Meong.'],b:()=>`Kameranya menghadap Si Oren, jadi pelakunya cuma terdengar. Tapi jamnya tercatat.\n\n${petunjuk('wkt')}`,
+  o:[['Geser kameranya (Rp3\u00a0jt)',[1,3,-1,3],()=>{money(-3);return'Sekarang menghadap pintu kantor. Si Oren pindah ke depan pintu kantor.'}],['Interogasi kucingnya',[1,-3,5,-2],()=>'Dia minta didampingi tuna. Sampai kaleng ketiga, dia tetap menggunakan hak untuk diam.']],
+  g:'Pemilik sebelah mengajak ngopi di parkiran. Katanya cuma mau tanya kabar.'},
+ {t:'Pemilik sebelah keceplosan',w:['Pemilik Sebelah','Juragan'],s:()=>[ORANG[G.ms.x].isi?'Rabu sore kosong, ya?':'Labamu lumayan, ya','Kok kamu tahu?'],b:()=>`Baru satu teguk kopi, dia sudah keceplosan. Lalu buru-buru membahas cuaca.\n\n${petunjuk('isi')}`,
+  o:[['Traktir lagi, biar lanjut (Rp1\u00a0jt)',[0,2,2,1],()=>{money(-1);return'Tiga gelas kemudian yang keceplosan malah kamu. Kopinya kamu juga yang bayar.'}],['Titip kabar palsu',[-3,2,-3,-1],()=>{const v=G.rival.find(v=>v.n===G.ms.n);if(v){v.q=Math.max(.7,v.q-.04);pasar()}return'Besoknya sebelah memasang spanduk "Padel Jam 3 Pagi, Pasti Ramai". Mas Udin tertawa. Kelima-limanya tertawa.'}]],
+  g:'Ada kertas jatuh di dekat pagar sebelah. Kertasnya milik kantormu.'},
+ {t:'Kertas di pagar sebelah',w:['Satpam Sebelah','Juragan'],s:['Bukan punya saya','Ini laporan siapa?'],b:()=>`Isinya rencana bulan depanmu, difotokopi dua kali. Satu arsip, satu buat yang di sana.\n\n${petunjuk('tls')}`,
+  o:[['Tes tulisan semua karyawan',[2,3,-3,-3],()=>'Dua orang mendadak sakit tangan. Satu menulis pakai huruf cetak, sambil menatap matamu.'],['Simpan jadi barang bukti',[-1,-1,2,2],()=>'Kamu masukkan ke plastik klip, seperti di film. Plastiknya bekas gorengan.']],
+  g:'Petunjuknya lengkap. Bulan depan kamu harus menunjuk satu orang, dan dia tahu itu.'}];
+function mulaiMs(){const o=tersangkaAwal()[4],x=pilihP([...tersangkaAwal(),'kamu'],k=>'m:'+k);catatP('m:'+x);const L=G.rival.filter(v=>!v.mega);G.ms={x,o,n:L.length?one(L).n:'',b:0,m:G.month,hl:0,s:[],z:0}}
+// di tengah bulan, menempati giliran drama. true kalau tampil
+function misteriT(){if(G.pst||sultanK()||G.month<MSR.mulai)return false;if(!G.ms){if(!G.rival.length)return false;mulaiMs()}const M=G.ms;if(M.z||G.month<M.m)return false;if(M.b>=4)return tuduhT();
+ const n=M.b+1,B=BAB[n];M.b=n;M.m=G.month+1;M.lb=G.month;
+ ask(isiD(B.t),B.b(),B.o.map(([l,p,f],i)=>[l,()=>{const h=f();puasI(...p);const r=hilangMs();ukur('misteri',{bab:n,pilihan:i+1});return h+r}]),{w:B.w,s:isiD(B.s)});return true}
+// bab 5: tombolnya berupa kartu orang, supaya petunjuk bisa dicocokkan di satu layar
+function tuduhT(){const M=G.ms,L=tersangka(),dua=M.s.length;M.lb=G.month;
+ ask(dua?'Tunjuk lagi. Ini yang terakhir.':'Siapa pengkhianatnya?',sudahPt().map((x,i)=>`${i+1}. ${x}.`).join('\n'),[...L.map(k=>[ORANG[k].n,()=>jawabMs(k)]),...(M.s.includes('kamu')?[]:[['Tidak ada yang cocok',()=>jawabMs('kamu')]])]);
+ $('mbox').querySelectorAll('.btn.ch').forEach((b,i)=>{const k=L[i];b.classList.add('alt','org3');b.innerHTML=k?`${imgMuka(ORANG[k].n)}<span><b>${ORANG[k].n}</b><small>${ORANG[k].d}</small></span>`:'<span><b>Tidak ada yang cocok</b><small>Kelimanya punya alibi. Berarti ada orang keenam.</small></span>'});pasangMuka($('mbox'));return true}
+const tutupMs=t=>{Object.assign(G.ms,{z:1,ep:t,epM:G.month+1})},pulihMs=()=>{const n=G.ms.hl;G.member+=n;G.ms.hl=0;return n?` ${n} member yang bocor balik lagi.`:''};
+function jawabMs(k){const M=G.ms,O=ORANG[M.x],T=ORANG[k],benar=k===M.x;ukur('misteri',{bab:5,hasil:benar?'benar':'salah',pelaku:M.x,coba:M.s.length+1});
+ if(benar&&k==='kamu'){ask('Pelakunya kamu sendiri',`Semua karyawan dikumpulkan, buktinya diputar, dan yang muncul akunmu. Tiap malam kamu pamer omzet, promo, sampai sandi Wi-Fi di story. Caption-nya: "Kerja dalam diam."`,[
+   ['Minta maaf, traktir gorengan (Rp2\u00a0jt)',()=>{money(-2);puasI(4,3,5,4);nama(4);const r=pulihMs();tutupMs('Pelakunya kamu sendiri. Akunmu sekarang digembok, sandi Wi-Fi-nya sudah diganti.');return'Gorengannya habis dalam 3 menit. Mbak Kasir minta sandi akunmu, buat jaga-jaga.'+r}],
+   ['"Akun saya dibajak"',()=>{puasI(-3,-2,3,-3);nama(-3);const r=pulihMs();tutupMs('Pelakunya kamu sendiri, dan semua orang tahu itu.');return'Tidak ada yang percaya. Caption-nya terlalu khas kamu.'+r}],
+   ['Jadikan konten',()=>{puasI(-1,-5,6,-2);nama(8);const r=pulihMs();tutupMs('Pelakunya kamu sendiri. Videonya sudah ditonton 300 ribu orang.');return'Videonya lebih ramai dari lapangannya. Sebelah ikut membagikan.'+r}]],{w:['Mbak Kasir','Juragan'],s:['Ini akun siapa, Bos?','...saya bisa jelaskan']});return null}
+ if(benar){const N=O.n;ask(`${N} mengaku`,O.a,[
+   [O.p,()=>{puasI(2,5,-4,3);nama(3);const r=pulihMs();tutupMs(`Pelakunya ${N}. Sekarang dia ${O.j} di ${sblh()}.`);return`Besoknya dia jadi ${O.j} di ${sblh()}, bayarannya dua kali lipat. Ternyata berkhianat itu jenjang karier.${O.j==='manajer'?' Minggu depannya dia balik. Di sana disuruh kerja.':''}`+r}],
+   ['Maafkan',()=>{puasI(5,-3,6,1);const r=pulihMs();tutupMs(`Pelakunya ${N}. Sudah dimaafkan, belum tentu sudah berhenti.`);M.ag={t:'maaf',m:G.month+2};return'Dia menangis, kamu menangis. Sambil menangis, dia memfoto laporanmu.'+r}],
+   ['Jadikan agen ganda (Rp5\u00a0jt)',()=>{money(-5);puasI(-2,4,-1,-1);const r=pulihMs();tutupMs(`Pelakunya ${N}. Sekarang dia bekerja untukmu. Dan untuk ${sblh()}.`);M.ag={t:'ganda',m:G.month+2};return'Sekarang dia membohongi dua bos sekaligus. Akhirnya bakatnya terpakai.'+r}]],{w:[N,'Juragan'],s:['Saya khilaf, Bos','Khilaf kok berkala']});return null}
+ M.s.push(k);const habis=M.s.length>1,sx=k==='kamu'?'Semua lega, terutama satu orang.':`${T.n} menangis. Netizen membela dia. Kamu bikin video minta maaf pakai kemeja putih. Yang merekam: pelaku aslinya.`;nama(-5);
+ if(!habis){M.m=G.month+1;puasI(-2,-3,1,-2);return`${k==='kamu'?'Bukan itu jawabannya. ':'Salah orang. '}${sx}${hilangMs()} Bulan depan kamu masih punya satu kesempatan.`}
+ M.hl=0;puasI(-2,-3,2,-2);tutupMs(M.x==='kamu'?'Pelakunya ternyata kamu sendiri, lewat story yang kamu unggah tiap malam.':`Pelakunya ${O.n}. Dia mengaku sendiri, karena kasihan melihatmu.`);
+ return M.x==='kamu'?'Salah lagi. Mbak Kasir akhirnya memutar buktinya: story-mu sendiri, tiap malam, lengkap dengan omzet. Caption-nya: "Kerja dalam diam."':`Salah lagi. ${O.n} akhirnya mengaku sendiri, karena kasihan. ${O.a} Member yang bocor tidak balik.`}
+// akhir bulan: kelanjutan yang dimaafkan atau dijadikan agen ganda. Hasilnya diundi, jadi tidak selalu sama
+function bulanMs(){const M=G.ms;if(!M||!M.ag||G.pst||G.month<M.ag.m)return;const g=M.ag.t==='ganda',ok=Math.random()<MSR.ulang,N=ORANG[M.x].n,n=bocorM()*2,v=G.rival.find(v=>v.n===M.n);M.ag=null;
+ if(g&&ok){G.member+=n;nama(3);if(v)v.q=Math.max(.7,v.q-.08);M.ep=`Berkat kabar palsu dari ${N}, ${sblh()} membuka kelas jam 3 pagi. ${n} membernya daftar di tempatmu.`}
+ else if(g){G.member=Math.max(0,G.member-n);nama(-6);M.ep=`${N} ketahuan jadi agen ganda. ${sblh()[0].toUpperCase()+sblh().slice(1)} membacakan chat kalian di depan member. ${n} member pindah.`}
+ else if(ok){semuaPuas(3);M.ep=`${N} datang minta kasbon. Ternyata sebelah berhenti membayar, jadi sekarang dia setia lagi.`}
+ else{G.member=Math.max(0,G.member-n);M.ep=`Bocor lagi, orangnya sama. Kali ini ${N} mengirimimu undangan syukurannya. ${n} member pindah.`}
+ M.epM=G.month;ukur('misteri',{bab:6,hasil:(g?'ganda':'maaf')+(ok?'_baik':'_buruk')})}
+// berkas kasus di Laporan: petunjuk yang sudah terkumpul, ditutup satu kalimat menggantung
+function kartuMs(){const M=G.ms;if(!M||G.pst)return'';if(M.z)return M.epM===G.month?`<div class="msb"><small>Kasus orang dalam</small><p class="gt">${M.ep}</p></div>`:'';if(!M.b)return'';
+ const L=sudahPt(),salah=M.s.length?'Yang kamu tunjuk bukan pelakunya. Yang asli ikut menghibur dia.':'',baru=M.lb===G.month-1;return`<div class="msb"><small>Kasus orang dalam, bab ${M.b} dari 5</small>${L.length?`<ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<p class="gt">${salah||(baru?BAB[M.b].g:'Bulan ini tenang. Terlalu tenang.')}</p></div>`}
+</script>
 <script>// kota.js
 // ---------- watak tiap kota: siapa yang main, musimnya, tantangannya, dan misinya. Hasil riset kebiasaan main dan nongkrong di tiap kota.
 // sl: tingkat kesulitan 1 sampai 4, w: porsi kelompok pemain (urut GK), wg: siapa yang main [nama, besar, warna] (komposisi di game, bukan data nyata)
@@ -4821,7 +4976,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi atau home dibuka (paling sering tiap 5 menit) dan saat game dilihat lagi setelah ditinggal.
 // Di home langsung muat ulang sendiri, sekali per versi. Di Atur strategi pemain yang mengetuk. Saat bulan berjalan tidak diganggu.
-const VERSI='e414c12b8086',VB={t:Date.now(),ada:false};
+const VERSI='83fcd2e20283',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 const diJudul=()=>mode==='title'&&!$('title').hidden&&$('modal').hidden&&$('akun').hidden&&!document.hidden;
@@ -4940,7 +5095,7 @@ function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.
  <h3 class="jl">Jam ramai dan sepi</h3><p class="note">Court terisi ${Math.round(R.occ*100)}% waktu buka. Paling sepi ${['pagi','siang','sore','malam'][b.indexOf(Math.min(...b))]}.</p><div class="occ"><i data-t="Kamu" style="left:${lim(R.occ*100,5,96)}%"></i><i class="be" data-t="Impas ${Math.round(R.be*100)}%" style="left:${lim(R.be*100,10,90)}%"></i></div><div class="blok">${['Pagi','Siang','Sore','Malam'].map((t,i)=>`<span><div><i class="${b[i]<.35?'lo':''}" style="height:${b[i]*100}%"></i><em>${Math.round(b[i]*100)}%</em></div>${t}</span>`).join('')}</div>${teksIsi(rataPuas())}
  ${lb?kartuTop('papan'):''}<div class="lps0"> ${lipat('orang','Kata pemain',`${kb?`${kb} pemain berhenti. `:''}${biangK()}`,'Lihat',`${daftarPuas(1)}${kartuPergi()}${kartuAcL(b)}`)}
  ${lb?lipat('papan',G.pst?'Trekkr Leaderboard':'Peringkat lengkap','Putra, putri, dan fixmix','Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${tautP('papan','laporan')}</div>`):''}</div>
- <h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
+ ${kartuMs()||kartuBt()}<h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
  <div class="foot"><button class="btn" id="toRek">Lihat rekomendasi</button></div>`;
  const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);G.rkP=Object.fromEntries([...Object.entries(G.rkP||{}).filter(x=>G.month-x[1]<6),...rek.map(x=>[x.l,G.month])]);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
  if(naik)rayaLevel(lv0)}
@@ -5300,7 +5455,7 @@ function step(dt){R.t+=dt;const W=CFG.minggu,H=R.close-6,wk=Math.min(3,R.t/W|0);
  if(G.loc==='permukiman'&&noise){G.warga=Math.min(100,G.warga+dt*noise**.7*(h>=18?1.9:.35)*(G.up.redam?.35:1)*(G.atur.dj?1.35:1)*(G.atur.senyap?.7:1));if(G.warga>=100)return undi(pakRT)}
  if((R.sayT-=dt)<=0){R.sayT=rnd(4,6.5);celetuk()}
  if(R.jrQ&&R.jrQ.length&&R.t>R.jrQ[0].at)return undi(()=>tandingJr(R.jrQ.shift()));if(R.tg&&R.t>R.tg.at[0])return undi(tanyaT);
- if(R.t>R.evAt)return undi(()=>{R.evAt=1e9;return event()});if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return undi(()=>T.k==='sirnas'?dramaSir(T):dramaTurnamen(T));if(R.t>R.ktAt)return undi(()=>{R.ktAt=1e9;return intrikKt()});if(R.t>R.drAt&&undi(()=>{R.drAt=R.dr2At;R.dr2At=1e9;return dramaPemain()}))return
+ if(R.t>R.evAt)return undi(()=>{R.evAt=1e9;return event()});if(T&&((!T.d1&&T.left<=.92)||(T.d1&&!T.d2&&T.left<=.5)))return undi(()=>T.k==='sirnas'?dramaSir(T):dramaTurnamen(T));if(R.t>R.ktAt)return undi(()=>{R.ktAt=1e9;return intrikKt()});if(R.t>R.drAt&&undi(()=>{R.drAt=R.dr2At;R.dr2At=1e9;return misteriT()||buntutT()||dramaPemain()}))return
  if(R.t>=R.end)endRound()}
 function bayar(c,i){const H=R.close-6,k=c.t*H/2/R.end,u=unit(c)*k,kf=k*(c.tag==='turnamen'||c.tag==='sirnas'?2:1),per=fasSesi(G)*kf,pk=parkirPer(G)*k,L=R.log;L.sewa+=u;for(const x of FASU)if(G.up[x.k]&&x.m)catatFas(L,x.k,x.m*kf);L.parkir+=pk;L.n+=k*30;if(c.tag)L.tag[c.tag]=(L.tag[c.tag]||0)+k*30;G.cash+=u+per+pk;const tot=u+per+pk;if(tot>.5){float(i,'+'+rp(tot),'#ffc91f',17);floats[floats.length-1].h=puasG()[c.g||'pemula'];snd('cash',sisiSu(i))}c.st='open';c.t=rnd(.05,.25);c.players=[];hud()}
 // tiap minggu: rating mendekati mutu, member tumbuh atau kabur, nama memudar
@@ -5360,7 +5515,8 @@ function juara(){const T=[...TIM].sort(()=>Math.random()-.5).slice(0,4),a=one([0
  <p>${ngibul?'Si siluman juara kelas Beginner. Pidatonya: "Jujur, saya juga kaget."':judul?`Selamat datang di ${judul} Open. Pialanya bentuk logo, dan hadiah utamanya foto bareng spanduk.`:spon?'Sponsor puas, spanduknya masuk semua foto. Termasuk foto toilet.':'Seru, tapi sponsor belum tertarik. Naikkan nama tempatmu dulu.'}</p><p>${dd}</p>${promoBox(['Mau bikin turnamen beneran?',ngibul?'Ya pakai turnamenpadel.com. Mau tahu level asli pemain sebelum kena siluman? Cek di Trekkr.':'Ya pakai turnamenpadel.com. Undian, jadwal, dan skor live beres. Goodie bag tetap urusanmu.'],tautP('turnamen','juara')+(ngibul?tautP('papan','juara').replace('<a ','<a class="dua" '):''))}<div class="struk" style="margin:0 0 14px"><div><span>Pendaftaran ${ps} pasangan</span><b>${rp(daftar)}</b></div><div><span>Sponsor${judul?' '+judul:''}</span><b>${spon?rp(spon):'-'}</b></div></div><button class="btn" id="bt">Tutup acara</button>`;$('mbox').scrollTop=0;$('modal').hidden=false;$('bt').onclick=()=>{$('modal').hidden=true;paused=false;last=0;tray()}}
 // ---------- kejadian
 function ask(t,b,opts,ad){paused=true;const m=$('mbox'),bagi=ad&&DRAMA.includes(ad),opsi=opts.map(o=>o[0]);m.innerHTML=(ad?'<canvas class="ad" aria-hidden="true"></canvas>':'')+'<h2></h2><p></p>';m.querySelector('h2').textContent=t;{const p=m.querySelector('p');p.textContent=b;p.style.whiteSpace='pre-line'}opts.forEach(([l,f],i)=>{const e=document.createElement('button');e.className='btn ch'+(i?' alt':'');e.textContent=l;e.onclick=()=>{const c0=G.cash,p0={...puasG()},kt0=ktSnap(),res=f();if(res==null)return;simpanJalan();const d=G.cash-c0;m.innerHTML='<h2></h2><p></p>'+hasilPuas(p0)+hasilKt(kt0)+'<button class="btn">Lanjut</button>';m.children[0].textContent=d>.01?'+'+rp(d):d<-.01?rp(d):'Oke, Juragan';m.children[1].textContent=res;m.querySelector('.btn').onclick=()=>{$('modal').hidden=true;paused=false;last=0;pasar();tray();if(mode==='plan')rencana();if(R&&R.t>=R.end)endRound()};if(bagi)tombolT(m,ad,t,b,opsi,l,'hasil')};m.append(e)});if(bagi)tombolT(m,ad,t,b,opsi,'','tanya');$('modal').hidden=false;if(ad)panggung(m.firstChild,ad)}
-function event(){if(G.month===1){const e=ragam('b:',BUKA_EV);return ask(e.t,e.b,e.o)}if(tamuInv()||dramaPuas())return;const f=EVENTS.find(e=>e.first&&e.when());if(f&&Math.random()<.75)return ask(f.t,f.b,f.o);if(!G.izin&&G.month>=3&&Math.random()<.45)return sidak();ceritaP()}
+function event(){if(G.month===1){const e=ragam('b:',BUKA_EV);return ask(e.t,e.b,e.o)}if((jalan('turnamen')||jalan('sirnas')||R.drAt>R.end)&&(misteriT()||buntutT()))return;if(tamuInv()||dramaPuas())return; // bulan turnamen: giliran dramanya dipakai turnamen
+const f=EVENTS.find(e=>e.first&&e.when());if(f&&Math.random()<.75)return ask(f.t,f.b,f.o);if(!G.izin&&G.month>=3&&Math.random()<.45)return sidak();ceritaP()}
 function sidak(){const c=CFG.izin;ask('Sidak! Mana izinnya?','Petugas datang bawa stiker segel ukuran jumbo. Kamu bawa senyum. Senyum tidak termasuk dokumen PBG.',[[`Urus izin sekarang (${rp(c+25)}, termasuk denda)`,()=>{if(G.cash<c+25)return'Uangmu kurang, jadi petugasnya menunggu. '+seal(7);money(-c-25);G.izin=1;return'Izin beres. Kamu sekarang spesies langka: lapangan yang berizin.'}],['Pasrah disegel sementara',()=>seal(11)]])}
 function seal(s){R.courts.forEach(c=>{c.st='seal';c.t=s;c.players=[]});rate(-.1);nama(-6);return'Semua court disegel hampir seminggu. Stikernya lumayan estetik.'}
 function pakRT(){const n=10+G.courts*6;ask('Pak RT datang, bawa 11 warga','"Bunyi pok-pok-pok itu masuk ke mimpi istri saya. Di mimpinya pun dia kalah."',[[`Kompensasi + bingkisan (${rp(n)})`,()=>{money(-n);G.warga=25;return'Warga pulang bawa bingkisan. Dua orang malah daftar member.'}],['Janji tutup jam 20.00 bulan depan',()=>{G.early=1;G.warga=30;return'Warga tenang. Jam paling ramai kamu juga ikut tenang.'}]])}
@@ -5371,7 +5527,7 @@ function endRound(){siapRaya();tutupTg();R.courts.forEach((c,i)=>{if(c.st==='pla
  if(bankBln(G))G.bank=Math.max(0,G.bank-G.bankP);if(G.bank2>0){G.bunga2+=G.bank2*P2.bunga;G.bank2=G.bank2-G.bank2P<.05?0:G.bank2-G.bank2P}G.mertua-=mertuaBln(G);if(invBln(G)&&--G.invLeft<=0){G.inv=0;G.invT=''}if(G.owe){if(!G.oweLeft)G.oweLeft=5;if(--G.oweLeft<=0){G.owe=0;G.oweLeft=0}}
  ausBulan();bulanYouth(L);if(G.pst)catatCab(ti-to);else catatBep(op);const cab=bulanCab(cp);G.pst?cekAsal(G.pst.net||0,G.pst.occL||0):cekAsal(ti-to,R.occ);const jrA=bulanJr(L),hc=cab.reduce((s,x)=>s+x[1],0),keluar=[...row,...utang].reduce((s,x)=>s+x[1],0),net=ti-to+hc;G.cash+=hc-keluar;R.balik=sisa0-totalUtang().sisa;R.cab=cab;G.untung=net>0?(G.untung||0)+1:0;R.costs=[...(L.prog?[['Biaya program',L.prog]]:[]),...(L.jrC?[['Latihan dan tanding atlet',L.jrC]]:[]),...(L.rusak?[[`Perbaikan court (${L.nRusak}x)`,L.rusak]]:[]),...row];R.utang=utang;
  if(!sultanK())G.life+=net;catatPajak(net);G.best=Math.max(G.best,net);R.net=net;catatRw();if(G.month===1){const v=nilaiBuka(R.occ,R.be),b=BUKA[v];R.buka=b;G.bukaH=v;nama(b.f);rate(b.r);G.member+=b.m}G.occL=R.occ;G.netL=net;G.untB=net>0?(G.untB||0)+1:0;G.blokL=L.blok.map(x=>x[1]?x[0]/x[1]:0);G.month++;bulanBep();bulanKt(L);catatTahun();akhirS(L);G.warga=Math.max(0,G.warga-22);G.buzz=(G.buzz||0)*.4;G.influN*=.8;G.eksN=(G.eksN||0)*.8;G.kenang=G.kenang.filter(x=>--x.n>0);for(const k in PROG)if(PROG[k].w)G.bosan[k]=G.progB[k]?(G.bosan[k]||0)+1:Math.max(0,(G.bosan[k]||0)-2);
- {const s=pangsa();R.share=s.me;R.porsi=porsi();R.nomA=nomorA(s);R.nomL=G.nomA;G.nomA=R.nomA}bulanKisah();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;G.habis=G.cash>CFG.debtLimit?0:1;save();hud();hint('');if(G.cash>CFG.debtLimit||!bisaAkhirK())ukur(G.cash<=CFG.debtLimit?'bangkrut':'bulan',{bulan:G.month-1,level:pangkat()+1});snd(net>0&&!G.habis?'laba':'rugi');G.cash<=CFG.debtLimit?tawarAkhirK()||bust():report()}
+ {const s=pangsa();R.share=s.me;R.porsi=porsi();R.nomA=nomorA(s);R.nomL=G.nomA;G.nomA=R.nomA}bulanKisah();bulanMs();mode='report';R.ti=ti;G.saran=G.cash>CFG.debtLimit?kumpulSaran(G.blokL):null;R.capai=G.cash>CFG.debtLimit?cekTarget():[];R.tkh=G.cash>CFG.debtLimit?nilaiTakhta():null;G.habis=G.cash>CFG.debtLimit?0:1;save();hud();hint('');if(G.cash>CFG.debtLimit||!bisaAkhirK())ukur(G.cash<=CFG.debtLimit?'bangkrut':'bulan',{bulan:G.month-1,level:pangkat()+1});snd(net>0&&!G.habis?'laba':'rugi');G.cash<=CFG.debtLimit?tawarAkhirK()||bust():report()}
 function copy(b,t){const ok=()=>{b.textContent='Tersalin! Tempel di grup padel'},no=()=>{b.textContent=t;b.style.userSelect='text'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
 function sponsor(done){const m=$('mbox');let s=5;m.innerHTML=`<div class="tk" style="margin:0 5px 5px 0"><h3>Main bareng tanpa ribut skor</h3><p>Pakai Trekkr Quick Match: bikin Americano atau Mexicano langsung di browser, dan ELO tiap pemain ikut dihitung. Cek ke sini.</p>${tautP('quick','bonus','m')}<button id="cls" disabled></button></div>`;$('modal').hidden=false;const b=$('cls'),tick=()=>{b.textContent=s>0?`Bonus dalam ${s} detik`:'Ambil bonus';b.disabled=s>0;if(s-->0)setTimeout(tick,1000)};tick();b.onclick=()=>{$('modal').hidden=true;done()}}
 function bust(kudeta){const o=G,S=!kudeta&&o.bank+o.bank2>0&&o.bank+o.bank2>=o.inv?['Court disita bank.','Orang bank yang dulu cuma mau ngopi sekarang pegang kuncinya.']:kudeta||o.inv>0?['Kamu dikudeta investor.',(o.merek||'Lapanganmu')+' resmi berganti nama jadi Padel-ema. Kamu dapat 1 kaus.']:['Balik kerja kantoran.','Lapangan dibeli orang yang yakin padel nggak akan pernah jenuh. HRD menyambutmu dengan senyum.'],Z=sebabTutup(o,kudeta),txt=`${o.merek||'Lapangan padelku'} DIJUAL RUGI di bulan ${o.month-1}. ${o.courts} court${o.cash<0?', minus '+rp(-o.cash):''}. Ada yang minat? Nego sampai jadi.`;
