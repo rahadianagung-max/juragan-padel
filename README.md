@@ -44,6 +44,7 @@ HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa dependensi.
 - `src/tipe.js`: 13 tipe lapangan pesaing (artis, gudang, open air, dan lainnya). Tiap tipe mengancam kelompok pemain tertentu dan punya obat, jalan tengah, dan jebakan sendiri; obatnya lebih murah dan ampuh kalau program yang cocok sedang jalan. Juga kabar lanjutan 2-3 bulan kemudian, empat cerita lapangan gulung net, dan latar gambarnya
 - `src/buntut.js`: keputusan berbuntut, pilihan di sepuluh drama ditagih 2-7 bulan kemudian (`BUNTUT`), dengan isyarat halus saat memilih dan kalimat menggantung di Laporan
 - `src/misteri.js`: misteri "Siapa pengkhianatnya?", lima bab satu tiap bulan mulai bulan 3; pelakunya beda tiap permainan, tiga petunjuk selalu menunjuk tepat satu orang (bisa juga kamu sendiri)
+- `src/ending.js`: sepuluh ending rahasia (`ENDING`), daftar "???" di tab Klub, isyarat di Laporan dan layar tamat; koleksinya (`G.akh`) ikut ke lapangan baru lewat `bawaG`
 - `src/radar.js`: radar investor, court yang ramai dan untung mengundang pesaing baru; pesaing juga menguat mengikuti level
 - `src/area.js`: satu area berisi 5 sampai 10 lapangan yang berebut pemain; jumlah pesaing, porsi, peringkat, dan gerakan pesaing
 - `src/asal.js`: kota asal yang dipilih saat mulai main, dan pengaruhnya ke sewa, tarif, pesaing, dan pengunjung

@@ -16,7 +16,7 @@ const ALAMAT='https://juragan.trekkr.online/';
 // akun Trekkr di Threads dan Instagram: disebut di semua teks Threads, teks badge, dan gambar badge (bukan di WhatsApp)
 const SOSMED='@trekkrpadel',tanpaAt=s=>s.replace(/@(?=[\w.])/g,''),sebutS=s=>`${tanpaAt(s)}\n\nGame dari ${SOSMED}`; // nama lapangan pemain tidak boleh menyebut akun orang lain
 const linkThr=(s,u)=>`https://www.threads.com/intent/post?text=${encodeURIComponent(sebutS(s))}&url=${encodeURIComponent(u)}&tag=padel`;
-function teksWA(t){const u=ALAMAT+'?dari=wa',k=t==='klasemen'&&teksKla()||t==='tantang'&&teksLg()&&teksLg()+' '+u;if(k)return k;if(G.month<2)return'Emang lo pikir gampang ngurus lapangan padel? Cobain Juragan Padel, gratis di browser HP: '+u;
+function teksWA(t){const u=ALAMAT+'?dari=wa',k=t==='klasemen'&&teksKla()||t==='tantang'&&teksLg()&&teksLg()+' '+u||t==='ending'&&AKT&&teksAk(AKT)+' '+u;if(k)return k;if(G.month<2)return'Emang lo pikir gampang ngurus lapangan padel? Cobain Juragan Padel, gratis di browser HP: '+u;
  const A=angkaPamer();return`Gue lagi ngurus ${merek()} di game Juragan Padel. ${A.bln} bulan jalan, ${A.laba<0?'sudah rugi':'sudah laba'} ${rp(Math.abs(A.laba))}. Emang lo pikir gampang ngurusnya? Coba kalahin gue: ${u}`.replace(/\u00a0/g,' ')}
 const tombolWA=t=>`<a class="btn wa" data-wa="${t}" href="https://wa.me/" target="_blank" rel="noopener">Ajak teman lewat WhatsApp</a>`;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent(teksWA(a.dataset.wa));ukur('bagikan',{cara:'wa',tempat:a.dataset.wa})},true);

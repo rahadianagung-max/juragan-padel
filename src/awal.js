@@ -46,7 +46,7 @@ function modalPage(){siapD();D.modal=1;susunModal();mode='plan';snap(modalPage);
  <div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button class="btn alt" id="bk" style="margin:0;padding-left:16px;padding-right:16px">Kembali</button><button class="btn" id="ok2" style="margin:0">Bangun!</button></div></div>`;
  keep('plan');pasangBk(modalPage);
  $('plan').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D[b.dataset.k]=isNaN(v)?v:+v;gambarD(modalPage,D.bk)});$('bk').onclick=()=>{D.bk='';buildPage()};
- $('ok2').onclick=()=>{const o=G;G=asG();G.runs=o.runs;G.sound=o.sound;G.dseen=o.dseen;G.kbr=o.kbr;G.lg=o.lg;G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=ada-b;G.modal=ada;G.bangun=Math.round(b);G.bep=0;G.invW=W;if(W)G.invT='bagi';G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:W?'bagi':D.t,bunga:0,bagi:0,sejak:1};G.price=harga;G.month=1;isiArea();save();ukur('mulai',{kota:D.kota,court:D.n,tamu:AKUN.st==='masuk'?0:1,sumber:D.inv?D.bank?'dua':'inv_'+D.t:D.bank?'bank':'sendiri'});catatMain();proyek()}}
+ $('ok2').onclick=()=>{const o=G;G=asG();G.runs=o.runs;bawaG(o);G.courtAwal=D.n;G.mewah=mewahOf(D.n,D.jenis,D.up);G.up={...D.up};G.atap=D.atap;G.izin=D.izin;G.cash=ada-b;G.modal=ada;G.bangun=Math.round(b);G.bep=0;G.invW=W;if(W)G.invT='bagi';G.pinjam={bank:D.bank,mertua:G.mertua,inv:D.inv,t:W?'bagi':D.t,bunga:0,bagi:0,sejak:1};G.price=harga;G.month=1;isiArea();save();ukur('mulai',{kota:D.kota,court:D.n,tamu:AKUN.st==='masuk'?0:1,sumber:D.inv?D.bank?'dua':'inv_'+D.t:D.bank?'bank':'sendiri'});catatMain();proyek()}}
 
 // ---------- bulan pertama: satu program saja. Tab lain dan tarif datang mulai bulan 2
 const satuP=(L,k)=>L.includes(k)?[]:[k];

@@ -72,7 +72,7 @@ function report(){const lv0=lvl(),naik=R.pkN==null&&(R.pkN=cekPangkat())>=0,L=R.
  <h3 class="jl">Jam ramai dan sepi</h3><p class="note">Court terisi ${Math.round(R.occ*100)}% waktu buka. Paling sepi ${['pagi','siang','sore','malam'][b.indexOf(Math.min(...b))]}.</p><div class="occ"><i data-t="Kamu" style="left:${lim(R.occ*100,5,96)}%"></i><i class="be" data-t="Impas ${Math.round(R.be*100)}%" style="left:${lim(R.be*100,10,90)}%"></i></div><div class="blok">${['Pagi','Siang','Sore','Malam'].map((t,i)=>`<span><div><i class="${b[i]<.35?'lo':''}" style="height:${b[i]*100}%"></i><em>${Math.round(b[i]*100)}%</em></div>${t}</span>`).join('')}</div>${teksIsi(rataPuas())}
  ${lb?kartuTop('papan'):''}<div class="lps0"> ${lipat('orang','Kata pemain',`${kb?`${kb} pemain berhenti. `:''}${biangK()}`,'Lihat',`${daftarPuas(1)}${kartuPergi()}${kartuAcL(b)}`)}
  ${lb?lipat('papan',G.pst?'Trekkr Leaderboard':'Peringkat lengkap','Putra, putri, dan fixmix','Lihat',`<div class="tk">${tabelKl()}<p>${G.papan?'Peringkat bikin mereka balik buat menyalip.':'Pasang Leaderboard permanen biar mereka tetap betah tanpa liga.'} Liga dan rankingnya pakai Trekkr.</p>${tautP('papan','laporan')}</div>`):''}</div>
- ${kartuMs()||kartuBt()}<h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
+ ${kartuMs()||kartuBt()||kartuAk()}<h3 class="jl">Rincian uang</h3><p class="note">Masuk ${rp(R.ti)}, keluar ${rp(-out)}.</p>${uang}</div>
  <div class="foot"><button class="btn" id="toRek">Lihat rekomendasi</button></div>`;
  const[rek,cat]=susunRek(S,R.srn||[]);if(S.l===''||!rek.some(x=>x.l===S.l))cat.unshift(S.t);G.rkP=Object.fromEntries([...Object.entries(G.rkP||{}).filter(x=>G.month-x[1]<6),...rek.map(x=>[x.l,G.month])]);simpanLap({k:kunciLap(),h:isi,ks:kis,w:(G.saran||{st:['aman','Aman']}).st,r:rek,c:cat.slice(0,3),tr:G.price});gambarLap();
  if(naik)rayaLevel(lv0)}
@@ -82,7 +82,7 @@ function rencana(){mode='plan';R=null;if(G.month>1&&G.newsP!==G.month){G.newsP=G
  if(G.pst){if(G.newsC!==G.month){G.newsC=G.month;gambarRencana();if(rayaMisi()||Math.random()<.6&&dramaKota(cabKu()))return;if(G.cab.length>1)kabarCab();return}}
  else if(G.month>1){if(G.kabM!==G.month)pilihKabar();if(G.masM!==G.month)pilihMasalah();if(G.newsB!==G.month){G.newsB=G.month;gambarRencana();babak();if($('modal').hidden)rencana();return}
   if(G.newsM!==G.month){G.newsM=G.month;rivalMove()}
-  if(G.newsC!==G.month){G.newsC=G.month;gambarRencana();if(rayaMisi()||dramaAsal())return;if(G.cab.length){gambarRencana();kabarCab();return}}if(G.newsS!==G.month){G.newsS=G.month;gambarRencana();if(tawarSponsor())return}if(G.newsT!==G.month){G.newsT=G.month;gambarRencana();if(tantangLevel())return}if(G.newsK!==G.month){G.newsK=G.month;gambarRencana();if(cekKt())return}}gambarRencana()}
+  if(G.newsC!==G.month){G.newsC=G.month;gambarRencana();if(rayaMisi()||dramaAsal())return;if(G.cab.length){gambarRencana();kabarCab();return}}if(G.newsS!==G.month){G.newsS=G.month;gambarRencana();if(tawarSponsor())return}if(G.newsT!==G.month){G.newsT=G.month;gambarRencana();if(tantangLevel())return}if(G.newsK!==G.month){G.newsK=G.month;gambarRencana();if(cekKt())return}if(G.newsE!==G.month){G.newsE=G.month;gambarRencana();if(cekAk())return}}gambarRencana()}
 
 // ---------- "Perlu diurus": satu baris per urusan, tombolnya langsung menyelesaikan
 // n judul, s keterangan, b [tulisan, atribut, sudah], i isi lipatan, p kepentingan, c warna (enak, redam)
@@ -158,6 +158,7 @@ function tabKlub(L,ra){const t=diPusat(totalUtang),bh=diPusat(bagiHasil),v=cabKu
  ${baris('data-utang','Pinjaman dan ekspansi',maks2()?`Bank menawarkan pinjaman kedua sampai ${rp(maks2())}`:!t.awal?bh?'Investor ikut bagi hasil':'Tanpa utang':t.sisa<.05?'Semua pinjaman lunas!':`Kembali ${t.pct}%, sisa ${rp(t.sisa)}, cicilan ${rp(t.bln)}/bln`,'Rincian')}
  ${ks?lipat('spon','Sponsor',G.spon?`${SPON[G.spon.m].n}, sisa ${G.spon.left} bulan`:`${penuhS().filter(x=>x.ok).length} dari ${penuhS().length} daya tarik penuh`,'Lihat',ks):''}
  ${lipat('misi','Misi '+KOTA[v.k].n,v.tkl?'Kota sudah takluk, pengunjung +8%':`${kapital(misiK(v).s)}, hadiah ${rp(misiK(v).h)}`,'Lihat',barMisi(v)+kartuMedan(v.k,!G.pst))}
+ ${barisAk()}
  <a class="bsr" data-wa="klub" href="https://wa.me/" target="_blank" rel="noopener"><b>Ajak teman</b><em class="pn">Kirim</em><span>Lewat WhatsApp</span></a>
  <button class="bsr psg" data-pasang="klub"><b>Buat shortcut di HP</b><em class="pn">Buat</em><span>Buka game seperti aplikasi</span></button>
  ${G.pst?'':baris('id="gn"','Nama lapangan',merek(),'Ganti')}${baris('data-home','Halaman depan','Progresmu tersimpan','Keluar')}</div>`}

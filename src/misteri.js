@@ -37,7 +37,7 @@ function mulaiMs(){const o=tersangkaAwal()[4],x=pilihP([...tersangkaAwal(),'kamu
 // di tengah bulan, menempati giliran drama. true kalau tampil
 function misteriT(){if(G.pst||sultanK()||G.month<MSR.mulai)return false;if(!G.ms){if(!G.rival.length)return false;mulaiMs()}const M=G.ms;if(M.z||G.month<M.m)return false;if(M.b>=4)return tuduhT();
  const n=M.b+1,B=BAB[n];M.b=n;M.m=G.month+1;M.lb=G.month;
- ask(isiD(B.t),B.b(),B.o.map(([l,p,f],i)=>[l,()=>{const h=f();puasI(...p);const r=hilangMs();ukur('misteri',{bab:n,pilihan:i+1});return h+r}]),{w:B.w,s:isiD(B.s)});return true}
+ ask(isiD(B.t),B.b(),B.o.map(([l,p,f],i)=>[l,()=>{const h=f();puasI(...p);const r=hilangMs();if(n===2)catatJj('interogasi',i);ukur('misteri',{bab:n,pilihan:i+1});return h+r}]),{w:B.w,s:isiD(B.s)});return true}
 // bab 5: tombolnya berupa kartu orang, supaya petunjuk bisa dicocokkan di satu layar
 function tuduhT(){const M=G.ms,L=tersangka(),dua=M.s.length;M.lb=G.month;
  ask(dua?'Tunjuk lagi. Ini yang terakhir.':'Siapa pengkhianatnya?',sudahPt().map((x,i)=>`${i+1}. ${x}.`).join('\n'),[...L.map(k=>[ORANG[k].n,()=>jawabMs(k)]),...(M.s.includes('kamu')?[]:[['Tidak ada yang cocok',()=>jawabMs('kamu')]])]);

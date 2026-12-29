@@ -37,7 +37,7 @@ const kabarBaruRv=(k,v,x={})=>{G.rvN={m:G.month,k,n:v.n,v:petik(v,['n','d','q','
 const cariRv=()=>{const x=G.rvN;return x&&x.m===G.month&&!G.pst&&RVN[x.k]?[RVN[x.k],G.rival.find(v=>v.n===x.n)||x.v,x]:null};
 function kabarRv(){const c=cariRv();if(!c)return null;const[z,v,x]=c;return{n:z.n(v,x),s:z.s(v,x),l:z.l}}
 function bukaRv(){const c=cariRv();if(!c)return;const[z,v,x]=c;ask(z.n(v,x),z.b(v,x),z.o(v,x).map(([t,f])=>[t,()=>{G.rvN=null;return f()}]),z.ad&&z.ad(x)||undefined)}
-function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;return z.abai?z.abai(v,x):z.o(v,x).length?z.o(v,x)[z.d][1]():''}
+function abaiRv(){const c=cariRv();if(!c)return'';const[z,v,x]=c;G.rvN=null;if(z.abai)return z.abai(v,x);if(x.g)return'';const o=z.o(v,x)[z.d];return o?o[1]():''} // pilihan yang tidak terbayar disembunyikan, jadi nomor z.d belum tentu ada; gulung tikar yang diabaikan tidak membeli apa pun
 function rivalMove(){G.rvN=null;jagaA();const vt=G.rival.find(v=>v.tutup);if(!vt&&(radar()||lanjutT()))return; // yang dibangkrutkan lewat tantangan tutup lebih dulu
  if(!vt&&G.rival.length<AREA.maks&&G.month>=G.rivNext){const p=namaA(G.rival,x=>G.rivN%2===0?x.q<1:x.q>=1),v={...(tipeBaru()||pesA(one(p.length?p:namaA(G.rival)))),promo:G.rivN===0?0:1};G.rival.push(v);G.rivN++;G.rivNext=G.month+Math.floor(rnd(...AREA.jeda));pasar();ukur('pesaing',{jumlah:G.rival.length});return kabarBaruRv('baru',v,v.j?{j:v.j,u:acakT(3)}:{})}
  const dm=G.damai>G.month,kuatKu=porsi()>.75?.7:0;for(const v of G.rival){if(v.promo>0)v.promo--;else if(!v.mega&&!dm&&Math.random()<.12)v.promo=2;if(!v.mega&&v.q<1.35)v.q+=.006;v.hp+=hypeOf(G.month)-1.45-kuatKu-(v.promo>0?.9:0)}
