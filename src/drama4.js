@@ -4,7 +4,14 @@ const STAF=[
  {n:'Mas Udin',h:'cap',hc:'#0b8a4d',sk:'#b97a4b',baju:'#0b8a4d',alat:'sapu'},
  {n:'Mbak Kasir',h:'hijab',hc:'#e06a00',sk:'#dba377',baju:'#14213d',alat:'nota'},
  {n:'Coach',h:'short',hc:'#3b2a1c',sk:'#c98d5e',baju:'#14213d'}];
-const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n);
+// JUARAC: juara cabang (KOTA[k].pemain) yang masuk leaderboard pusat. Bukan bagian FOLK, tapi tetap harus punya wajah.
+const JUARAC=[
+ {n:'Daeng Volley',h:'bald',hc:'#1d1a1a',sk:'#a96f45',baju:'#c81e2c',kumis:1},
+ {n:'Kang Smash',h:'cap',hc:'#1f9d63',sk:'#d9a377',baju:'#f59e0b'},
+ {n:'Bang Chiquita',h:'peci',hc:'#1b2a4a',sk:'#b97a4b',baju:'#0f9d8a',kumis:1},
+ {n:'Cak Vibora',h:'short',hc:'#241b17',sk:'#c08452',baju:'#0b8a4d',kaca:1},
+ {n:'Bli Bandeja',h:'cap',hc:'#f4f4f0',sk:'#b5764a',baju:'#7c3aed'}];
+const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n)||JUARAC.find(f=>f.n===n);
 const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman','menangwo','molor','pialaburung','kram','drumband'];
 {const awal=DRAMA.length,les=()=>!!jalan('academy'),adaS=()=>!!G.spon,tambahMurid=n=>{if(jalan('academy'))G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
  // ----- karyawan

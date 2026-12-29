@@ -2230,7 +2230,14 @@ const STAF=[
  {n:'Mas Udin',h:'cap',hc:'#0b8a4d',sk:'#b97a4b',baju:'#0b8a4d',alat:'sapu'},
  {n:'Mbak Kasir',h:'hijab',hc:'#e06a00',sk:'#dba377',baju:'#14213d',alat:'nota'},
  {n:'Coach',h:'short',hc:'#3b2a1c',sk:'#c98d5e',baju:'#14213d'}];
-const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n);
+// JUARAC: juara cabang (KOTA[k].pemain) yang masuk leaderboard pusat. Bukan bagian FOLK, tapi tetap harus punya wajah.
+const JUARAC=[
+ {n:'Daeng Volley',h:'bald',hc:'#1d1a1a',sk:'#a96f45',baju:'#c81e2c',kumis:1},
+ {n:'Kang Smash',h:'cap',hc:'#1f9d63',sk:'#d9a377',baju:'#f59e0b'},
+ {n:'Bang Chiquita',h:'peci',hc:'#1b2a4a',sk:'#b97a4b',baju:'#0f9d8a',kumis:1},
+ {n:'Cak Vibora',h:'short',hc:'#241b17',sk:'#c08452',baju:'#0b8a4d',kaca:1},
+ {n:'Bli Bandeja',h:'cap',hc:'#f4f4f0',sk:'#b5764a',baju:'#7c3aed'}];
+const pemeran=n=>STAF.find(s=>s.n===n)||FOLK.find(f=>f.n===n)||JUARAC.find(f=>f.n===n);
 const T_AWAL=['siluman','goodie','bagan','namatim'],T_TENGAH=['badcall','siluman','menangwo','molor','pialaburung','kram','drumband'];
 {const awal=DRAMA.length,les=()=>!!jalan('academy'),adaS=()=>!!G.spon,tambahMurid=n=>{if(jalan('academy'))G.murid=lim(G.murid+n,0,16*G.courts)};DRAMA.push(
  // ----- karyawan
@@ -4677,7 +4684,7 @@ function pilihA(i,n){const g=bukuLg(),p=[0,1,2].map(j=>(g.pl||[])[j]||'');for(le
 
 // ---- baris di layar Tantang, dan layar pilihannya
 // wajah kecil dari tokoh yang sama dengan di lapangan; dipasang belakangan supaya simpanan Laporan tidak membawa gambar
-const MUKAP={},mukaP=n=>{if(MUKAP[n])return MUKAP[n];const c=document.createElement('canvas'),x=c.getContext('2d'),f=pemeran(n);c.width=c.height=112;x.fillStyle='#bfe3f7';x.fillRect(0,0,112,112);if(f)person(x,56,196,180,f,f.baju||'#1667c7',0,1);return MUKAP[n]=c.toDataURL()};
+const MUKAP={},mukaP=n=>{if(MUKAP[n])return MUKAP[n];const c=document.createElement('canvas'),x=c.getContext('2d'),f=wajahB(n)||FOLK[7];c.width=c.height=112;x.fillStyle='#bfe3f7';x.fillRect(0,0,112,112);person(x,56,196,180,f,f.baju||'#1667c7',0,1);return MUKAP[n]=c.toDataURL()};
 const pasangMuka=e=>e.querySelectorAll('img[data-mk]').forEach(i=>i.src=mukaP(i.dataset.mk)),imgMuka=n=>`<img data-mk="${n}" alt="" width="46" height="46">`;
 // tim terkuat yang bisa disusun: peringkat 1 putra dan putri, lalu yang tertinggi dari sisanya untuk fixmix
 const timTop=()=>{const a=klJ('a')[0],i=klJ('i')[0],x=[...G.kl].sort((p,q)=>q.e-p.e).find(k=>k!==a&&k!==i&&bolehA(k.n,2));return[a,i,x].map(k=>k?k.n:'')};
@@ -4814,7 +4821,7 @@ if(WAJIB){if(bisaBN)navigator.serviceWorker.addEventListener('message',e=>{const
 // ---------- pemberitahuan versi baru: game yang dibiarkan terbuka (atau dipasang di HP) tidak tahu ada pembaruan
 // gabung.js mengisi VERSI dan menulis game/versi.txt. Dicek saat Atur strategi atau home dibuka (paling sering tiap 5 menit) dan saat game dilihat lagi setelah ditinggal.
 // Di home langsung muat ulang sendiri, sekali per versi. Di Atur strategi pemain yang mengetuk. Saat bulan berjalan tidak diganggu.
-const VERSI='59ff79551c20',VB={t:Date.now(),ada:false};
+const VERSI='e414c12b8086',VB={t:Date.now(),ada:false};
 function pitaVersi(){const b=$('plan').querySelector('.body');if(!b||$('vbr'))return;const e=document.createElement('button');e.id='vbr';e.innerHTML='<b>Ada versi baru</b><span>Ketuk untuk memperbarui. Progresmu aman.</span>';
  e.onclick=async()=>{e.disabled=true;ukur('perbarui');await kirimA().catch(()=>{});if(AKUN.pilih)return;tandaL(1);location.reload()};b.prepend(e)}
 const diJudul=()=>mode==='title'&&!$('title').hidden&&$('modal').hidden&&$('akun').hidden&&!document.hidden;

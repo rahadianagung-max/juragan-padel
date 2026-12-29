@@ -15,7 +15,7 @@ function pilihA(i,n){const g=bukuLg(),p=[0,1,2].map(j=>(g.pl||[])[j]||'');for(le
 
 // ---- baris di layar Tantang, dan layar pilihannya
 // wajah kecil dari tokoh yang sama dengan di lapangan; dipasang belakangan supaya simpanan Laporan tidak membawa gambar
-const MUKAP={},mukaP=n=>{if(MUKAP[n])return MUKAP[n];const c=document.createElement('canvas'),x=c.getContext('2d'),f=pemeran(n);c.width=c.height=112;x.fillStyle='#bfe3f7';x.fillRect(0,0,112,112);if(f)person(x,56,196,180,f,f.baju||'#1667c7',0,1);return MUKAP[n]=c.toDataURL()};
+const MUKAP={},mukaP=n=>{if(MUKAP[n])return MUKAP[n];const c=document.createElement('canvas'),x=c.getContext('2d'),f=wajahB(n)||FOLK[7];c.width=c.height=112;x.fillStyle='#bfe3f7';x.fillRect(0,0,112,112);person(x,56,196,180,f,f.baju||'#1667c7',0,1);return MUKAP[n]=c.toDataURL()};
 const pasangMuka=e=>e.querySelectorAll('img[data-mk]').forEach(i=>i.src=mukaP(i.dataset.mk)),imgMuka=n=>`<img data-mk="${n}" alt="" width="46" height="46">`;
 // tim terkuat yang bisa disusun: peringkat 1 putra dan putri, lalu yang tertinggi dari sisanya untuk fixmix
 const timTop=()=>{const a=klJ('a')[0],i=klJ('i')[0],x=[...G.kl].sort((p,q)=>q.e-p.e).find(k=>k!==a&&k!==i&&bolehA(k.n,2));return[a,i,x].map(k=>k?k.n:'')};
